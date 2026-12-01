@@ -1,0 +1,13 @@
+---
+/** نوار وضعیت مینیمال و خنثی به‌جای نوار وضعیت گوشی در اسکرین‌شات‌ها */
+interface Props { ink?: "dark" | "light" }
+const { ink = "dark" } = Astro.props;
+---
+<div class:list={["sbar", `sbar--${ink}`]} aria-hidden="true">
+  <span class="sbar__time">12:30</span>
+  <span class="sbar__icons">
+    <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+    <svg viewBox="0 0 16 12"><path d="M8 11.5l2.4-3a3.6 3.6 0 0 0-4.8 0zM2.6 5.2a8.4 8.4 0 0 1 10.8 0l-1.6 2a5.9 5.9 0 0 0-7.6 0zM0 2.3a12.4 12.4 0 0 1 16 0l-1.6 2a9.9 9.9 0 0 0-12.8 0z" /></svg>
+    <svg viewBox="0 0 26 12"><rect x="0.75" y="0.75" width="21.5" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" /><rect x="3" y="3" width="15" height="6" rx="1.5" /><rect x="23.5" y="4" width="2" height="4" rx="1" /></svg>
+  </span>
+</div>

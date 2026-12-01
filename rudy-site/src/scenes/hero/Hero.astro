@@ -1,6 +1,7 @@
 ---
 import Phone from "../../components/product/Phone.astro";
 import Screen from "../../components/product/Screen.astro";
+import StatusBar from "../../components/product/StatusBar.astro";
 import Button from "../../components/ui/Button.astro";
 import Bow from "../../components/mascot/Bow.astro";
 import Rudy from "../../components/mascot/Rudy.astro";
@@ -37,10 +38,10 @@ const words = t.lead.split(" ");
 
       <div class="hero__stage" aria-hidden="true">
         <div class="hero__phones">
-          <Phone class="hp hp-l" src={chatDark} alt="" sizes="(max-width: 760px) 40vw, 300px" />
+          <Phone class="hp hp-l" ink="light" src={chatDark} alt="" sizes="(max-width: 760px) 40vw, 300px" />
           <Phone class="hp hp-r" src={profileLight} alt="" sizes="(max-width: 760px) 40vw, 300px" />
           <Phone class="hp hp-main" src={chatsLight} alt="" eager sizes="(max-width: 760px) 50vw, 340px">
-            <div class="hp-dark"><Screen src={chatsDark} alt="" sizes="(max-width: 760px) 50vw, 340px" /></div>
+            <div class="hp-dark"><Screen src={chatsDark} alt="" sizes="(max-width: 760px) 50vw, 340px" /><StatusBar ink="light" /></div>
           </Phone>
         </div>
         <Rudy class="hero__rudy" data-alive />
@@ -126,7 +127,7 @@ const words = t.lead.split(" ");
     top: 50%;
     --pw: clamp(210px, 19vw, 320px);
     margin-left: calc(var(--pw) / -2);
-    margin-top: calc(var(--pw) * -1.0726);
+    margin-top: calc(var(--pw) * -1.0182);
   }
   .hero__phones :global(.hp-main) {
     --pw: clamp(230px, 21vw, 350px);
@@ -143,7 +144,7 @@ const words = t.lead.split(" ");
   .hp-dark {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 7;
     clip-path: circle(0% at 88% 6%);
   }
 

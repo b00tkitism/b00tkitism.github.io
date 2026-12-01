@@ -16,8 +16,8 @@ const betaHref = site.links.betaRegistrationBot ?? href(routes.beta.path);
 <section class="dl scene theme-black" id="download" data-nav-theme="dark" aria-labelledby="dl-title">
   <div class="dl__bow" aria-hidden="true"><Bow data-flick /></div>
   <div class="dl__phones" aria-hidden="true">
-    <Phone class="dl__p dl__p-l" src={chatsDark} alt="" sizes="300px" />
-    <Phone class="dl__p dl__p-r" src={inboxDark} alt="" sizes="300px" />
+    <Phone class="dl__p dl__p-l" ink="light" src={chatsDark} alt="" sizes="300px" />
+    <Phone class="dl__p dl__p-r" ink="light" src={inboxDark} alt="" sizes="300px" />
   </div>
   <div class="dl__inner wrap">
     <Eyebrow index={t.index} label={t.label} class="dl__eyebrow" />
@@ -61,7 +61,7 @@ const betaHref = site.links.betaRegistrationBot ?? href(routes.beta.path);
     position: absolute;
     top: 50%;
     --pw: clamp(180px, 17vw, 280px);
-    margin-top: calc(var(--pw) * -1.0726);
+    margin-top: calc(var(--pw) * -1.0182);
   }
   .dl__phones :global(.dl__p-l) {
     left: 4%;

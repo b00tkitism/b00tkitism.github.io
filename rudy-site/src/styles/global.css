@@ -401,21 +401,22 @@ button {
   --pw: 300px;
   position: relative;
   width: var(--pw);
-  aspect-ratio: 716 / 1536;
-  border-radius: calc(var(--pw) * 0.15);
+  border-radius: calc(var(--pw) * 0.13);
   background: var(--black);
   padding: calc(var(--pw) * 0.028);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 30px 60px -30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 24px 48px -28px rgba(0, 0, 0, 0.35);
   flex: none;
 }
+/* screen matches the screenshots exactly (716 × 1502) so nothing is cropped */
 .phone__screen {
   position: relative;
   width: 100%;
-  height: 100%;
-  border-radius: calc(var(--pw) * 0.125);
+  aspect-ratio: 716 / 1502;
+  border-radius: calc(var(--pw) * 0.105);
   overflow: hidden;
   background: var(--brand);
   isolation: isolate;
+  transform: translateZ(0);
 }
 .phone__screen picture,
 .phone__screen img {
@@ -424,6 +425,40 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* neutral status bar drawn over the screenshots */
+.sbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  height: 3.73%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 7.5% 6.5%;
+  direction: ltr;
+  font-family: var(--font);
+  font-size: calc(var(--pw) * 0.036);
+  font-weight: 650;
+  line-height: 1;
+  pointer-events: none;
+}
+.sbar--dark {
+  color: #111;
+}
+.sbar--light {
+  color: #fff;
+}
+.sbar__icons {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.sbar__icons svg {
+  height: 0.8em;
+  width: auto;
+  fill: currentColor;
 }
 
 /* ------------------------------------------------------------------

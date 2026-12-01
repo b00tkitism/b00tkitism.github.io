@@ -1,5 +1,7 @@
 ---
 import Screen from "../../components/product/Screen.astro";
+import StatusBar from "../../components/product/StatusBar.astro";
+import Phone from "../../components/product/Phone.astro";
 import Eyebrow from "../../components/typography/Eyebrow.astro";
 import Bow from "../../components/mascot/Bow.astro";
 import { home } from "../../content/home";
@@ -10,37 +12,58 @@ import chatL from "../../assets/screens/chat-light.jpg";
 import chatD from "../../assets/screens/chat-dark.jpg";
 import inboxL from "../../assets/screens/inbox-light.jpg";
 import inboxD from "../../assets/screens/inbox-dark.jpg";
+import botL from "../../assets/screens/botprofile-light.jpg";
+import botD from "../../assets/screens/botprofile-dark.jpg";
 import profL from "../../assets/screens/profile-light.jpg";
 import profD from "../../assets/screens/profile-dark.jpg";
 
 const t = home.experience;
+const ORDER = ["chats", "chat", "inbox", "botprofile", "profile"] as const;
 const screens = {
-  light: { chats: chatsL, chat: chatL, inbox: inboxL, profile: profL },
-  dark: { chats: chatsD, chat: chatD, inbox: inboxD, profile: profD },
+  light: { chats: chatsL, chat: chatL, inbox: inboxL, botprofile: botL, profile: profL },
+  dark: { chats: chatsD, chat: chatD, inbox: inboxD, botprofile: botD, profile: profD },
 };
-const alts: Record<string, string> = { chats: "فهرست گفت‌وگوها", chat: "صفحه گفت‌وگوی شخصی", inbox: "گفت‌وگو با ربات Inbox", profile: "پروفایل کاربر" };
+const alts: Record<string, string> = {
+  chats: "فهرست گفت‌وگوها در رودی",
+  chat: "صفحه گفت‌وگوی شخصی با پیام صوتی، تصویر و پاسخ",
+  inbox: "گفت‌وگو با ربات Inbox و دکمه‌های تعاملی",
+  botprofile: "پروفایل ربات Inbox",
+  profile: "پروفایل کاربر با کانال شخصی و هدایا",
+};
+const ink = (theme: "light" | "dark", k: string) => (theme === "dark" || k === "botprofile" ? "light" : "dark");
 const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2 });
 ---
 <section class="exp scene" id="experience" data-nav-theme="light" aria-labelledby="exp-title">
   <div class="exp__pin">
     <div class="exp__grid wrap">
       <div class="exp__copy">
-        <Eyebrow index={t.index} label={t.label} />
-        <h2 class="h2 exp__title" id="exp-title">
-          {t.title.split(" ").map((w) => <span class="line-mask exp-w"><span>{w}</span></span>)}
-        </h2>
-        <p class="lead exp__lead">{t.body}</p>
+        <div class="exp__head">
+          <Eyebrow index={t.index} label={t.label} />
+          <h2 class="exp__title" id="exp-title">{t.title}</h2>
+          <p class="exp__lead">{t.body}</p>
+        </div>
 
-        <ol class="exp__steps" aria-label="مراحل نمایش">
+        <ol class="exp__panels">
           {t.steps.map((s, i) => (
-            <li class="exp__step" data-step={i}>
-              <button type="button" class="exp__stepbtn" data-goto={i}>
-                <span class="n">{faNum(i + 1)}</span>
-                <span class="l">{s.label}</span>
-              </button>
+            <li class="xp" data-step={i}>
+              <span class="xp-num" aria-hidden="true">{faNum(i + 1)}</span>
+              <h3 class="xp-title"><span class="line-mask"><span>{s.title}</span></span></h3>
+              <p class="xp-body">{s.body}</p>
+              <ul class="xp-chips">
+                {s.chips.map((c) => <li>{c}</li>)}
+              </ul>
             </li>
           ))}
         </ol>
+
+        <div class="exp__rail" role="group" aria-label="مراحل نمایش">
+          <span class="exp__railline" aria-hidden="true"><span class="exp__railfill"></span></span>
+          {t.steps.map((s, i) => (
+            <button type="button" class="exp__dot" data-goto={i} aria-label={s.label}>
+              <span>{s.label}</span>
+            </button>
+          ))}
+        </div>
 
         <div class="exp__controls">
           <div class="seg" role="group" aria-label="تم رابط کاربری">
@@ -53,30 +76,31 @@ const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2
             ))}
           </div>
         </div>
-        <p class="small exp__note">{t.note}</p>
+        <p class="exp__note">{t.note}</p>
       </div>
 
       <div class="exp__stage">
         <div class="exp__bgbow" aria-hidden="true"><Bow lines={false} /></div>
-        <div class="phone exp__phone">
-          <div class="phone__screen">
-            <div class="exp__cam">
-            {(["light", "dark"] as const).map((theme) => (
-              <div class={`exp__layer exp__layer--${theme}`} aria-hidden={theme === "dark" ? "true" : undefined}>
-                {(["chats", "chat", "inbox", "profile"] as const).map((k) => (
-                  <div class={`sc sc-${k}`} data-sc={k}>
-                    <Screen src={screens[theme][k]} alt={theme === "light" ? alts[k] : ""} sizes="(max-width: 1023px) 100vw, 716px" />
-                  </div>
-                ))}
-              </div>
-            ))}
+        <div class="exp__twinwrap" aria-hidden="true">
+          <Phone class="exp__twin" src={profL} alt="" sizes="(max-width: 1023px) 60vw, 380px" />
+        </div>
+        <div class="exp__phonewrap">
+          <div class="phone exp__phone">
+            <div class="phone__screen">
+              {(["light", "dark"] as const).map((theme) => (
+                <div class={`exp__layer exp__layer--${theme}`} aria-hidden={theme === "dark" ? "true" : undefined}>
+                  {ORDER.map((k) => (
+                    <div class={`sc sc-${k}`}>
+                      <Screen src={screens[theme][k]} alt={theme === "light" ? alts[k] : ""} sizes="(max-width: 1023px) 64vw, 380px" />
+                      <StatusBar ink={ink(theme, k)} />
+                      <span class="sc__shade"></span>
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
-            <div class="exp__spot" aria-hidden="true"></div>
-            <div class="exp__hl" aria-hidden="true"></div>
-            <div class="exp__tap" aria-hidden="true"></div>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -84,81 +108,153 @@ const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2
 
 <style>
   .exp {
-    background: var(--white);
+    --x-bg: var(--white);
+    --x-fg: var(--black);
+    --x-fg2: var(--muted);
+    --x-rule: var(--line);
+    --x-chip: var(--brand);
+    background: var(--x-bg);
+    color: var(--x-fg);
+    transition: background-color 0.9s var(--ease-out), color 0.9s var(--ease-out);
+  }
+  .exp.is-dark {
+    --x-bg: var(--night);
+    --x-fg: var(--white);
+    --x-fg2: #a3a3a3;
+    --x-rule: #333;
+    --x-chip: #262626;
   }
   .exp__pin {
     position: relative;
     min-height: 100svh;
     display: flex;
     align-items: center;
-    padding-block: calc(var(--nav-h) + 16px) 32px;
+    padding-block: calc(var(--nav-h) + 12px) 24px;
+    overflow: clip;
   }
   .exp__grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     gap: clamp(24px, 5vw, 96px);
     align-items: center;
     width: 100%;
   }
   .exp__copy {
     display: grid;
-    gap: 20px;
+    gap: 26px;
     align-content: center;
   }
-  .exp__title {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 0.25em;
+  .exp__head {
+    display: grid;
+    gap: 12px;
   }
-  .exp__steps {
+  .exp__head :global(.eyebrow) {
+    color: var(--x-fg2);
+  }
+  .exp__head :global(.eyebrow .num) {
+    color: var(--x-fg);
+  }
+  .exp__title {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+  }
+  .exp__lead {
+    color: var(--x-fg2);
+    max-width: 30em;
+    font-size: var(--fs-sm);
+  }
+
+  /* step panels: listed normally without motion, stacked with motion */
+  .exp__panels {
     list-style: none;
-    margin: 6px 0 0;
+    margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--line);
+    gap: 32px;
   }
-  .exp__step {
-    border-bottom: 1px solid var(--line);
+  :global(html.motion) .exp__panels {
+    gap: 0;
+    min-height: 15.5em;
   }
-  .exp__stepbtn {
-    position: relative;
+  :global(html.motion) .xp {
+    grid-area: 1 / 1;
+  }
+  .xp {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .xp-num {
+    font-size: clamp(3.5rem, 2rem + 4vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--x-chip);
+    transition: color 0.9s var(--ease-out);
+  }
+  .xp-title {
+    font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem);
+    font-weight: 850;
+    line-height: 1.15;
+  }
+  .xp-body {
+    color: var(--x-fg2);
+    font-size: var(--fs-lg);
+    line-height: 1.8;
+    max-width: 26em;
+  }
+  .xp-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
-    gap: 12px;
-    align-items: baseline;
-    width: 100%;
-    padding: 10px 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .xp-chips li {
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--x-chip);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    transition: background-color 0.9s var(--ease-out);
+  }
+
+  /* progress rail */
+  .exp__rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    padding-top: 14px;
+  }
+  .exp__railline {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--x-rule);
+    overflow: hidden;
+  }
+  .exp__railfill {
+    position: absolute;
+    inset: 0;
+    background: var(--x-fg);
+    transform-origin: right;
+    transform: scaleX(0);
+  }
+  .exp__dot {
     background: none;
     border: 0;
+    padding: 4px 0;
     cursor: pointer;
     text-align: start;
-    color: var(--mid);
-    transition: color 0.4s var(--ease-out);
-  }
-  .exp__stepbtn::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0 16px;
-    bottom: -1px;
-    height: 2px;
-    background: var(--black);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.6s var(--ease-out);
-  }
-  .exp__step.is-active .exp__stepbtn {
-    color: var(--black);
-  }
-  .exp__step.is-active .exp__stepbtn::after {
-    transform: scaleX(1);
-  }
-  .exp__stepbtn .n {
     font-size: var(--fs-xs);
-    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--x-fg2);
+    transition: color 0.4s;
   }
-  .exp__stepbtn .l {
-    font-weight: 650;
+  .exp__dot.is-active {
+    color: var(--x-fg);
   }
+
   .exp__controls {
     display: flex;
     flex-wrap: wrap;
@@ -168,8 +264,9 @@ const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2
     display: inline-flex;
     padding: 4px;
     border-radius: 999px;
-    background: var(--brand);
+    background: var(--x-chip);
     gap: 2px;
+    transition: background-color 0.9s var(--ease-out);
   }
   .seg__b {
     border: 0;
@@ -179,149 +276,149 @@ const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2
     font-size: var(--fs-sm);
     font-weight: 600;
     cursor: pointer;
-    color: var(--muted);
+    color: var(--x-fg2);
     transition: background-color 0.3s, color 0.3s;
   }
   .seg__b[aria-pressed="true"] {
-    background: var(--black);
-    color: var(--white);
+    background: var(--x-fg);
+    color: var(--x-bg);
   }
   .exp__note {
     font-size: var(--fs-xs);
+    color: var(--x-fg2);
   }
 
+  /* stage */
   .exp__stage {
     position: relative;
-    height: min(82svh, 820px);
+    height: min(84svh, 840px);
     display: grid;
     place-items: center;
+    perspective: 1600px;
   }
   .exp__bgbow {
     position: absolute;
-    width: 115%;
-    color: var(--paper);
-    inset: 0 -7.5%;
+    inset: 0 -8%;
     margin: auto;
     height: fit-content;
+    color: var(--x-chip);
+    opacity: 0.6;
     pointer-events: none;
+    transition: color 0.9s var(--ease-out);
   }
-  .exp__phone {
-    --pw: min(370px, calc(min(82svh, 820px) * 0.466 * 0.92));
+  .exp__phonewrap,
+  .exp__twinwrap {
+    grid-area: 1 / 1;
+    position: relative;
+  }
+  .exp__phonewrap {
     z-index: 2;
   }
-  .exp__cam {
-    position: absolute;
-    inset: 0;
-    transform-origin: 50% 0;
+  .exp__phone,
+  .exp__twinwrap :global(.phone) {
+    --pw: min(360px, calc(min(84svh, 840px) * 0.47));
+  }
+  .exp__phone {
     will-change: transform;
+  }
+  .exp__twinwrap {
+    z-index: 1;
+    opacity: 0;
   }
   .exp__layer {
     position: absolute;
     inset: 0;
   }
-  .exp__spot {
-    position: absolute;
-    left: 3%;
-    right: 3%;
-    top: 50%;
-    height: 0;
-    border-radius: 16px;
-    box-shadow: 0 0 0 2px #000, 0 0 0 999px rgba(0, 0, 0, 0.38);
-    opacity: 0;
-    z-index: 3;
-    pointer-events: none;
-  }
   .exp__layer--dark {
-    clip-path: circle(0% at 88% 6%);
+    z-index: 2;
+    clip-path: circle(0% at 86% 4%);
   }
   .sc {
     position: absolute;
     inset: 0;
     background: var(--brand);
+    will-change: transform;
   }
   .exp__layer .sc:not(.sc-chats) {
     transform: translateX(100%);
   }
-  .exp__hl {
+  .sc__shade {
     position: absolute;
-    left: 2%;
-    right: 2%;
-    top: 16%;
-    height: 8.5%;
-    border-radius: 14px;
-    background: rgba(0, 0, 0, 0.07);
+    inset: 0;
+    z-index: 7;
+    background: #000;
     opacity: 0;
-    z-index: 3;
-  }
-  .exp__tap {
-    position: absolute;
-    width: 60px;
-    height: 60px;
-    margin: -30px 0 0 -30px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.18);
-    opacity: 0;
-    z-index: 4;
     pointer-events: none;
   }
-
 
   @media (max-width: 1023px) {
     .exp__pin {
       align-items: stretch;
-      padding-top: calc(var(--nav-h) + 8px);
-      padding-bottom: 12px;
+      padding-top: calc(var(--nav-h) + 10px);
+      padding-bottom: 14px;
     }
     .exp__grid {
       grid-template-columns: 1fr;
       grid-template-rows: auto 1fr;
-      gap: 10px;
+      gap: 12px;
     }
     .exp__copy {
-      gap: 10px;
-    }
-    .exp__title {
-      font-size: clamp(2rem, 9vw, 3rem);
+      gap: 12px;
     }
     .exp__lead,
-    .exp__note {
+    .exp__note,
+    .seg--views,
+    .xp-num {
       display: none;
     }
-    .exp__steps {
-      display: flex;
-      overflow-x: auto;
-      scrollbar-width: none;
-      border: 0;
+    .exp__head {
       gap: 4px;
-      margin: 0;
     }
-    .exp__step {
-      border: 0;
-      flex: none;
+    .exp__title {
+      font-size: var(--fs-md);
     }
-    .exp__stepbtn {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
+    :global(html.motion) .exp__panels {
+      min-height: 8.4em;
+    }
+    .xp {
+      gap: 6px;
+    }
+    .xp-title {
+      font-size: clamp(1.5rem, 6.5vw, 2rem);
+    }
+    .xp-body {
+      font-size: var(--fs-sm);
+      line-height: 1.7;
+    }
+    .xp-chips li {
       font-size: var(--fs-xs);
+      padding: 3px 10px;
     }
-    .exp__stepbtn::after {
+    .exp__dot span {
       display: none;
     }
-    .exp__step.is-active .exp__stepbtn {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
+    .exp__dot {
+      height: 18px;
+    }
+    .exp__controls {
+      order: 5;
+    }
+    .exp__title {
+      display: none;
     }
     .exp__stage {
       height: auto;
       min-height: 0;
     }
-    .exp__phone {
-      --pw: min(64vw, calc((100svh - var(--nav-h) - 210px) * 0.466));
+    .exp__phone,
+    .exp__twinwrap :global(.phone) {
+      --pw: min(60vw, calc((100svh - var(--nav-h) - 360px) * 0.49));
     }
   }
   :global(html:not(.motion)) .exp__pin {
     min-height: auto;
+  }
+  :global(html:not(.motion)) .exp__rail {
+    display: none;
   }
 </style>

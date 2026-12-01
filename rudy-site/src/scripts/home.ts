@@ -80,6 +80,11 @@ function heroIntro() {
     .from(".hero__rudy", { scale: 0, rotation: -40, duration: 1.2, ease: "back.out(1.7)" }, 0.7)
     .from(".hero__bgbow", { rotation: -14, scale: 0.86, autoAlpha: 0, duration: 2.2 }, 0);
 
+  // idle float of the side phones once the intro has landed
+  const float = gsap.timeline({ repeat: -1, yoyo: true, delay: 1.9, defaults: { ease: "sine.inOut", duration: 3.2 } });
+  float.to(".hp-l", { y: -16 }, 0).to(".hp-r", { y: 14 }, 0.4);
+  whileVisible($(".hero"), float);
+
   // pointer parallax on the phone cluster
   const stage = $(".hero__phones");
   const px = gsap.quickTo(stage, "x", { duration: 1, ease: "power3.out" });
@@ -117,7 +122,7 @@ function heroScroll(desktop: boolean) {
     const h = main.offsetHeight * s;
     const t = (pin.offsetHeight - h) / 2;
     const l = (pin.offsetWidth - w) / 2;
-    return `inset(${t}px ${l}px ${t}px ${l}px round ${w * 0.15}px)`;
+    return `inset(${t}px ${l}px ${t}px ${l}px round ${w * 0.13}px)`;
   };
 
   const tl = gsap.timeline({
@@ -127,7 +132,8 @@ function heroScroll(desktop: boolean) {
       start: "top top",
       end: desktop ? "+=170%" : "+=130%",
       pin,
-      scrub: 0.8,
+      anticipatePin: 1,
+      scrub: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         const nav = document.querySelector<HTMLElement>("[data-nav]");
@@ -184,7 +190,7 @@ function access(desktop: boolean) {
 
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: ".access", start: "top top", end: desktop ? "+=300%" : "+=240%", pin: ".access__pin", scrub: 0.9 },
+    scrollTrigger: { trigger: ".access", start: "top top", end: desktop ? "+=300%" : "+=240%", pin: ".access__pin", anticipatePin: 1, scrub: 1 },
   });
 
   // on small screens the copy steps aside so the stage can use the whole viewport
@@ -252,173 +258,110 @@ function access(desktop: boolean) {
 /* =================================================================
    03 — EXPERIENCE (controller works independently of scroll)
 ================================================================= */
-type View = "chats" | "chat" | "inbox" | "profile";
-const ORDER: View[] = ["chats", "chat", "inbox", "profile"];
+type View = "chats" | "chat" | "inbox" | "botprofile" | "profile";
+const ORDER: View[] = ["chats", "chat", "inbox", "botprofile", "profile"];
+const STEP_VIEW: View[] = ["chats", "chat", "inbox", "botprofile", "profile", "profile"];
 
 function experienceController() {
   const root = $(".exp");
-  const dark = $(".exp__layer--dark", root);
-  const hl = $(".exp__hl", root);
-  const tap = $(".exp__tap", root);
+  const darkLayer = $(".exp__layer--dark", root);
+  const phone = $(".exp__phone", root);
+  const twin = $(".exp__twinwrap", root);
+  const panels = $$(".xp", root);
+  const dots = $$(".exp__dot", root);
+  const fill = $(".exp__railfill", root);
   const d = (t: number) => (reduce() ? 0 : t);
+  const n = panels.length;
   let view: View = "chats";
-  let isDark = false;
-  let loop: gsap.core.Animation | null = null;
+  let current = -1;
+  let twinOut = false;
 
-  ORDER.forEach((k, i) => gsap.set($$(`.sc-${k}`, root), { x: 0, xPercent: i === 0 ? 0 : 100 }));
+  ORDER.forEach((k, i) =>
+    gsap.set($$(`.sc-${k}`, root), { x: 0, xPercent: i === 0 ? 0 : 100, force3D: true })
+  );
+  if (!reduce()) gsap.set(panels.slice(1), { autoAlpha: 0 });
 
   const press = (sel: string, attr: string, val: string) =>
     $$(sel, root).forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === val)));
 
+  /** app-like push / pop between real screens */
   function setView(v: View) {
-    const idx = ORDER.indexOf(v);
+    if (v === view) return;
+    const from = ORDER.indexOf(view);
+    const to = ORDER.indexOf(v);
+    const fwd = to > from;
     ORDER.forEach((k, i) => {
-      gsap.to($$(`.sc-${k}`, root), {
-        xPercent: i === idx ? 0 : i < idx ? -30 : 100,
-        duration: d(0.75),
-        ease: "expo.out",
-        overwrite: true,
-      });
+      const els = $$(`.sc-${k}`, root);
+      const shade = $$(`.sc-${k} .sc__shade`, root);
+      const x = i === to ? 0 : i < to ? -30 : 100;
+      gsap.to(els, { xPercent: x, duration: d(0.95), ease: "expo.inOut", overwrite: true });
+      gsap.to(shade, { opacity: i < to ? 0.45 : 0, duration: d(0.95), ease: "expo.inOut", overwrite: true });
     });
+    if (!reduce()) {
+      gsap.fromTo(phone, { rotationY: fwd ? -7 : 7, scale: 0.975 }, { rotationY: 0, scale: 1, duration: 1.3, ease: "expo.out", overwrite: "auto" });
+    }
     view = v;
     press("[data-view-set]", "data-view-set", v);
   }
 
   function setTheme(on: boolean) {
-    gsap.to(dark, { clipPath: on ? "circle(160% at 88% 6%)" : "circle(0% at 88% 6%)", duration: d(1.1), ease: "power3.inOut", overwrite: true });
-    isDark = on;
+    gsap.to(darkLayer, { clipPath: on ? "circle(160% at 86% 4%)" : "circle(0% at 86% 4%)", duration: d(1.2), ease: "power3.inOut", overwrite: true });
+    root.classList.toggle("is-dark", on);
+    root.dataset.navTheme = on ? "dark" : "light";
+    const nav = document.querySelector<HTMLElement>("[data-nav]");
+    if (nav && root.classList.contains("nav-active")) nav.dataset.theme = on ? "dark" : "light";
     press("[data-theme-set]", "data-theme-set", on ? "dark" : "light");
   }
 
-  function tapAt(xPct: number, yPct: number, delay = 0) {
+  /** a second phone slides out to show both themes side by side */
+  function showTwin(on: boolean) {
+    if (on === twinOut || reduce()) return;
+    twinOut = on;
+    const mobile = window.innerWidth < 1024;
+    const dx = mobile ? 26 : 34;
+    gsap.to(twin, { autoAlpha: on ? 1 : 0, xPercent: on ? -dx : 0, rotation: on ? -5 : 0, scale: on ? 0.94 : 0.9, duration: 1.1, ease: "expo.inOut", overwrite: true });
+    gsap.to($(".exp__phonewrap", root), { xPercent: on ? dx * 0.75 : 0, rotation: on ? 3 : 0, duration: 1.1, ease: "expo.inOut", overwrite: true });
+  }
+
+  function showPanel(i: number, prev: number) {
     if (reduce()) return;
-    gsap.fromTo(tap, { left: `${xPct}%`, top: `${yPct}%`, scale: 0.2, autoAlpha: 0.9 }, { scale: 2.6, autoAlpha: 0, duration: 0.6, ease: "power2.out", delay });
-  }
-
-  function stopLoop() {
-    loop?.kill();
-    loop = null;
-    gsap.to(hl, { autoAlpha: 0, duration: d(0.2) });
-  }
-
-  function sweep() {
-    if (reduce()) return;
-    const rows = [16.3, 24.8, 33.3, 41.8, 50.3, 58.8];
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
-    tl.set(hl, { top: `${rows[0]}%`, autoAlpha: 0 }).to(hl, { autoAlpha: 1, duration: 0.25 });
-    rows.slice(1).forEach((r) => tl.to(hl, { top: `${r}%`, duration: 0.28, ease: "power2.inOut" }, "+=0.12"));
-    tl.to(hl, { top: `${rows[0]}%`, duration: 0.6, ease: "expo.inOut" }, "+=0.2")
-      .add(() => tapAt(50, 20.5))
-      .to(hl, { autoAlpha: 0, duration: 0.3 }, "+=0.3");
-    loop = tl;
-  }
-
-  /** Focus regions on the real screenshots: [left, top, right, bottom] as fractions of the screen */
-  const REGIONS: Record<string, [number, number, number, number]> = {
-    voice: [0.028, 0.258, 0.584, 0.348],
-    photo: [0.025, 0.345, 0.877, 0.775],
-    send: [0.33, 0.775, 0.98, 0.905],
-    reply: [0.33, 0.815, 0.97, 0.905],
-    gifts: [0.02, 0.712, 0.98, 0.873],
-  };
-  const cam = $(".exp__cam", root);
-  const spot = $(".exp__spot", root);
-  gsap.set(cam, { transformOrigin: "0% 0%", xPercent: 0, yPercent: 0, scale: 1 });
-
-  function focus(name: string | null) {
-    const dur = d(0.9);
-    if (!name || !REGIONS[name]) {
-      gsap.to(cam, { xPercent: 0, yPercent: 0, scale: 1, duration: dur, ease: "expo.inOut", overwrite: true });
-      gsap.to(spot, { autoAlpha: 0, duration: d(0.3), overwrite: true });
-      return;
-    }
-    const [l, tp, r, b] = REGIONS[name];
-    const s = gsap.utils.clamp(1, 2, Math.min(0.62 / (b - tp), 0.92 / (r - l)));
-    const tx = gsap.utils.clamp(1 - s, 0, 0.5 - ((l + r) / 2) * s);
-    const ty = gsap.utils.clamp(1 - s, 0, 0.5 - ((tp + b) / 2) * s);
-    const pad = 0.012;
-    gsap.to(cam, { xPercent: tx * 100, yPercent: ty * 100, scale: s, duration: dur, ease: "expo.inOut", overwrite: true });
-    gsap.fromTo(
-      spot,
-      { autoAlpha: 0 },
-      {
-        autoAlpha: 1,
-        right: "auto",
-        left: `${(tx + l * s - pad) * 100}%`,
-        top: `${(ty + tp * s - pad) * 100}%`,
-        width: `${((r - l) * s + pad * 2) * 100}%`,
-        height: `${((b - tp) * s + pad * 2) * 100}%`,
-        duration: d(0.5),
-        delay: d(0.55),
-        ease: "power2.out",
-        overwrite: true,
+    const dir = prev < 0 || i > prev ? 1 : -1;
+    panels.forEach((p, j) => {
+      const num = $(".xp-num", p);
+      const title = $(".xp-title .line-mask > span", p);
+      const rest = [$(".xp-body", p), ...$$(".xp-chips li", p)];
+      if (j === i) {
+        gsap.set(p, { autoAlpha: 1 });
+        gsap.fromTo(num, { yPercent: 60 * dir, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1, ease: "expo.out", overwrite: true });
+        gsap.fromTo(title, { yPercent: 110 * dir }, { yPercent: 0, duration: 1.1, ease: "expo.out", delay: 0.08, overwrite: true });
+        gsap.fromTo(rest, { y: 22 * dir, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: "expo.out", stagger: 0.05, delay: 0.18, overwrite: true });
+      } else if (j === prev) {
+        gsap.to(num, { yPercent: -60 * dir, autoAlpha: 0, duration: 0.45, ease: "power3.in", overwrite: true });
+        gsap.to(title, { yPercent: -110 * dir, duration: 0.5, ease: "power3.in", overwrite: true });
+        gsap.to(rest, { y: -16 * dir, autoAlpha: 0, duration: 0.35, ease: "power2.in", overwrite: true, onComplete: () => { if (current !== j) gsap.set(p, { autoAlpha: 0 }); } });
+      } else {
+        gsap.set(p, { autoAlpha: 0 });
       }
-    );
+    });
   }
-
-  const steps = $$(".exp__step", root);
-  const ids = steps.map((_, i) => i);
-  let current = -1;
 
   function apply(i: number) {
     if (i === current) return;
+    const prev = current;
     current = i;
-    steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
-    stopLoop();
-    const id = ["list", "open", "send", "photo", "voice", "reply", "profile", "theme"][i];
-    switch (id) {
-      case "list":
-        setTheme(false);
-        setView("chats");
-        focus(null);
-        sweep();
-        break;
-      case "open":
-        setTheme(false);
-        focus(null);
-        if (view === "chats") {
-          tapAt(50, 20.5);
-          gsap.delayedCall(d(0.25), () => setView("chat"));
-        } else setView("chat");
-        break;
-      case "send":
-      case "photo":
-      case "voice":
-      case "reply":
-        setTheme(false);
-        setView("chat");
-        focus(id);
-        break;
-      case "profile":
-        setTheme(false);
-        setView("profile");
-        focus("gifts");
-        break;
-      case "theme":
-        focus(null);
-        if (view !== "profile") setView("profile");
-        setTheme(true);
-        break;
-    }
-    // keep the active chip visible in the mobile strip
-    const strip = $(".exp__steps", root);
-    if (strip.scrollWidth > strip.clientWidth) {
-      const s = steps[i];
-      strip.scrollTo({ left: s.offsetLeft - strip.clientWidth / 2 + s.offsetWidth / 2, behavior: reduce() ? "auto" : "smooth" });
-    }
+    dots.forEach((b, j) => b.classList.toggle("is-active", j === i));
+    gsap.to(fill, { scaleX: (i + 1) / n, duration: d(0.8), ease: "expo.out", overwrite: true });
+    showPanel(i, prev);
+    const isTheme = i === n - 1;
+    setView(STEP_VIEW[i]);
+    setTheme(isTheme);
+    showTwin(isTheme);
   }
 
-  // manual controls (independent from scroll)
   $$("[data-theme-set]", root).forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeSet === "dark")));
-  $$("[data-view-set]", root).forEach((b) =>
-    b.addEventListener("click", () => {
-      stopLoop();
-      focus(null);
-      setView(b.dataset.viewSet as View);
-    })
-  );
+  $$("[data-view-set]", root).forEach((b) => b.addEventListener("click", () => setView(b.dataset.viewSet as View)));
 
-  return { apply, count: ids.length, setView, setTheme };
+  return { apply, count: n };
 }
 
 function experienceScroll(ctrl: ReturnType<typeof experienceController>, desktop: boolean) {
@@ -426,8 +369,9 @@ function experienceScroll(ctrl: ReturnType<typeof experienceController>, desktop
   const st = ScrollTrigger.create({
     trigger: ".exp",
     start: "top top",
-    end: `+=${n * (desktop ? 60 : 55)}%`,
+    end: `+=${n * (desktop ? 75 : 65)}%`,
     pin: ".exp__pin",
+    anticipatePin: 1,
     onUpdate: (self) => ctrl.apply(Math.min(n - 1, Math.floor(self.progress * n * 0.999))),
     onEnter: () => ctrl.apply(0),
     onLeaveBack: () => ctrl.apply(0),
@@ -435,15 +379,22 @@ function experienceScroll(ctrl: ReturnType<typeof experienceController>, desktop
   $$<HTMLButtonElement>("[data-goto]").forEach((b) => {
     b.onclick = () => {
       const i = Number(b.dataset.goto);
-      const y = st.start + ((i + 0.5) / n) * (st.end - st.start);
-      window.scrollTo({ top: y, behavior: "smooth" });
+      window.scrollTo({ top: st.start + ((i + 0.5) / n) * (st.end - st.start), behavior: "smooth" });
     };
   });
 
-  wordsIn(".exp-w", ".exp", "top 65%");
-  gsap.from(".exp__phone", { y: 120, rotation: -4, autoAlpha: 0, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: ".exp", start: "top 60%", toggleActions: "play none none reverse" } });
-  gsap.from(".exp__bgbow", { rotation: -30, scale: 0.7, autoAlpha: 0, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: ".exp", start: "top 60%", toggleActions: "play none none reverse" } });
-  gsap.to(".exp__bgbow", { rotation: 40, ease: "none", scrollTrigger: { trigger: ".exp", start: "top top", end: () => `+=${st.end - st.start}`, scrub: true } });
+  // continuous, scrubbed life while the steps change
+  const span = () => `+=${st.end - st.start}`;
+  if (desktop) gsap.fromTo(".exp__stage", { y: 30 }, { y: -30, ease: "none", scrollTrigger: { trigger: ".exp", start: "top top", end: span, scrub: 1.2 } });
+  gsap.to(".exp__bgbow", { rotation: 50, ease: "none", scrollTrigger: { trigger: ".exp", start: "top top", end: span, scrub: 1.2 } });
+
+  // entrance
+  const intro = gsap.timeline({ scrollTrigger: { trigger: ".exp", start: "top 70%", toggleActions: "play none none reverse" }, defaults: { ease: "expo.out" } });
+  intro
+    .from(".exp__phonewrap", { y: 140, rotation: -6, autoAlpha: 0, duration: 1.4 })
+    .from(".exp__bgbow", { rotation: -40, scale: 0.7, autoAlpha: 0, duration: 1.8 }, 0)
+    .from(".exp__head > *", { y: 30, autoAlpha: 0, stagger: 0.08, duration: 1 }, 0.1)
+    .from(".exp__rail, .exp__controls", { y: 20, autoAlpha: 0, stagger: 0.08, duration: 1 }, 0.3);
   return st;
 }
 
@@ -458,7 +409,7 @@ function calls(desktop: boolean) {
 
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: ".calls", start: "top top", end: desktop ? "+=240%" : "+=200%", pin: ".calls__pin", scrub: 0.8, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: ".calls", start: "top top", end: desktop ? "+=240%" : "+=200%", pin: ".calls__pin", anticipatePin: 1, scrub: 1, invalidateOnRefresh: true },
   });
 
   const stage = $(".calls__stage");
@@ -563,7 +514,7 @@ function betaDesktop() {
 
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: ".beta", start: "top top", end: "+=260%", pin: ".beta__pin", scrub: 0.8, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: ".beta", start: "top top", end: "+=260%", pin: ".beta__pin", anticipatePin: 1, scrub: 1, invalidateOnRefresh: true },
   });
   tl.fromTo(".bn-row-0", { x: 0 }, { x: () => -vw() * 0.35, duration: 1 }, 0)
     .fromTo(".bn-row-2", { x: () => -vw() * 0.4 }, { x: 0, duration: 1 }, 0)
@@ -608,7 +559,7 @@ function betaMobile() {
 function bots() {
   const robot = $(".bots__robot");
   gsap.set(".bots__rudy", { yPercent: 110 });
-  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".bots__stage", start: "top 85%", end: "center 45%", scrub: 0.8 } });
+  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".bots__stage", start: "top 85%", end: "center 45%", scrub: 1 } });
   tl.from(".bots__robotwrap", { yPercent: 50, rotation: -22, scale: 0.55, autoAlpha: 0, duration: 0.4, ease: "power3.out" }, 0)
     .from(".bots__phonewrap", { y: 160, rotation: -8, autoAlpha: 0, duration: 0.4, ease: "power3.out" }, 0.15)
     .to(".bots__rudy", { yPercent: 30, duration: 0.2, ease: "power3.out" }, 0.72)
@@ -651,7 +602,7 @@ function about() {
    08 — DOWNLOAD (final composition)
 ================================================================= */
 function download(desktop: boolean) {
-  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".dl", start: "top 90%", end: "top 10%", scrub: 0.8 } });
+  const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".dl", start: "top 90%", end: "top 10%", scrub: 1 } });
   tl.from(".dl__bow", { scale: 0.55, rotation: -25, autoAlpha: 0, duration: 1 }, 0)
     .from(".dl__p-l", { x: () => (desktop ? -vw() * 0.3 : -vw() * 0.4), rotation: -30, autoAlpha: 0, duration: 1 }, 0)
     .from(".dl__p-r", { x: () => (desktop ? vw() * 0.3 : vw() * 0.4), rotation: 30, autoAlpha: 0, duration: 1 }, 0)
