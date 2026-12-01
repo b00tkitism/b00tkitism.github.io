@@ -8,7 +8,11 @@ export const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: re
 /* ---------------- Navigation ---------------- */
 const nav = document.querySelector<HTMLElement>("[data-nav]");
 if (nav) {
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
+  const onScroll = () => {
+    nav.classList.toggle("is-scrolled", window.scrollY > 8);
+    // at the very top every page starts on a light section: never leave the nav in its dark style there
+    if (window.scrollY < 24 && !nav.classList.contains("is-open")) nav.dataset.theme = "light";
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 

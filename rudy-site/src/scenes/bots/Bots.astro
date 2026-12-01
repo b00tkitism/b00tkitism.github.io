@@ -5,7 +5,7 @@ import Phone from "../../components/product/Phone.astro";
 import Robot from "../../components/mascot/Robot.astro";
 import Rudy from "../../components/mascot/Rudy.astro";
 import { home } from "../../content/home";
-import { featuredBots, platformFeatures } from "../../content/bots";
+import { featuredBots } from "../../content/bots";
 import { site } from "../../config/site";
 import { routes } from "../../config/routes";
 import { href } from "../../config/url";
@@ -22,11 +22,6 @@ const bots = featuredBots.filter((b) => b.verified);
         {t.title.split(" ").map((w) => <span class="line-mask bots-w"><span>{w}</span></span>)}
       </h2>
       <p class="lead">{t.body}</p>
-      <ul class="bots__features" data-reveal="stagger">
-        {platformFeatures.map((f) => (
-          <li><h3>{f.title}</h3><p>{f.body}</p></li>
-        ))}
-      </ul>
       <Button href={docs} arrow>{t.cta}</Button>
     </div>
 

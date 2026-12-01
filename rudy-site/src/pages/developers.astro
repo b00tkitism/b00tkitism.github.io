@@ -2,7 +2,7 @@
 import Page from "../layouts/Page.astro";
 import Robot from "../components/mascot/Robot.astro";
 import Button from "../components/ui/Button.astro";
-import { platformFeatures, featuredBots } from "../content/bots";
+import { featuredBots } from "../content/bots";
 import { site } from "../config/site";
 const bots = featuredBots.filter((b) => b.verified);
 ---
@@ -11,14 +11,6 @@ const bots = featuredBots.filter((b) => b.verified);
   <div slot="head" class="btn-row">
     <Button href={site.links.developerDocs} arrow pendingLabel="به‌زودی">مستندات توسعه‌دهندگان</Button>
   </div>
-  <section class="section-grid">
-    <h2>امکانات پلتفرم</h2>
-    <ol class="list-rows" data-reveal="stagger">
-      {platformFeatures.map((f, i) => (
-        <li><span class="n">{(i + 1).toLocaleString("fa-IR")}</span><h3>{f.title}</h3><p>{f.body}</p></li>
-      ))}
-    </ol>
-  </section>
   <section class="section-grid">
     <h2>ربات‌های معرفی‌شده</h2>
     <ul class="list-rows" data-reveal="stagger">
