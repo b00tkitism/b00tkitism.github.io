@@ -1,9 +1,8 @@
 ---
 import Screen from "../../components/product/Screen.astro";
 import StatusBar from "../../components/product/StatusBar.astro";
-import Phone from "../../components/product/Phone.astro";
+import Toast from "../../components/product/Toast.astro";
 import Eyebrow from "../../components/typography/Eyebrow.astro";
-import Bow from "../../components/mascot/Bow.astro";
 import { home } from "../../content/home";
 
 import chatsL from "../../assets/screens/chats-light.jpg";
@@ -18,10 +17,12 @@ import profL from "../../assets/screens/profile-light.jpg";
 import profD from "../../assets/screens/profile-dark.jpg";
 
 const t = home.experience;
-const ORDER = ["chats", "chat", "inbox", "botprofile", "profile"] as const;
-const screens = {
-  light: { chats: chatsL, chat: chatL, inbox: inboxL, botprofile: botL, profile: profL },
-  dark: { chats: chatsD, chat: chatD, inbox: inboxD, botprofile: botD, profile: profD },
+const img: Record<string, { light: ImageMetadata; dark: ImageMetadata }> = {
+  chats: { light: chatsL, dark: chatsD },
+  chat: { light: chatL, dark: chatD },
+  inbox: { light: inboxL, dark: inboxD },
+  botprofile: { light: botL, dark: botD },
+  profile: { light: profL, dark: profD },
 };
 const alts: Record<string, string> = {
   chats: "فهرست گفت‌وگوها در رودی",
@@ -30,235 +31,111 @@ const alts: Record<string, string> = {
   botprofile: "پروفایل ربات Inbox",
   profile: "پروفایل کاربر با کانال شخصی و هدایا",
 };
-const ink = (theme: "light" | "dark", k: string) => (theme === "dark" || k === "botprofile" ? "light" : "dark");
 const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2 });
 ---
 <section class="exp scene" id="experience" data-nav-theme="light" aria-labelledby="exp-title">
   <div class="exp__pin">
-    <div class="exp__grid wrap">
-      <div class="exp__copy">
-        <div class="exp__head">
-          <Eyebrow index={t.index} label={t.label} />
-          <h2 class="exp__title" id="exp-title">{t.title}</h2>
-          <p class="exp__lead">{t.body}</p>
-        </div>
-
-        <ol class="exp__panels">
-          {t.steps.map((s, i) => (
-            <li class="xp" data-step={i}>
-              <span class="xp-num" aria-hidden="true">{faNum(i + 1)}</span>
-              <h3 class="xp-title"><span class="line-mask"><span>{s.title}</span></span></h3>
-              <p class="xp-body">{s.body}</p>
-              <ul class="xp-chips">
-                {s.chips.map((c) => <li>{c}</li>)}
-              </ul>
-            </li>
-          ))}
-        </ol>
-
-        <div class="exp__rail" role="group" aria-label="مراحل نمایش">
-          <span class="exp__railline" aria-hidden="true"><span class="exp__railfill"></span></span>
-          {t.steps.map((s, i) => (
-            <button type="button" class="exp__dot" data-goto={i} aria-label={s.label}>
-              <span>{s.label}</span>
-            </button>
-          ))}
-        </div>
-
-        <div class="exp__controls">
-          <div class="seg" role="group" aria-label="تم رابط کاربری">
-            <button type="button" class="seg__b" data-theme-set="light" aria-pressed="true">روشن</button>
-            <button type="button" class="seg__b" data-theme-set="dark" aria-pressed="false">تیره</button>
-          </div>
-          <div class="seg seg--views" role="group" aria-label="نمای رابط کاربری">
-            {t.views.map((v, i) => (
-              <button type="button" class="seg__b" data-view-set={v.id} aria-pressed={i === 0 ? "true" : "false"}>{v.label}</button>
-            ))}
-          </div>
-        </div>
-        <p class="exp__note">{t.note}</p>
+    <header class="exp__head wrap">
+      <div class="exp__headcopy">
+        <Eyebrow index={t.index} label={t.label} />
+        <h2 class="exp__title" id="exp-title">
+          {t.title.split(" ").map((w) => <span class="line-mask exp-w"><span>{w}</span></span>)}
+        </h2>
       </div>
-
-      <div class="exp__stage">
-        <div class="exp__bgbow" aria-hidden="true"><Bow lines={false} /></div>
-        <div class="exp__twinwrap" aria-hidden="true">
-          <Phone class="exp__twin" src={profL} alt="" sizes="(max-width: 1023px) 60vw, 380px" />
+      <div class="exp__headside">
+        <p class="exp__lead">{t.body}</p>
+        <div class="seg" role="group" aria-label="تم رابط کاربری">
+          <button type="button" class="seg__b" data-theme-set="light" aria-pressed="true">روشن</button>
+          <button type="button" class="seg__b" data-theme-set="dark" aria-pressed="false">تیره</button>
         </div>
-        <div class="exp__phonewrap">
-          <div class="phone exp__phone">
-            <div class="phone__screen">
-              {(["light", "dark"] as const).map((theme) => (
-                <div class={`exp__layer exp__layer--${theme}`} aria-hidden={theme === "dark" ? "true" : undefined}>
-                  {ORDER.map((k) => (
-                    <div class={`sc sc-${k}`}>
-                      <Screen src={screens[theme][k]} alt={theme === "light" ? alts[k] : ""} sizes="(max-width: 1023px) 64vw, 380px" />
-                      <StatusBar ink={ink(theme, k)} />
-                      <span class="sc__shade"></span>
-                    </div>
-                  ))}
+      </div>
+    </header>
+
+    <div class="exp__viewport">
+      <ol class="exp__track">
+        {t.screens.map((s, i) => (
+          <li class:list={["exp__item", `exp__item--${s.id}`]}>
+            <div class="exp__phonewrap">
+              <div class="phone exp__phone">
+                <div class="phone__screen">
+                  <Screen src={img[s.id].light} alt={alts[s.id]} sizes="(max-width: 1023px) 62vw, 320px" />
+                  <StatusBar ink={s.id === "botprofile" ? "light" : "dark"} />
+                  <div class="exp__dark" aria-hidden="true">
+                    <Screen src={img[s.id].dark} alt="" sizes="(max-width: 1023px) 62vw, 320px" />
+                    <StatusBar ink="light" />
+                  </div>
                 </div>
-              ))}
+              </div>
+              {s.id === "chat" && <Toast class="exp__toast" />}
             </div>
-          </div>
-        </div>
-      </div>
+            <div class="exp__cap">
+              <h3><span class="exp__n">{faNum(i + 1)}</span>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="exp__foot wrap">
+      <span class="exp__progress" aria-hidden="true"><span></span></span>
+      <p class="exp__note">{t.note}</p>
     </div>
   </div>
 </section>
 
 <style>
   .exp {
-    --x-bg: var(--white);
-    --x-fg: var(--black);
-    --x-fg2: var(--muted);
-    --x-rule: var(--line);
-    --x-chip: var(--brand);
+    --x-bg: #ffffff;
+    --x-fg: #000000;
+    --x-fg2: #737373;
+    --x-chip: #e5e5e5;
+    --x-rule: #d4d4d4;
     background: var(--x-bg);
     color: var(--x-fg);
-    transition: background-color 0.9s var(--ease-out), color 0.9s var(--ease-out);
-  }
-  .exp.is-dark {
-    --x-bg: var(--night);
-    --x-fg: var(--white);
-    --x-fg2: #a3a3a3;
-    --x-rule: #333;
-    --x-chip: #262626;
   }
   .exp__pin {
     position: relative;
     min-height: 100svh;
-    display: flex;
-    align-items: center;
-    padding-block: calc(var(--nav-h) + 12px) 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    padding-block: calc(var(--nav-h) + clamp(12px, 3vh, 36px)) 20px;
     overflow: clip;
-  }
-  .exp__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: clamp(24px, 5vw, 96px);
-    align-items: center;
-    width: 100%;
-  }
-  .exp__copy {
-    display: grid;
-    gap: 26px;
-    align-content: center;
   }
   .exp__head {
     display: grid;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 48px;
+    align-items: end;
   }
-  .exp__head :global(.eyebrow) {
+  .exp__headcopy {
+    display: grid;
+    gap: 8px;
+  }
+  .exp__headcopy :global(.eyebrow) {
     color: var(--x-fg2);
   }
-  .exp__head :global(.eyebrow .num) {
+  .exp__headcopy :global(.eyebrow .num) {
     color: var(--x-fg);
   }
   .exp__title {
-    font-size: var(--fs-xl);
-    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+    font-size: clamp(2.2rem, 1.2rem + 2.8vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+  }
+  .exp__headside {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
   }
   .exp__lead {
     color: var(--x-fg2);
     max-width: 30em;
-    font-size: var(--fs-sm);
-  }
-
-  /* step panels: listed normally without motion, stacked with motion */
-  .exp__panels {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 32px;
-  }
-  :global(html.motion) .exp__panels {
-    gap: 0;
-    min-height: 15.5em;
-  }
-  :global(html.motion) .xp {
-    grid-area: 1 / 1;
-  }
-  .xp {
-    display: grid;
-    gap: 14px;
-    align-content: start;
-  }
-  .xp-num {
-    font-size: clamp(3.5rem, 2rem + 4vw, 6.5rem);
-    font-weight: 900;
-    line-height: 0.9;
-    color: var(--x-chip);
-    transition: color 0.9s var(--ease-out);
-  }
-  .xp-title {
-    font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem);
-    font-weight: 850;
-    line-height: 1.15;
-  }
-  .xp-body {
-    color: var(--x-fg2);
-    font-size: var(--fs-lg);
-    line-height: 1.8;
-    max-width: 26em;
-  }
-  .xp-chips {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .xp-chips li {
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: var(--x-chip);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    transition: background-color 0.9s var(--ease-out);
-  }
-
-  /* progress rail */
-  .exp__rail {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    padding-top: 14px;
-  }
-  .exp__railline {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: var(--x-rule);
-    overflow: hidden;
-  }
-  .exp__railfill {
-    position: absolute;
-    inset: 0;
-    background: var(--x-fg);
-    transform-origin: right;
-    transform: scaleX(0);
-  }
-  .exp__dot {
-    background: none;
-    border: 0;
-    padding: 4px 0;
-    cursor: pointer;
-    text-align: start;
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--x-fg2);
-    transition: color 0.4s;
-  }
-  .exp__dot.is-active {
-    color: var(--x-fg);
-  }
-
-  .exp__controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
   }
   .seg {
     display: inline-flex;
@@ -266,12 +143,11 @@ const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2
     border-radius: 999px;
     background: var(--x-chip);
     gap: 2px;
-    transition: background-color 0.9s var(--ease-out);
   }
   .seg__b {
     border: 0;
     background: transparent;
-    padding: 7px 14px;
+    padding: 7px 16px;
     border-radius: 999px;
     font-size: var(--fs-sm);
     font-weight: 600;
@@ -283,142 +159,161 @@ const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2
     background: var(--x-fg);
     color: var(--x-bg);
   }
+
+  /* film strip */
+  .exp__viewport {
+    position: relative;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    container-type: size;
+  }
+  .exp__track {
+    --pw: min(300px, calc((100cqh - 160px) * 0.49));
+    --iw: max(var(--pw), min(380px, 88vw));
+    list-style: none;
+    margin: 0;
+    display: flex;
+    gap: clamp(40px, 7vw, 120px);
+    padding: 0 calc(50vw - var(--iw) / 2);
+    width: max-content;
+    flex: none;
+    align-items: flex-start;
+    will-change: transform;
+  }
+  .exp__item {
+    flex: none;
+    width: var(--iw);
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 14px;
+    perspective: 1400px;
+  }
+  .exp__phonewrap {
+    position: relative;
+  }
+  .exp__phone {
+    --pw: inherit;
+    will-change: transform;
+  }
+  .exp__dark {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    clip-path: circle(0% at 86% 4%);
+  }
+  .exp__cap {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0;
+    max-width: 22em;
+  }
+  .exp__num {
+    display: none;
+    font-size: var(--fs-xs);
+    color: var(--x-fg2);
+    font-variant-numeric: tabular-nums;
+  }
+  .exp__cap h3 {
+    font-size: var(--fs-lg);
+    font-weight: 800;
+  }
+  .exp__cap p {
+    font-size: var(--fs-sm);
+    color: var(--x-fg2);
+    line-height: 1.6;
+  }
+  .exp__cap h3 {
+    line-height: 1.5;
+    white-space: nowrap;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .exp__n {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--x-fg2);
+  }
+  .exp__phonewrap :global(.exp__toast) {
+    position: absolute;
+    top: 12%;
+    left: calc(100% - 40px);
+    z-index: 8;
+  }
+
+  .exp__foot {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .exp__progress {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    background: var(--x-rule);
+    overflow: hidden;
+  }
+  .exp__progress span {
+    position: absolute;
+    inset: 0;
+    background: var(--x-fg);
+    transform-origin: right;
+    transform: scaleX(0);
+  }
   .exp__note {
     font-size: var(--fs-xs);
     color: var(--x-fg2);
   }
 
-  /* stage */
-  .exp__stage {
-    position: relative;
-    height: min(84svh, 840px);
-    display: grid;
-    place-items: center;
-    perspective: 1600px;
-  }
-  .exp__bgbow {
-    position: absolute;
-    inset: 0 -8%;
-    margin: auto;
-    height: fit-content;
-    color: var(--x-chip);
-    opacity: 0.6;
-    pointer-events: none;
-    transition: color 0.9s var(--ease-out);
-  }
-  .exp__phonewrap,
-  .exp__twinwrap {
-    grid-area: 1 / 1;
-    position: relative;
-  }
-  .exp__phonewrap {
-    z-index: 2;
-  }
-  .exp__phone,
-  .exp__twinwrap :global(.phone) {
-    --pw: min(360px, calc(min(84svh, 840px) * 0.47));
-  }
-  .exp__phone {
-    will-change: transform;
-  }
-  .exp__twinwrap {
-    z-index: 1;
-    opacity: 0;
-  }
-  .exp__layer {
-    position: absolute;
-    inset: 0;
-  }
-  .exp__layer--dark {
-    z-index: 2;
-    clip-path: circle(0% at 86% 4%);
-  }
-  .sc {
-    position: absolute;
-    inset: 0;
-    background: var(--brand);
-    will-change: transform;
-  }
-  .exp__layer .sc:not(.sc-chats) {
-    transform: translateX(100%);
-  }
-  .sc__shade {
-    position: absolute;
-    inset: 0;
-    z-index: 7;
-    background: #000;
-    opacity: 0;
-    pointer-events: none;
+  @media (max-width: 1023px) {
+    .exp__head {
+      grid-template-columns: 1fr;
+    }
+    .exp__lead {
+      display: none;
+    }
+    .exp__headside {
+      position: absolute;
+      inset-inline-end: var(--gutter);
+      top: calc(var(--nav-h) + 16px);
+    }
+    .exp__title {
+      font-size: clamp(2.2rem, 10vw, 3rem);
+    }
+    .exp__track {
+      --pw: min(62vw, calc((100cqh - 180px) * 0.49));
+      gap: 18vw;
+    }
+    .exp__note {
+      display: none;
+    }
+    .exp__phonewrap :global(.exp__toast) {
+      left: -30px;
+      right: -30px;
+      margin-inline: auto;
+      top: 20%;
+    }
   }
 
-  @media (max-width: 1023px) {
-    .exp__pin {
-      align-items: stretch;
-      padding-top: calc(var(--nav-h) + 10px);
-      padding-bottom: 14px;
-    }
-    .exp__grid {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr;
-      gap: 12px;
-    }
-    .exp__copy {
-      gap: 12px;
-    }
-    .exp__lead,
-    .exp__note,
-    .seg--views,
-    .xp-num {
-      display: none;
-    }
-    .exp__head {
-      gap: 4px;
-    }
-    .exp__title {
-      font-size: var(--fs-md);
-    }
-    :global(html.motion) .exp__panels {
-      min-height: 8.4em;
-    }
-    .xp {
-      gap: 6px;
-    }
-    .xp-title {
-      font-size: clamp(1.5rem, 6.5vw, 2rem);
-    }
-    .xp-body {
-      font-size: var(--fs-sm);
-      line-height: 1.7;
-    }
-    .xp-chips li {
-      font-size: var(--fs-xs);
-      padding: 3px 10px;
-    }
-    .exp__dot span {
-      display: none;
-    }
-    .exp__dot {
-      height: 18px;
-    }
-    .exp__controls {
-      order: 5;
-    }
-    .exp__title {
-      display: none;
-    }
-    .exp__stage {
-      height: auto;
-      min-height: 0;
-    }
-    .exp__phone,
-    .exp__twinwrap :global(.phone) {
-      --pw: min(60vw, calc((100svh - var(--nav-h) - 360px) * 0.49));
-    }
-  }
+  /* without motion: a normal, swipeable row */
   :global(html:not(.motion)) .exp__pin {
     min-height: auto;
   }
-  :global(html:not(.motion)) .exp__rail {
-    display: none;
+  :global(html:not(.motion)) .exp__viewport {
+    overflow-x: auto;
+    padding-block: 24px;
+  }
+  :global(html:not(.motion)) .exp__track {
+    padding: 0 var(--gutter);
+  }
+  :global(html:not(.motion)) .exp__phonewrap .exp__toast {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    margin-top: 12px;
   }
 </style>

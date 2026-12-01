@@ -1,6 +1,7 @@
 ---
 import Stage from "./Stage.astro";
 import Phone from "../../components/product/Phone.astro";
+import Toast from "../../components/product/Toast.astro";
 import Eyebrow from "../../components/typography/Eyebrow.astro";
 import { desktopGeo, mobileGeo } from "./geometry";
 import { home } from "../../content/home";
@@ -21,7 +22,10 @@ const t = home.access;
       <Stage geo={mobileGeo} id="accm" class="acc-stage--m" routes={t.routes} packets={t.packets} />
     </div>
     <div class="access__phone">
-      <Phone ink="light" src={chatDark} alt="نمونه گفت‌وگو در رودی با تم تیره" sizes="(max-width: 760px) 60vw, 320px" />
+      <div class="access__phonebox">
+        <Phone ink="light" src={chatDark} alt="نمونه گفت‌وگو در رودی با تم تیره" sizes="(max-width: 760px) 60vw, 320px" />
+        <Toast class="access__toast" tone="light" />
+      </div>
     </div>
   </div>
 </section>
@@ -141,7 +145,23 @@ const t = home.access;
     --pw: clamp(240px, 20vw, 320px);
   }
 
+  .access__phonebox {
+    position: relative;
+  }
+  .access__phonebox :global(.access__toast) {
+    position: absolute;
+    top: 13%;
+    left: calc(100% - 36px);
+    z-index: 3;
+  }
+
   @media (max-width: 1023px) {
+    .access__phonebox :global(.access__toast) {
+      left: -40px;
+      right: -40px;
+      margin-inline: auto;
+      top: 26%;
+    }
     .access__copy {
       grid-template-columns: 1fr;
     }
