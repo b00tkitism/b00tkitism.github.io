@@ -120,24 +120,6 @@ function heroScroll(desktop: boolean) {
     return `inset(${t}px ${l}px ${t}px ${l}px round ${w * 0.15}px)`;
   };
 
-  const spread = desktop
-    ? [
-        [-0.33, -0.27, -5],
-        [0.31, -0.2, 4],
-        [-0.35, 0.13, 3],
-        [0.33, 0.22, -4],
-        [-0.2, 0.34, 2],
-        [0.24, -0.38, -3],
-      ]
-    : [
-        [-0.22, -0.34, -4],
-        [0.18, -0.25, 3],
-        [-0.2, 0.3, 3],
-        [0.2, 0.37, -3],
-        [0.16, -0.42, 2],
-        [-0.12, 0.42, -2],
-      ];
-
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
@@ -162,15 +144,9 @@ function heroScroll(desktop: boolean) {
     .to(".hero__rudy", { y: 320, rotation: 24, duration: 0.35, ease: "power2.in" }, 0.04)
     .to(main, { x: dx, y: dy, scale, duration: 0.42, ease: "power2.inOut" }, 0.06);
 
-  $$(".frag").forEach((f, i) => {
-    const [fx, fy, r] = spread[i] ?? [0, 0, 0];
-    tl.fromTo(
-      f,
-      { x: dx, y: dy, scale: 0.35, rotation: 0, autoAlpha: 0 },
-      { x: () => dx() + fx * pin.offsetWidth, y: () => dy() + fy * pin.offsetHeight, scale: 1, rotation: r, autoAlpha: 1, duration: 0.26, ease: "power3.out", immediateRender: false },
-      0.34 + i * 0.035
-    ).to(f, { x: dx, y: dy, scale: 0.25, rotation: 0, autoAlpha: 0, duration: 0.2, ease: "power3.in" }, 0.7 + i * 0.012);
-  });
+  // the phone turns dark as it becomes the next scene
+  tl.to(main.querySelector(".hp-dark"), { clipPath: "circle(150% at 88% 6%)", duration: 0.3, ease: "power2.inOut" }, 0.42)
+    .to(main, { rotation: 0, duration: 0.3 }, 0.42);
 
   tl.set(".hero__curtain", { visibility: "visible" }, 0.84)
     .fromTo(
@@ -288,8 +264,6 @@ function experienceController() {
   let view: View = "chats";
   let isDark = false;
   let loop: gsap.core.Animation | null = null;
-  let co: string | null = null;
-  let coTl: gsap.core.Timeline | null = null;
 
   ORDER.forEach((k, i) => gsap.set($$(`.sc-${k}`, root), { x: 0, xPercent: i === 0 ? 0 : 100 }));
 
@@ -339,60 +313,47 @@ function experienceController() {
     loop = tl;
   }
 
-  function hideCallout() {
-    if (!co) return;
-    const el = $(`.co-${co}`, root);
-    coTl?.kill();
-    gsap.to(el, { autoAlpha: 0, y: -24, duration: d(0.3), ease: "power2.in", overwrite: true });
-    co = null;
-  }
+  /** Focus regions on the real screenshots: [left, top, right, bottom] as fractions of the screen */
+  const REGIONS: Record<string, [number, number, number, number]> = {
+    voice: [0.028, 0.258, 0.584, 0.348],
+    photo: [0.025, 0.345, 0.877, 0.775],
+    send: [0.33, 0.775, 0.98, 0.905],
+    reply: [0.33, 0.815, 0.97, 0.905],
+    gifts: [0.02, 0.712, 0.98, 0.873],
+  };
+  const cam = $(".exp__cam", root);
+  const spot = $(".exp__spot", root);
+  gsap.set(cam, { transformOrigin: "0% 0%", xPercent: 0, yPercent: 0, scale: 1 });
 
-  function showCallout(name: string | null) {
-    if (co === name) return;
-    hideCallout();
-    if (!name || reduce()) return;
-    co = name;
-    const el = $(`.co-${name}`, root);
-    const mobile = window.innerWidth < 1024;
-    const inFrom = mobile ? { y: 50, x: 0 } : { x: 120, y: 0 };
-    gsap.set(el, { autoAlpha: 1, y: 0 });
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    coTl = tl;
-    if (name === "send") {
-      const status = $(".co__status", el);
-      const lbl = $$(".co__statuslabel > span", el);
-      tl.fromTo($(".co__in", el), { ...inFrom, autoAlpha: 0, scale: 0.9 }, { x: 0, y: 0, autoAlpha: 1, scale: 1, duration: 0.8 })
-        .fromTo($(".co__out", el), { ...inFrom, autoAlpha: 0, scale: 0.9 }, { x: 0, y: 0, autoAlpha: 1, scale: 1, duration: 0.8 }, 0.35)
-        .fromTo(status, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.55)
-        .set(lbl, { autoAlpha: 0 }, 0)
-        .set(lbl[0], { autoAlpha: 1 }, 0.55)
-        .set($$(".tick-clock", el), { autoAlpha: 1 }, 0)
-        .set($$(".tick-1, .tick-2", el), { drawSVG: "0%" }, 0)
-        .to($$(".tick-clock", el), { autoAlpha: 0, duration: 0.2 }, 1.4)
-        .to($(".tick-1", el), { drawSVG: "100%", duration: 0.35, ease: "power2.out" }, 1.45)
-        .set(lbl[0], { autoAlpha: 0 }, 1.45)
-        .set(lbl[1], { autoAlpha: 1 }, 1.45)
-        .to($(".tick-2", el), { drawSVG: "100%", duration: 0.3, ease: "power2.out" }, 2.3)
-        .set(lbl[1], { autoAlpha: 0 }, 2.3)
-        .set(lbl[2], { autoAlpha: 1 }, 2.3);
-    } else if (name === "photo") {
-      tl.fromTo($(".co__img", el), { ...inFrom, scale: 0.4, rotation: 6, autoAlpha: 0, clipPath: "inset(30% 30% 30% 30% round 40px)" }, { x: 0, y: 0, scale: 1, rotation: -2, autoAlpha: 1, clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 1.1 });
-    } else if (name === "voice") {
-      const head = $(".co__playhead", el);
-      const bars = $$(".co__wave span", el);
-      tl.fromTo($(".co__img", el), { ...inFrom, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.8 })
-        .fromTo(bars, { scaleY: 0 }, { scaleY: 1, duration: 0.6, stagger: { each: 0.015, from: "start" } }, 0.2)
-        .fromTo(head, { left: "31%" }, { left: "72%", duration: 3, ease: "none", repeat: -1 }, 0.6)
-        .to(bars, { scaleY: 0.3, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: { each: 0.05, from: "random", repeat: -1, yoyo: true } }, 0.9);
-    } else if (name === "reply") {
-      const bow = $(".co__reactbow", el);
-      tl.fromTo($(".co__img", el), { ...inFrom, autoAlpha: 0 }, { x: 0, y: 0, autoAlpha: 1, duration: 0.8 })
-        .fromTo($(".co__react", el), { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.7, ease: "back.out(2.6)" }, 0.5)
-        .fromTo(bow, { autoAlpha: 0, scale: 0.3, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2)" }, 0.75)
-        .fromTo($$(".bow-line", bow), { autoAlpha: 0 }, { autoAlpha: 1, stagger: 0.08, duration: 0.2, repeat: 3, yoyo: true }, 1);
-    } else if (name === "profile") {
-      tl.fromTo($$(".co__img", el), { ...inFrom, autoAlpha: 0, rotation: 3 }, { x: 0, y: 0, autoAlpha: 1, rotation: 0, duration: 0.9, stagger: 0.15 });
+  function focus(name: string | null) {
+    const dur = d(0.9);
+    if (!name || !REGIONS[name]) {
+      gsap.to(cam, { xPercent: 0, yPercent: 0, scale: 1, duration: dur, ease: "expo.inOut", overwrite: true });
+      gsap.to(spot, { autoAlpha: 0, duration: d(0.3), overwrite: true });
+      return;
     }
+    const [l, tp, r, b] = REGIONS[name];
+    const s = gsap.utils.clamp(1, 2, Math.min(0.62 / (b - tp), 0.92 / (r - l)));
+    const tx = gsap.utils.clamp(1 - s, 0, 0.5 - ((l + r) / 2) * s);
+    const ty = gsap.utils.clamp(1 - s, 0, 0.5 - ((tp + b) / 2) * s);
+    const pad = 0.012;
+    gsap.to(cam, { xPercent: tx * 100, yPercent: ty * 100, scale: s, duration: dur, ease: "expo.inOut", overwrite: true });
+    gsap.fromTo(
+      spot,
+      { autoAlpha: 0 },
+      {
+        autoAlpha: 1,
+        right: "auto",
+        left: `${(tx + l * s - pad) * 100}%`,
+        top: `${(ty + tp * s - pad) * 100}%`,
+        width: `${((r - l) * s + pad * 2) * 100}%`,
+        height: `${((b - tp) * s + pad * 2) * 100}%`,
+        duration: d(0.5),
+        delay: d(0.55),
+        ease: "power2.out",
+        overwrite: true,
+      }
+    );
   }
 
   const steps = $$(".exp__step", root);
@@ -409,12 +370,12 @@ function experienceController() {
       case "list":
         setTheme(false);
         setView("chats");
-        showCallout(null);
+        focus(null);
         sweep();
         break;
       case "open":
         setTheme(false);
-        showCallout(null);
+        focus(null);
         if (view === "chats") {
           tapAt(50, 20.5);
           gsap.delayedCall(d(0.25), () => setView("chat"));
@@ -426,15 +387,15 @@ function experienceController() {
       case "reply":
         setTheme(false);
         setView("chat");
-        showCallout(id);
+        focus(id);
         break;
       case "profile":
         setTheme(false);
         setView("profile");
-        showCallout("profile");
+        focus("gifts");
         break;
       case "theme":
-        showCallout(null);
+        focus(null);
         if (view !== "profile") setView("profile");
         setTheme(true);
         break;
@@ -452,7 +413,7 @@ function experienceController() {
   $$("[data-view-set]", root).forEach((b) =>
     b.addEventListener("click", () => {
       stopLoop();
-      showCallout(null);
+      focus(null);
       setView(b.dataset.viewSet as View);
     })
   );
@@ -506,11 +467,11 @@ function calls(desktop: boolean) {
   const vidH = () => (desktop ? vidW() * 0.5625 : Math.min(vidW() * 1.2, maxH()));
   const small = () => (desktop ? 220 : 160);
 
-  tl.fromTo(".calls__header", { y: 80, scale: 0.9, autoAlpha: 0 }, { y: 0, scale: 1.15, autoAlpha: 1, duration: 0.1, ease: "power3.out" }, 0)
+  tl.fromTo(".calls__header", { y: 120, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.1, ease: "power3.out" }, 0)
     .fromTo(".calls__ring", { scale: 0.5, autoAlpha: 0 }, { scale: 1.5, autoAlpha: 1, duration: 0.06 }, 0.1)
     .to(".calls__ring", { scale: 2.2, autoAlpha: 0, duration: 0.06 }, 0.16)
     .fromTo(".calls__ring", { scale: 0.5, autoAlpha: 0 }, { scale: 1.5, autoAlpha: 1, duration: 0.05, immediateRender: false }, 0.2)
-    .to(".calls__header", { scale: 0.3, autoAlpha: 0, y: 40, duration: 0.08, ease: "power3.in" }, 0.25)
+    .to(".calls__header", { scale: 0.2, autoAlpha: 0, duration: 0.1, ease: "power3.in" }, 0.25)
     .fromTo(frame, { scale: 0 }, { scale: 1, duration: 0.1, ease: "back.out(1.6)" }, 0.3)
     .from(".calls__face", { yPercent: 40, autoAlpha: 0, duration: 0.08, ease: "power3.out" }, 0.34)
     .to(".calls__wave", { autoAlpha: 1, duration: 0.05 }, 0.38)
@@ -649,11 +610,9 @@ function bots() {
   gsap.set(".bots__rudy", { yPercent: 110 });
   const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".bots__stage", start: "top 85%", end: "center 45%", scrub: 0.8 } });
   tl.from(".bots__robotwrap", { yPercent: 50, rotation: -22, scale: 0.55, autoAlpha: 0, duration: 0.4, ease: "power3.out" }, 0)
-    .from(".bb-start", { x: -50, y: 30, scale: 0.6, autoAlpha: 0, duration: 0.2, ease: "back.out(2)" }, 0.28)
-    .from(".bb-msg", { x: 80, y: 40, scale: 0.8, rotation: 5, autoAlpha: 0, duration: 0.25, ease: "power3.out" }, 0.38)
-    .from(".bb-inline", { y: 60, scale: 0.85, rotation: -4, autoAlpha: 0, duration: 0.25, ease: "power3.out" }, 0.52)
+    .from(".bots__phonewrap", { y: 160, rotation: -8, autoAlpha: 0, duration: 0.4, ease: "power3.out" }, 0.15)
     .to(".bots__rudy", { yPercent: 30, duration: 0.2, ease: "power3.out" }, 0.72)
-    .to(".bots__robot .rb-tilt", { rotation: 7, transformOrigin: "50% 100%", duration: 0.2 }, 0.74);
+    .to(".bots__robot .rb-tilt", { rotation: -8, transformOrigin: "50% 100%", duration: 0.2 }, 0.74);
 
   // idle: antenna wiggle, bow-lines flicker, blinking
   const idle = gsap.timeline({ repeat: -1, repeatDelay: 1.2 });

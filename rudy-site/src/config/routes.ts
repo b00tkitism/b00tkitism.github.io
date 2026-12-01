@@ -6,7 +6,7 @@ export interface RouteInfo {
 }
 
 export const routes = {
-  home: { path: "/", title: "رودی", description: "رودی، پیام‌رسانی سریع و روان؛ قابل استفاده از طریق اینترنت و شبکه ملی اطلاعات، بدون نیاز به فیلترشکن." },
+  home: { path: "/", title: "رودی", description: "رودی، پیام‌رسانی سریع و روان؛ در دسترس از طریق اینترنت و شبکه ملی اطلاعات." },
   download: { path: "/download/", title: "دریافت رودی", description: "دانلود مستقیم رودی، نسخه وب و شرایط ایجاد حساب در دوره بتای عمومی." },
   beta: { path: "/beta/", title: "بتای عمومی", description: "مزایا، مراحل درخواست و شرایط عضویت در بتای عمومی رودی." },
   premium: { path: "/premium/", title: "رودی پرمیوم", description: "اشتراک پرمیوم رودی و شرایط پرمیوم رایگان کاربران بتای عمومی." },

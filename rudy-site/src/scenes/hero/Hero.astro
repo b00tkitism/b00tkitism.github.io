@@ -12,23 +12,10 @@ import { href } from "../../config/url";
 import chatsLight from "../../assets/screens/chats-light.jpg";
 import chatDark from "../../assets/screens/chat-dark.jpg";
 import profileLight from "../../assets/screens/profile-light.jpg";
-import voice from "../../assets/ui/voice-light.png";
-import gifts from "../../assets/ui/gifts-light.png";
-import inline from "../../assets/ui/inline-light.png";
-import username from "../../assets/ui/username-light.png";
-import reply from "../../assets/ui/reply-light.png";
-import rowMahdi from "../../assets/ui/row-mahdi.png";
+import chatsDark from "../../assets/screens/chats-dark.jpg";
 
 const t = home.hero;
 const words = t.lead.split(" ");
-const frags = [
-  { src: voice, alt: "پیام صوتی", cls: "f-voice" },
-  { src: gifts, alt: "هدایای پروفایل", cls: "f-gifts" },
-  { src: inline, alt: "دکمه‌های ربات", cls: "f-inline" },
-  { src: username, alt: "نام کاربری", cls: "f-user" },
-  { src: reply, alt: "پاسخ به پیام", cls: "f-reply" },
-  { src: rowMahdi, alt: "گفت‌وگو در فهرست", cls: "f-row" },
-];
 ---
 <section class="hero scene" id="top" data-nav-theme="light" aria-labelledby="hero-title">
   <div class="hero__pin">
@@ -52,12 +39,9 @@ const frags = [
         <div class="hero__phones">
           <Phone class="hp hp-l" src={chatDark} alt="" sizes="(max-width: 760px) 40vw, 300px" />
           <Phone class="hp hp-r" src={profileLight} alt="" sizes="(max-width: 760px) 40vw, 300px" />
-          <Phone class="hp hp-main" src={chatsLight} alt="" eager sizes="(max-width: 760px) 50vw, 340px" />
-          {frags.map((f) => (
-            <div class:list={["frag", f.cls]}>
-              <Screen src={f.src} alt="" sizes="320px" widths={[Math.min(640, f.src.width)]} />
-            </div>
-          ))}
+          <Phone class="hp hp-main" src={chatsLight} alt="" eager sizes="(max-width: 760px) 50vw, 340px">
+            <div class="hp-dark"><Screen src={chatsDark} alt="" sizes="(max-width: 760px) 50vw, 340px" /></div>
+          </Phone>
         </div>
         <Rudy class="hero__rudy" data-alive />
       </div>
@@ -156,23 +140,12 @@ const frags = [
     transform: translate(60%, -4%) rotate(7deg);
     z-index: 2;
   }
-  .frag {
+  .hp-dark {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 4;
-    width: clamp(150px, 15vw, 260px);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 24px 40px -24px rgba(0, 0, 0, 0.4);
-    opacity: 0;
-    visibility: hidden;
+    inset: 0;
+    z-index: 2;
+    clip-path: circle(0% at 88% 6%);
   }
-  .frag :global(img) {
-    width: 100%;
-  }
-  .f-gifts { width: clamp(190px, 19vw, 330px); }
-  .f-row { width: clamp(200px, 19vw, 330px); border-radius: 12px; }
 
   .hero__stage :global(.hero__rudy) {
     position: absolute;
@@ -242,10 +215,6 @@ const frags = [
     .hero__phones :global(.hp-main) {
       --pw: min(46vw, 31svh);
     }
-    .frag {
-      width: 44vw;
-    }
-    .f-gifts, .f-row { width: 54vw; }
     .hero__stage :global(.hero__rudy) {
       width: 84px;
       inset-inline-end: 0;

@@ -1,7 +1,7 @@
 ---
 import Eyebrow from "../../components/typography/Eyebrow.astro";
 import Button from "../../components/ui/Button.astro";
-import Screen from "../../components/product/Screen.astro";
+import Phone from "../../components/product/Phone.astro";
 import Robot from "../../components/mascot/Robot.astro";
 import Rudy from "../../components/mascot/Rudy.astro";
 import { home } from "../../content/home";
@@ -9,8 +9,7 @@ import { featuredBots, platformFeatures } from "../../content/bots";
 import { site } from "../../config/site";
 import { routes } from "../../config/routes";
 import { href } from "../../config/url";
-import botmsg from "../../assets/ui/botmsg-light.png";
-import inline from "../../assets/ui/inline-light.png";
+import inboxLight from "../../assets/screens/inbox-light.jpg";
 const t = home.bots;
 const docs = site.links.developerDocs ?? href(routes.developers.path);
 const bots = featuredBots.filter((b) => b.verified);
@@ -35,12 +34,8 @@ const bots = featuredBots.filter((b) => b.verified);
       <div class="bots__robotwrap">
         <Robot uid="botsrb" class="bots__robot" data-alive label="شخصیت ربات رودی" />
       </div>
-      <div class="bb bb-start ltr" aria-hidden="true">/start <svg viewBox="0 0 22 12"><path d="M1 6.5l3.5 3.5L12 2.5M9 10l7.5-7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
-      <figure class="bb bb-msg">
-        <Screen src={botmsg} alt="پاسخ ربات Inbox: لینک اختصاصی برای دریافت پیام ناشناس" sizes="420px" widths={[botmsg.width]} />
-      </figure>
-      <div class="bb bb-inline">
-        <Screen src={inline} alt="دکمه‌های تعاملی ربات: اشتراک‌گذاری لینک و تنظیمات" sizes="420px" widths={[inline.width]} />
+      <div class="bots__phonewrap">
+        <Phone class="bots__phone" src={inboxLight} alt="گفت‌وگو با ربات Inbox در رودی، با دکمه‌های تعاملی" sizes="(max-width: 1023px) 50vw, 320px" />
       </div>
       <div class="bots__peek" aria-hidden="true"><Rudy data-alive class="bots__rudy" /></div>
       <p class="bots__cap small">{t.exampleCaption}</p>
@@ -112,10 +107,10 @@ const bots = featuredBots.filter((b) => b.verified);
   }
   .bots__robotwrap {
     position: absolute;
-    inset: 0 0 8%;
+    inset: 0 0 8% 40%;
     margin: auto;
     height: fit-content;
-    width: 50%;
+    width: 46%;
     z-index: 2;
   }
   .bots__robotwrap :global(.bots__robot) {
@@ -123,44 +118,17 @@ const bots = featuredBots.filter((b) => b.verified);
     color: var(--black);
     cursor: pointer;
   }
-  .bb {
+  .bots__phonewrap {
     position: absolute;
-    margin: 0;
+    left: 2%;
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
+    height: fit-content;
     z-index: 3;
   }
-  .bb :global(img) {
-    width: 100%;
-    border-radius: 18px;
-  }
-  .bb-start {
-    top: 6%;
-    left: 6%;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border-radius: 18px 18px 6px 18px;
-    background: var(--black);
-    color: var(--white);
-    font-weight: 600;
-  }
-  .bb-start svg {
-    width: 20px;
-  }
-  .bb-msg {
-    top: 2%;
-    right: -2%;
-    width: 56%;
-    border-radius: 18px;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 50px -30px rgba(0, 0, 0, 0.35);
-  }
-  .bb-inline {
-    bottom: 12%;
-    left: 0;
-    width: 56%;
-    background: var(--white);
-    border-radius: 18px;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 50px -30px rgba(0, 0, 0, 0.35);
+  .bots__phonewrap :global(.bots__phone) {
+    --pw: clamp(220px, 19vw, 300px);
   }
   .bots__peek {
     position: absolute;
@@ -229,7 +197,6 @@ const bots = featuredBots.filter((b) => b.verified);
       grid-template-columns: 1fr;
       gap: 2px;
     }
-    .bb-msg { width: 64%; }
-    .bb-inline { width: 64%; bottom: 14%; }
+    .bots__phonewrap :global(.bots__phone) { --pw: 44vw; }
   }
 </style>

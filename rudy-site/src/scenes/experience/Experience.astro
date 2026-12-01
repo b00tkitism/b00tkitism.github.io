@@ -12,13 +12,6 @@ import inboxL from "../../assets/screens/inbox-light.jpg";
 import inboxD from "../../assets/screens/inbox-dark.jpg";
 import profL from "../../assets/screens/profile-light.jpg";
 import profD from "../../assets/screens/profile-dark.jpg";
-import msg1 from "../../assets/ui/msg1-light.png";
-import sent1 from "../../assets/ui/sent1-light.png";
-import photo from "../../assets/ui/photo-light.png";
-import voice from "../../assets/ui/voice-light.png";
-import reply from "../../assets/ui/reply-light.png";
-import gifts from "../../assets/ui/gifts-light.png";
-import username from "../../assets/ui/username-light.png";
 
 const t = home.experience;
 const screens = {
@@ -27,7 +20,6 @@ const screens = {
 };
 const alts: Record<string, string> = { chats: "فهرست گفت‌وگوها", chat: "صفحه گفت‌وگوی شخصی", inbox: "گفت‌وگو با ربات Inbox", profile: "پروفایل کاربر" };
 const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2 });
-const bars = Array.from({ length: 36 }, (_, i) => 0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.45)));
 ---
 <section class="exp scene" id="experience" data-nav-theme="light" aria-labelledby="exp-title">
   <div class="exp__pin">
@@ -68,53 +60,23 @@ const bars = Array.from({ length: 36 }, (_, i) => 0.25 + 0.75 * Math.abs(Math.si
         <div class="exp__bgbow" aria-hidden="true"><Bow lines={false} /></div>
         <div class="phone exp__phone">
           <div class="phone__screen">
+            <div class="exp__cam">
             {(["light", "dark"] as const).map((theme) => (
               <div class={`exp__layer exp__layer--${theme}`} aria-hidden={theme === "dark" ? "true" : undefined}>
                 {(["chats", "chat", "inbox", "profile"] as const).map((k) => (
                   <div class={`sc sc-${k}`} data-sc={k}>
-                    <Screen src={screens[theme][k]} alt={theme === "light" ? alts[k] : ""} sizes="(max-width: 1023px) 64vw, 380px" />
+                    <Screen src={screens[theme][k]} alt={theme === "light" ? alts[k] : ""} sizes="(max-width: 1023px) 100vw, 716px" />
                   </div>
                 ))}
               </div>
             ))}
+            </div>
+            <div class="exp__spot" aria-hidden="true"></div>
             <div class="exp__hl" aria-hidden="true"></div>
             <div class="exp__tap" aria-hidden="true"></div>
           </div>
         </div>
 
-        <div class="co co-send" aria-hidden="true">
-          <div class="co__img co__in"><Screen src={msg1} alt="" sizes="300px" widths={[msg1.width]} /></div>
-          <div class="co__img co__out"><Screen src={sent1} alt="" sizes="300px" widths={[sent1.width]} /></div>
-          <div class="co__status">
-            <svg viewBox="0 0 40 20" class="tick">
-              <circle class="tick-clock" cx="12" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-              <path class="tick-clock" d="M12 6.5V10l2.2 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              <path class="tick-1" d="M5 10.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <path class="tick-2" d="M17 14.5l9-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <span class="co__statuslabel"><span class="s0">در حال ارسال</span><span class="s1">ارسال شد</span><span class="s2">خوانده شد</span></span>
-          </div>
-        </div>
-        <div class="co co-photo" aria-hidden="true">
-          <div class="co__img"><Screen src={photo} alt="" sizes="420px" widths={[photo.width]} /></div>
-        </div>
-        <div class="co co-voice" aria-hidden="true">
-          <div class="co__img co__voiceimg"><Screen src={voice} alt="" sizes="360px" widths={[voice.width]} /><span class="co__playhead"></span></div>
-          <div class="co__wave">
-            {bars.map((h) => <span style={`--h:${h.toFixed(2)}`}></span>)}
-          </div>
-        </div>
-        <div class="co co-reply" aria-hidden="true">
-          <div class="co__img"><Screen src={reply} alt="" sizes="380px" widths={[reply.width]} /></div>
-          <div class="co__react">
-            <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8.1 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.5 0 5.6 3.6 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor" /></svg>
-            <Bow class="co__reactbow" lines={true} />
-          </div>
-        </div>
-        <div class="co co-profile" aria-hidden="true">
-          <div class="co__img"><Screen src={username} alt="" sizes="380px" widths={[username.width]} /></div>
-          <div class="co__img"><Screen src={gifts} alt="" sizes="420px" widths={[gifts.width]} /></div>
-        </div>
       </div>
     </div>
   </div>
@@ -247,9 +209,27 @@ const bars = Array.from({ length: 36 }, (_, i) => 0.25 + 0.75 * Math.abs(Math.si
     --pw: min(370px, calc(min(82svh, 820px) * 0.466 * 0.92));
     z-index: 2;
   }
+  .exp__cam {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
   .exp__layer {
     position: absolute;
     inset: 0;
+  }
+  .exp__spot {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 50%;
+    height: 0;
+    border-radius: 16px;
+    box-shadow: 0 0 0 2px #000, 0 0 0 999px rgba(0, 0, 0, 0.38);
+    opacity: 0;
+    z-index: 3;
+    pointer-events: none;
   }
   .exp__layer--dark {
     clip-path: circle(0% at 88% 6%);
@@ -285,125 +265,6 @@ const bars = Array.from({ length: 36 }, (_, i) => 0.25 + 0.75 * Math.abs(Math.si
     pointer-events: none;
   }
 
-  .co {
-    position: absolute;
-    z-index: 5;
-    display: grid;
-    gap: 10px;
-    justify-items: start;
-    visibility: hidden;
-    inset-inline-end: 0;
-  }
-  .co__img {
-    position: relative;
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--white);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 30px 50px -28px rgba(0, 0, 0, 0.35);
-  }
-  .co__img :global(img) {
-    width: 100%;
-  }
-  .co-send {
-    top: 24%;
-    width: min(330px, 30vw);
-  }
-  .co-send .co__out {
-    justify-self: end;
-    width: 72%;
-  }
-  .co-send .co__in {
-    width: 100%;
-  }
-  .co__status {
-    justify-self: end;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    background: var(--black);
-    color: var(--white);
-    padding: 6px 12px 6px 8px;
-    border-radius: 999px;
-  }
-  .co__status .tick {
-    width: 34px;
-    height: 18px;
-  }
-  .co__statuslabel {
-    display: grid;
-  }
-  .co__statuslabel > span {
-    grid-area: 1 / 1;
-  }
-  .co-photo {
-    top: 12%;
-    width: min(360px, 32vw);
-  }
-  .co-voice {
-    top: 30%;
-    width: min(340px, 31vw);
-  }
-  .co__voiceimg {
-    width: 100%;
-  }
-  .co__playhead {
-    position: absolute;
-    top: 18%;
-    bottom: 40%;
-    left: 31%;
-    width: 2px;
-    background: var(--black);
-    border-radius: 2px;
-  }
-  .co__wave {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    height: 56px;
-    width: 100%;
-    padding-inline: 4px;
-  }
-  .co__wave span {
-    flex: 1;
-    height: calc(var(--h) * 100%);
-    background: var(--black);
-    border-radius: 4px;
-    transform-origin: center;
-  }
-  .co-reply {
-    top: 58%;
-    width: min(360px, 32vw);
-  }
-  .co__react {
-    position: absolute;
-    top: -26px;
-    inset-inline-end: 18px;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: var(--black);
-    color: var(--white);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 0 0 4px var(--white);
-  }
-  .co__react > svg:first-child {
-    width: 26px;
-  }
-  .co__react :global(.co__reactbow) {
-    position: absolute;
-    width: 46px;
-    top: -26px;
-    inset-inline-start: -30px;
-    color: var(--black);
-    opacity: 0;
-  }
-  .co-profile {
-    top: 46%;
-    width: min(380px, 34vw);
-  }
 
   @media (max-width: 1023px) {
     .exp__pin {
@@ -459,25 +320,8 @@ const bars = Array.from({ length: 36 }, (_, i) => 0.25 + 0.75 * Math.abs(Math.si
     .exp__phone {
       --pw: min(64vw, calc((100svh - var(--nav-h) - 210px) * 0.466));
     }
-    .co {
-      left: 0;
-      right: 0;
-      margin-inline: auto;
-      justify-items: center;
-    }
-    .co-send, .co-photo, .co-voice, .co-reply, .co-profile {
-      width: min(84vw, 360px);
-      top: auto;
-      bottom: 4%;
-    }
-    .co-photo {
-      width: min(64vw, 300px);
-    }
   }
   :global(html:not(.motion)) .exp__pin {
     min-height: auto;
-  }
-  :global(html:not(.motion)) .co {
-    display: none;
   }
 </style>

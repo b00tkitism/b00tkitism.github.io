@@ -1,10 +1,10 @@
 ---
-import Screen from "../../components/product/Screen.astro";
+import Phone from "../../components/product/Phone.astro";
 import Eyebrow from "../../components/typography/Eyebrow.astro";
 import Rudy from "../../components/mascot/Rudy.astro";
 import Robot from "../../components/mascot/Robot.astro";
 import { home } from "../../content/home";
-import header from "../../assets/ui/header-light.png";
+import chatLight from "../../assets/screens/chat-light.jpg";
 const t = home.calls;
 const N = 96;
 const bars = Array.from({ length: N }, (_, i) => {
@@ -25,8 +25,9 @@ const bars = Array.from({ length: N }, (_, i) => {
 
     <div class="calls__stage" aria-hidden="true">
       <div class="calls__header">
-        <Screen src={header} alt="" sizes="520px" widths={[header.width]} />
-        <span class="calls__ring"></span>
+        <Phone src={chatLight} alt="" sizes="320px">
+          <span class="calls__ring"></span>
+        </Phone>
       </div>
 
       <svg class="calls__wave" viewBox={`0 0 ${N * 20} 400`} preserveAspectRatio="none">
@@ -89,24 +90,24 @@ const bars = Array.from({ length: N }, (_, i) => {
     inset: 0;
     margin: auto;
     height: fit-content;
-    width: min(520px, 80vw);
-    border-radius: 22px;
-    overflow: hidden;
+    width: fit-content;
     z-index: 3;
+    transform-origin: 50% 10%;
   }
-  .calls__header :global(img) {
-    width: 100%;
+  .calls__header :global(.phone) {
+    --pw: min(260px, calc((100svh - 360px) * 0.466));
   }
   .calls__ring {
     position: absolute;
     left: 82.5%;
-    top: 54%;
-    width: 64px;
-    height: 64px;
-    margin: -32px 0 0 -32px;
+    top: 6.8%;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
     border-radius: 50%;
     border: 2px solid var(--black);
     opacity: 0;
+    z-index: 3;
   }
   .calls__wave {
     position: absolute;
