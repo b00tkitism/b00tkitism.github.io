@@ -26,7 +26,7 @@ const uid = `rm${Math.random().toString(36).slice(2, 8)}`;
     </mask>
   </defs>
   {filled && <path class="r-fill" d={b.fill} />}
-  <path class="r-patch" d={b.patch} fill="none" stroke="currentColor" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="r-patch" d={b.patch} fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
   <path class="part r-body" fill-rule="evenodd" d={p.body[0]} mask={`url(#${uid})`} />
   <path class="part r-hair" fill-rule="evenodd" d={p.hair[0]} />
   <g class="r-brows">
