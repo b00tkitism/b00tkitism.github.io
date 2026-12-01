@@ -5,6 +5,7 @@ import StatusBar from "../../components/product/StatusBar.astro";
 import Button from "../../components/ui/Button.astro";
 import Bow from "../../components/mascot/Bow.astro";
 import Rudy from "../../components/mascot/Rudy.astro";
+import { rudyBowArt } from "../../components/mascot/art-data";
 import { home } from "../../content/home";
 import { site, phaseLabel } from "../../config/site";
 import { routes } from "../../config/routes";
@@ -44,9 +45,13 @@ const words = t.lead.split(" ");
             <div class="hp-dark"><Screen src={chatsDark} alt="" sizes="(max-width: 760px) 50vw, 340px" /><StatusBar ink="light" /></div>
           </Phone>
         </div>
-        <Rudy class="hero__rudy" data-alive />
       </div>
+      <div class="hero__rudywrap" aria-hidden="true"><Rudy class="hero__rudy" filled data-alive /></div>
     </div>
+    <svg class="hero__flybow" viewBox={rudyBowArt.box.join(" ")} aria-hidden="true" focusable="false">
+      <path class="fb-paper" d={rudyBowArt.sil} />
+      <path fill-rule="evenodd" d={rudyBowArt.bow} />
+    </svg>
     <div class="hero__curtain" aria-hidden="true"></div>
     <div class="hero__cue small" aria-hidden="true"><span></span></div>
   </div>
@@ -148,17 +153,32 @@ const words = t.lead.split(" ");
     clip-path: circle(0% at 88% 6%);
   }
 
-  .hero__stage :global(.hero__rudy) {
+  .hero__rudywrap {
     position: absolute;
     z-index: 5;
-    width: clamp(120px, 12vw, 210px);
-    inset-inline-end: 2%;
-    bottom: 2%;
+    width: min(23%, 330px);
+    left: calc(var(--gutter) * 0.5);
+    bottom: -4%;
+    pointer-events: auto;
+  }
+  .hero__rudywrap :global(.hero__rudy) {
+    width: 100%;
     color: var(--black);
-    background: var(--white);
-    border-radius: 50%;
-    padding: 6%;
-    box-shadow: 0 0 0 1px var(--line);
+    overflow: visible;
+  }
+  .hero__flybow {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 150;
+    visibility: hidden;
+    pointer-events: none;
+    transform-origin: 0 0;
+    fill: var(--black);
+    overflow: visible;
+  }
+  .fb-paper {
+    fill: var(--white);
   }
   .hero__curtain {
     position: absolute;
@@ -216,10 +236,12 @@ const words = t.lead.split(" ");
     .hero__phones :global(.hp-main) {
       --pw: min(46vw, 31svh);
     }
-    .hero__stage :global(.hero__rudy) {
-      width: 84px;
-      inset-inline-end: 0;
-      bottom: 0;
+    .hero__rudywrap {
+      width: 34vw;
+      max-width: 200px;
+      left: var(--gutter);
+      top: 2px;
+      bottom: auto;
     }
     .hero__bgbow {
       width: 130vw;

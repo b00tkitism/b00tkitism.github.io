@@ -436,11 +436,11 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 7.5% 6.5%;
+  padding-inline: 8% 7%;
   direction: ltr;
   font-family: var(--font);
-  font-size: calc(var(--pw) * 0.036);
-  font-weight: 650;
+  font-size: calc(var(--pw) * 0.027);
+  font-weight: 500;
   line-height: 1;
   pointer-events: none;
 }
@@ -456,7 +456,7 @@ button {
   gap: 0.35em;
 }
 .sbar__icons svg {
-  height: 0.8em;
+  height: 0.72em;
   width: auto;
   fill: currentColor;
 }

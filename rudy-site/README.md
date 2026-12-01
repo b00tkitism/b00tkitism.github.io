@@ -30,6 +30,5 @@ BASE=/ OUT_DIR=dist npm run build   # برای میزبانی روی ریشه د
 
 - مقداردهی `androidDownload`، `webApp`، `betaRegistrationBot`، `developerDocs` در `site.ts`
 - `supportRudy` فعلاً `https://rudy.chat/rudy` فرض شده است — بررسی شود
-- املای شناسه تلگرام (`@RudyMessengwe`) بررسی شود
 - متن نهایی حریم خصوصی (`privacyApproved` در `content/security.ts`) و قوانین استفاده
 - تاریخ اطلاعیه‌ها در `content/news.ts`

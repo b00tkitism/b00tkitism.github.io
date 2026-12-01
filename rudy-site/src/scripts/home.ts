@@ -36,7 +36,7 @@ function wordsIn(sel: string, trigger: string, start = "top 70%") {
 }
 
 /** Eyes follow the pointer */
-function eyesFollow(svg: SVGElement | null, eyesSel: string, range = 14) {
+function eyesFollow(svg: SVGElement | null, eyesSel: string, range = 14, active: () => boolean = () => true) {
   if (!svg) return;
   const eyes = $$(eyesSel, svg);
   const xTo = eyes.map((e) => gsap.quickTo(e, "x", { duration: 0.6, ease: "power3.out" }));
@@ -45,7 +45,7 @@ function eyesFollow(svg: SVGElement | null, eyesSel: string, range = 14) {
     "pointermove",
     (ev) => {
       const r = svg.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh()) return;
+      if (r.bottom < 0 || r.top > vh() || !active()) return;
       const dx = gsap.utils.clamp(-1, 1, (ev.clientX - (r.left + r.width / 2)) / (vw() / 2));
       const dy = gsap.utils.clamp(-1, 1, (ev.clientY - (r.top + r.height / 2)) / (vh() / 2));
       xTo.forEach((f) => f(dx * range));
@@ -77,7 +77,7 @@ function heroIntro() {
     .from(".hp-main", { y: 160, rotation: 5, autoAlpha: 0, duration: 1.5 }, 0.05)
     .from(".hp-l", { y: 220, rotation: 0, autoAlpha: 0, duration: 1.6 }, 0.18)
     .from(".hp-r", { y: 220, rotation: 0, autoAlpha: 0, duration: 1.6 }, 0.24)
-    .from(".hero__rudy", { scale: 0, rotation: -40, duration: 1.2, ease: "back.out(1.7)" }, 0.7)
+    .from(".hero__rudy", { yPercent: 40, rotation: -8, autoAlpha: 0, transformOrigin: "50% 100%", duration: 1.3, ease: "expo.out" }, 0.45)
     .from(".hero__bgbow", { rotation: -14, scale: 0.86, autoAlpha: 0, duration: 2.2 }, 0);
 
   // idle float of the side phones once the intro has landed
@@ -97,7 +97,7 @@ function heroIntro() {
     py(ny * -12);
     bgx(nx * 30);
   });
-  eyesFollow($(".hero__rudy") as unknown as SVGElement, ".r-eye", 16);
+  eyesFollow($(".hero__rudy") as unknown as SVGElement, ".r-eye", 16, () => window.scrollY < 8);
   const browUp = gsap.timeline({ paused: true }).to(".hero__rudy .r-brow-r", { y: -40, rotation: -6, duration: 0.3, ease: "back.out(3)", transformOrigin: "50% 50%" });
   $(".hero__rudy").addEventListener("pointerenter", () => browUp.play());
   $(".hero__rudy").addEventListener("pointerleave", () => browUp.reverse());
@@ -130,7 +130,7 @@ function heroScroll(desktop: boolean) {
     scrollTrigger: {
       trigger: ".hero",
       start: "top top",
-      end: desktop ? "+=170%" : "+=130%",
+      end: desktop ? "+=160%" : "+=115%",
       pin,
       anticipatePin: 1,
       scrub: 1,
@@ -147,8 +147,45 @@ function heroScroll(desktop: boolean) {
     .to(".hero__bgbow", { rotation: 30, scale: 1.25, autoAlpha: 0, duration: 0.5 }, 0)
     .to(".hp-l", { xPercent: -170, yPercent: 40, rotation: -26, autoAlpha: 0, duration: 0.42, ease: "power2.in" }, 0.02)
     .to(".hp-r", { xPercent: 170, yPercent: -30, rotation: 24, autoAlpha: 0, duration: 0.42, ease: "power2.in" }, 0.02)
-    .to(".hero__rudy", { y: 320, rotation: 24, duration: 0.35, ease: "power2.in" }, 0.04)
+    .to(".hero__rudy .r-eye", { x: 18, y: -34, duration: 0.08 }, 0)
+    .to(".hero__rudy .r-brow", { y: -36, duration: 0.06, transformOrigin: "50% 50%" }, 0.02)
+    .to(".hero__rudy", { yPercent: 120, rotation: 10, duration: 0.3, ease: "power2.in" }, 0.24)
     .to(main, { x: dx, y: dy, scale, duration: 0.42, ease: "power2.inOut" }, 0.06);
+
+  // Rudy's bow lifts off her head and becomes the bow of the navbar logo
+  const fly = document.querySelector<SVGSVGElement>(".hero__flybow");
+  const wrap = $(".hero__rudywrap");
+  const logoBow = document.querySelector<SVGElement>("[data-nav] .logo__bow");
+  if (fly && logoBow) {
+    document.body.appendChild(fly);
+    const [bx, by, bw, bh] = (fly.getAttribute("viewBox") ?? "0 0 1 1").split(" ").map(Number);
+    const RW = 1162;
+    const from = () => {
+      const p = pin.getBoundingClientRect();
+      const r = wrap.getBoundingClientRect();
+      const s = r.width / RW;
+      return { x: r.left - p.left + bx * s, y: r.top - p.top + by * s, w: bw * s };
+    };
+    const to = () => {
+      const l = logoBow.getBoundingClientRect();
+      const f = from();
+      const tw = l.width * 0.84;
+      const cx = l.left + l.width * 0.473;
+      const cy = l.top + l.height * 0.585;
+      return { x: cx - f.w / 2, y: cy - (f.w * bh) / bw / 2, s: tw / f.w };
+    };
+    gsap.set(logoBow, { autoAlpha: 0 });
+    tl.set(fly, { visibility: "visible" }, 0.001)
+      .set(".hero__rudy .r-bow", { autoAlpha: 0 }, 0.001)
+      .fromTo(
+        fly,
+        { width: () => from().w, x: () => from().x, y: () => from().y, scale: 1, rotation: 0, transformOrigin: "50% 50%" },
+        { width: () => from().w, x: () => to().x, y: () => to().y, scale: () => to().s, rotation: -360, duration: 0.2, ease: "power2.inOut", immediateRender: false },
+        0.002
+      )
+      .fromTo(logoBow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, 0.2)
+      .set(fly, { visibility: "hidden" }, 0.212);
+  }
 
   // the phone turns dark as it becomes the next scene
   tl.to(main.querySelector(".hp-dark"), { clipPath: "circle(150% at 88% 6%)", duration: 0.3, ease: "power2.inOut" }, 0.42)
@@ -190,7 +227,7 @@ function access(desktop: boolean) {
 
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: ".access", start: "top top", end: desktop ? "+=300%" : "+=240%", pin: ".access__pin", anticipatePin: 1, scrub: 1 },
+    scrollTrigger: { trigger: ".access", start: "top top", end: desktop ? "+=190%" : "+=150%", pin: ".access__pin", anticipatePin: 1, scrub: 1 },
   });
 
   // on small screens the copy steps aside so the stage can use the whole viewport
@@ -288,7 +325,7 @@ function experienceScroll(ctrl: ReturnType<typeof experienceController>, desktop
   const track = $(".exp__track", root);
   const viewport = $(".exp__viewport", root);
   const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-  const flip = () => window.innerHeight * 0.9; // extra scroll for the light → dark finale
+  const flip = () => window.innerHeight * 0.7; // extra scroll for the light → dark finale
 
   ScrollTrigger.create({
     trigger: root,
@@ -380,7 +417,7 @@ function calls(desktop: boolean) {
 
   const tl = gsap.timeline({
     defaults: { ease: "power2.inOut" },
-    scrollTrigger: { trigger: ".calls", start: "top top", end: desktop ? "+=260%" : "+=220%", pin, anticipatePin: 1, scrub: 1 },
+    scrollTrigger: { trigger: ".calls", start: "top top", end: desktop ? "+=200%" : "+=160%", pin, anticipatePin: 1, scrub: 1 },
   });
 
   tl.from(phone, { y: 140, rotationX: 18, autoAlpha: 0, duration: 0.12, ease: "power3.out" }, 0)

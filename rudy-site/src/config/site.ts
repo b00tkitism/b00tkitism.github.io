@@ -31,7 +31,6 @@ export interface RudyWebsiteConfig {
   /** شناسه‌های رسمی برای نمایش متنی */
   handles: {
     rudy: string;
-    /** املای این شناسه باید پیش از انتشار بررسی شود. */
     telegram: string;
   };
 }
@@ -52,7 +51,7 @@ export const site: RudyWebsiteConfig = {
     betaRegistrationBot: null, // TODO: آدرس ربات درخواست عضویت در تلگرام
     developerDocs: null, // TODO: آدرس مستندات توسعه‌دهندگان
     supportRudy: "https://rudy.chat/rudy",
-    supportTelegram: "https://t.me/RudyMessengwe",
+    supportTelegram: "https://t.me/RudyMessenger",
   },
   availability: {
     android: true,
@@ -61,7 +60,7 @@ export const site: RudyWebsiteConfig = {
   },
   handles: {
     rudy: "@rudy",
-    telegram: "@RudyMessengwe",
+    telegram: "@RudyMessenger",
   },
 };
 

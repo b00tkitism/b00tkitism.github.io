@@ -1,9 +1,14 @@
 ---
-/** شخصیت اصلی رودی (نسخه کت‌وشلواری) — اجزا برای انیمیشن تفکیک شده‌اند */
-import { rudyArt } from "./art-data";
-interface Props { class?: string; label?: string; [k: string]: unknown }
-const { class: cls = "", label, ...rest } = Astro.props;
+/**
+ * شخصیت اصلی رودی (نسخه کت‌وشلواری) — اجزا برای انیمیشن تفکیک شده‌اند.
+ * پاپیون رودی جداگانه رسم می‌شود تا بتواند از سر شخصیت جدا شود.
+ */
+import { rudyArt, rudyBowArt } from "./art-data";
+interface Props { class?: string; label?: string; filled?: boolean; [k: string]: unknown }
+const { class: cls = "", label, filled = false, ...rest } = Astro.props;
 const p = rudyArt.parts;
+const b = rudyBowArt;
+const uid = `rm${Math.random().toString(36).slice(2, 8)}`;
 ---
 <svg
   class:list={["art rudy", cls]}
@@ -14,7 +19,15 @@ const p = rudyArt.parts;
   focusable="false"
   {...rest}
 >
-  <path class="part r-body" fill-rule="evenodd" d={p.body[0]} />
+  <defs>
+    <mask id={uid} maskUnits="userSpaceOnUse" x="0" y="0" width={rudyArt.w} height={rudyArt.h}>
+      <rect width={rudyArt.w} height={rudyArt.h} fill="#fff" />
+      <path d={b.cut} fill="#000" />
+    </mask>
+  </defs>
+  {filled && <path class="r-fill" d={b.fill} />}
+  <path class="r-patch" d={b.patch} fill="none" stroke="currentColor" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="part r-body" fill-rule="evenodd" d={p.body[0]} mask={`url(#${uid})`} />
   <path class="part r-hair" fill-rule="evenodd" d={p.hair[0]} />
   <g class="r-brows">
     <path class="part r-brow r-brow-l" fill-rule="evenodd" d={p.browL[0]} />
@@ -25,4 +38,14 @@ const p = rudyArt.parts;
     <path class="part r-eye r-eye-r" fill-rule="evenodd" d={p.eyeR[0]} />
   </g>
   <path class="part r-nose" fill-rule="evenodd" d={p.nose[0]} />
+  <g class="r-bow">
+    <path class="r-bowpaper" d={b.sil} />
+    <path fill-rule="evenodd" d={b.bow} />
+  </g>
 </svg>
+<style>
+  .r-fill,
+  .r-bowpaper {
+    fill: var(--rudy-paper, #fff);
+  }
+</style>
