@@ -175,14 +175,21 @@ function heroScroll(desktop: boolean) {
       return { x: cx - f.w / 2, y: cy - (f.w * bh) / bw / 2, s: tw / f.w };
     };
     gsap.set(logoBow, { autoAlpha: 0 });
-    tl.set(fly, { visibility: "visible" }, 0.001)
-      .set(".hero__rudy .r-bow", { autoAlpha: 0 }, 0.001)
-      .fromTo(
+    // size + place the flying bow before it can ever be shown
+    const place = () => {
+      const f = from();
+      gsap.set(fly, { width: f.w, height: (f.w * bh) / bw, x: f.x, y: f.y, scale: 1, rotation: 0, transformOrigin: "50% 50%" });
+    };
+    place();
+    ScrollTrigger.addEventListener("refreshInit", () => gsap.set(fly, { visibility: "hidden" }));
+    tl.fromTo(
         fly,
-        { width: () => from().w, x: () => from().x, y: () => from().y, scale: 1, rotation: 0, transformOrigin: "50% 50%" },
-        { width: () => from().w, x: () => to().x, y: () => to().y, scale: () => to().s, rotation: -360, duration: 0.2, ease: "power2.inOut", immediateRender: false },
-        0.002
+        { width: () => from().w, height: () => (from().w * bh) / bw, x: () => from().x, y: () => from().y, scale: 1, rotation: 0, transformOrigin: "50% 50%" },
+        { width: () => from().w, height: () => (from().w * bh) / bw, x: () => to().x, y: () => to().y, scale: () => to().s, rotation: -360, duration: 0.2, ease: "power2.inOut" },
+        0
       )
+      .set(fly, { visibility: "visible" }, 0.002)
+      .set(".hero__rudy .r-bow", { autoAlpha: 0 }, 0.002)
       .fromTo(logoBow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, 0.2)
       .set(fly, { visibility: "hidden" }, 0.212);
   }
