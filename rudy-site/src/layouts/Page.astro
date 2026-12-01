@@ -1,0 +1,28 @@
+---
+import Base from "./Base.astro";
+import Eyebrow from "../components/typography/Eyebrow.astro";
+import { routes, type RouteKey } from "../config/routes";
+interface Props { route: RouteKey; lead?: string; label?: string }
+const { route, lead, label } = Astro.props;
+const r = routes[route];
+---
+<Base title={r.title} description={r.description} path={r.path}>
+  <header class="page-head">
+    <div class="wrap page-head__grid">
+      <div class="page-head__copy">
+        <Eyebrow label={label ?? "رودی"} />
+        <h1 class="page-head__title" data-reveal="lines"><span class="line-mask"><span>{r.title}</span></span></h1>
+        {lead && <p class="lead" data-reveal data-delay="0.15">{lead}</p>}
+        <slot name="head" />
+      </div>
+      <div class="page-head__art" data-reveal data-delay="0.2" aria-hidden="true">
+        <slot name="art" />
+      </div>
+    </div>
+  </header>
+  <div class="page-body">
+    <div class="wrap">
+      <slot />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,9 @@
+---
+interface Props { index?: string; label: string; class?: string }
+const { index, label, class: cls } = Astro.props;
+---
+<p class:list={["eyebrow", cls]}>
+  {index && <span class="num">{index}</span>}
+  <span class="rule" aria-hidden="true"></span>
+  <span>{label}</span>
+</p>

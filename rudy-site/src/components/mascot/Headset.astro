@@ -1,0 +1,16 @@
+---
+import { headsetArt } from "./art-data";
+interface Props { class?: string; label?: string; [k: string]: unknown }
+const { class: cls = "", label, ...rest } = Astro.props;
+---
+<svg
+  class:list={["art headset", cls]}
+  viewBox={`0 0 ${headsetArt.w} ${headsetArt.h}`}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  focusable="false"
+  {...rest}
+>
+  {headsetArt.parts.all.map((d) => <path class="part" fill-rule="evenodd" d={d} />)}
+</svg>

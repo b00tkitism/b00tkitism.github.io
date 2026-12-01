@@ -1,0 +1,181 @@
+---
+import Stage from "./Stage.astro";
+import Phone from "../../components/product/Phone.astro";
+import Eyebrow from "../../components/typography/Eyebrow.astro";
+import { desktopGeo, mobileGeo } from "./geometry";
+import { home } from "../../content/home";
+import chatDark from "../../assets/screens/chat-dark.jpg";
+const t = home.access;
+---
+<section class="access scene theme-dark" id="access" data-nav-theme="dark" aria-labelledby="access-title">
+  <div class="access__pin">
+    <div class="access__copy wrap">
+      <Eyebrow index={t.index} label={t.label} />
+      <h2 class="access__title h2" id="access-title">
+        {t.title.split(" ").map((w) => <span class="line-mask acc-w"><span>{w}</span></span>)}
+      </h2>
+      <p class="access__body lead">{t.body}</p>
+    </div>
+    <div class="access__stagewrap">
+      <Stage geo={desktopGeo} id="accd" class="acc-stage--d" routes={t.routes} packets={t.packets} />
+      <Stage geo={mobileGeo} id="accm" class="acc-stage--m" routes={t.routes} packets={t.packets} />
+    </div>
+    <div class="access__phone">
+      <Phone src={chatDark} alt="نمونه گفت‌وگو در رودی با تم تیره" sizes="(max-width: 760px) 60vw, 320px" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .access__pin {
+    position: relative;
+    min-height: 100svh;
+    padding-top: calc(var(--nav-h) + clamp(24px, 5vh, 64px));
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: clip;
+  }
+  .access__copy {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    row-gap: 18px;
+    align-items: end;
+  }
+  .access__copy :global(.eyebrow) {
+    grid-column: 1 / -1;
+  }
+  .access__title {
+    font-size: clamp(2.6rem, 1.4rem + 4.6vw, 6.4rem);
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+  }
+  .access__body {
+    max-width: 30em;
+  }
+  .access__stagewrap {
+    position: relative;
+    min-height: 0;
+  }
+  .access__stagewrap :global(.acc-stage) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .access__stagewrap :global(.acc-stage--m) {
+    display: none;
+  }
+  :global(.acc-stage) {
+    color: var(--white);
+    overflow: visible;
+  }
+  :global(.acc-grid line) {
+    stroke: #232323;
+    stroke-width: 1;
+  }
+  :global(.acc-route) {
+    stroke: #5a5a5a;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  :global(.acc-route--mid) {
+    stroke: #3a3a3a;
+    stroke-dasharray: 2 10;
+  }
+  :global(.acc-nodes circle) {
+    fill: var(--night);
+    stroke: #8a8a8a;
+    stroke-width: 2;
+  }
+  :global(.acc-label) {
+    fill: #a3a3a3;
+    font-family: var(--font);
+    font-size: 24px;
+    font-weight: 600;
+  }
+  :global(.acc-dev__body) {
+    fill: #000;
+    stroke: #4a4a4a;
+    stroke-width: 2;
+  }
+  :global(.acc-dev__screen) {
+    fill: #1c1c1c;
+  }
+  :global(.acc-dev__row) {
+    fill: #5c5c5c;
+  }
+  :global(.acc-packet rect) {
+    fill: var(--white);
+  }
+  :global(.acc-packet text) {
+    fill: var(--black);
+    font-family: var(--font);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  :global(.acc-packet) {
+    opacity: 0;
+  }
+  :global(.acc-bow) {
+    fill: var(--white);
+  }
+  :global(.acc-wing),
+  :global(.acc-knot) {
+    opacity: 0;
+  }
+  .access__phone {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    visibility: hidden;
+  }
+  .access__phone :global(.phone) {
+    --pw: clamp(240px, 20vw, 320px);
+  }
+
+  @media (max-width: 1023px) {
+    .access__copy {
+      grid-template-columns: 1fr;
+    }
+    .access__stagewrap :global(.acc-stage--d) {
+      display: none;
+    }
+    .access__stagewrap :global(.acc-stage--m) {
+      display: block;
+    }
+    .access__phone :global(.phone) {
+      --pw: min(58vw, 34svh);
+    }
+    :global(html.motion) .access__stagewrap {
+      position: absolute;
+      inset: calc(var(--nav-h) + 8px) 0 8px;
+    }
+    .access__title {
+      font-size: clamp(2.2rem, 10vw, 3rem);
+    }
+  }
+
+  /* Without JS / reduced motion: show the assembled stage + phone in flow */
+  :global(html:not(.motion)) .access__pin {
+    min-height: auto;
+    padding-bottom: 64px;
+  }
+  :global(html:not(.motion)) .access__stagewrap {
+    height: min(70vh, 620px);
+  }
+  :global(html:not(.motion)) .access__phone {
+    position: relative;
+    visibility: visible;
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+  }
+</style>

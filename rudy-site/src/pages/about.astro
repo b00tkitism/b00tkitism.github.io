@@ -1,0 +1,19 @@
+---
+import Page from "../layouts/Page.astro";
+import Servers from "../components/mascot/Servers.astro";
+import { home } from "../content/home";
+const t = home.about;
+---
+<Page route="about" label="مجموعه" lead={t.body[0]}>
+  <Servers slot="art" data-alive />
+  <section class="section-grid">
+    <h2>هدف</h2>
+    <div class="prose" data-reveal><p>{t.body[1]}</p></div>
+  </section>
+  {t.trust.map((x) => (
+    <section class="section-grid">
+      <h2>{x.title}</h2>
+      <div class="prose" data-reveal><p>{x.body}</p></div>
+    </section>
+  ))}
+</Page>

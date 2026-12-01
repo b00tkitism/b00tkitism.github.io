@@ -1,0 +1,42 @@
+---
+import Bow from "../mascot/Bow.astro";
+import { href } from "../../config/url";
+import { site } from "../../config/site";
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<a href={href("/")} class:list={["logo", cls]} aria-label={`${site.brand.name} — صفحه اصلی`}>
+  <Bow class="logo__bow" />
+  <span class="logo__word">{site.brand.name}</span>
+</a>
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .logo :global(.logo__bow) {
+    width: 38px;
+    height: auto;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .logo:hover :global(.logo__bow) {
+    transform: rotate(-10deg) scale(1.06);
+  }
+  .logo:hover :global(.bow-line) {
+    animation: flick 0.6s var(--ease-out);
+  }
+  .logo__word {
+    transform: translateY(-2px);
+  }
+  @keyframes flick {
+    0% { opacity: 0; }
+    40% { opacity: 1; }
+    60% { opacity: 0.2; }
+    100% { opacity: 1; }
+  }
+</style>

@@ -1,0 +1,265 @@
+---
+import Logo from "./Logo.astro";
+import Bow from "../mascot/Bow.astro";
+import Button from "../ui/Button.astro";
+import { routes, primaryNav } from "../../config/routes";
+import { href } from "../../config/url";
+import { site, phaseLabel } from "../../config/site";
+interface Props { current?: string }
+const { current } = Astro.props;
+const betaTarget = site.links.betaRegistrationBot ?? href(routes.beta.path);
+---
+<header class="nav" data-nav data-theme="light">
+  <div class="nav__inner wrap">
+    <Logo class="nav__logo" />
+    <nav class="nav__links" aria-label="ناوبری اصلی">
+      <ul>
+        {primaryNav.map((k) => (
+          <li>
+            <a href={href(routes[k].path)} aria-current={current === routes[k].path ? "page" : undefined}>
+              {routes[k].title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="nav__cta">
+      <span class="nav__phase"><span class="dot" aria-hidden="true"></span>{phaseLabel[site.release.phase]}</span>
+      <Button href={href(routes.download.path)} size="sm">دریافت رودی</Button>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">منو</span>
+        <span class="bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu theme-black" id="mobile-menu" hidden>
+    <div class="menu__inner wrap">
+      <nav aria-label="منوی موبایل">
+        <ol class="menu__list">
+          {[...primaryNav, "news", "faq", "support"].map((k, i) => (
+            <li class="menu__item">
+              <a href={href(routes[k as keyof typeof routes].path)}>
+                <span class="menu__n">{(i + 1).toLocaleString("fa-IR", { minimumIntegerDigits: 2 })}</span>
+                <span class="menu__t">{routes[k as keyof typeof routes].title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div class="menu__foot">
+        <div class="btn-row">
+          <Button href={href(routes.download.path)}>دریافت رودی</Button>
+          <Button href={betaTarget} variant="line">درخواست عضویت در بتا</Button>
+        </div>
+        <Bow class="menu__bow" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-h);
+    color: var(--black);
+    transition: color 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out), background-color 0.4s var(--ease-out), border-color 0.4s;
+  }
+  .nav.is-scrolled::before {
+    opacity: 1;
+  }
+  .nav[data-theme="dark"] {
+    color: var(--white);
+    --bg: var(--black);
+    --fg: var(--white);
+    --rule: #3a3a3a;
+    --fg-2: #a3a3a3;
+  }
+  .nav[data-theme="dark"]::before {
+    background: var(--night);
+    border-color: #262626;
+  }
+  .nav[data-theme="brand"]::before {
+    background: var(--brand);
+    border-color: #cfcfcf;
+  }
+  .nav.is-open {
+    color: var(--white);
+    --bg: var(--black);
+    --fg: var(--white);
+  }
+  .nav.is-open::before {
+    opacity: 0;
+  }
+  .nav__inner {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav__links ul {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav__links a {
+    position: relative;
+    display: block;
+    padding: 8px 14px;
+    font-size: var(--fs-sm);
+    font-weight: 550;
+    text-decoration: none;
+    border-radius: 999px;
+  }
+  .nav__links a::after {
+    content: "";
+    position: absolute;
+    inset-inline: 14px;
+    bottom: 4px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .nav__links a:hover::after,
+  .nav__links a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+  .nav__cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav__phase {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    opacity: 0.75;
+  }
+  .nav__phase .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse 2.4s infinite;
+  }
+  .nav__toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    place-items: center;
+  }
+  .bars {
+    position: relative;
+    width: 16px;
+    height: 10px;
+    display: block;
+  }
+  .bars i {
+    position: absolute;
+    inset-inline: 0;
+    height: 1.6px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.45s var(--ease-out), top 0.45s var(--ease-out);
+  }
+  .bars i:first-child { top: 0; }
+  .bars i:last-child { top: 8.4px; }
+  .is-open .bars i:first-child { top: 4.2px; transform: rotate(45deg); }
+  .is-open .bars i:last-child { top: 4.2px; transform: rotate(-45deg); }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    padding-top: calc(var(--nav-h) + 24px);
+    overflow-y: auto;
+  }
+  .menu__inner {
+    min-height: calc(100% - 24px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 32px;
+  }
+  .menu__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu__item {
+    border-bottom: 1px solid #262626;
+    overflow: hidden;
+  }
+  .menu__item a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    text-decoration: none;
+  }
+  .menu__n {
+    font-size: var(--fs-xs);
+    color: #737373;
+    font-variant-numeric: tabular-nums;
+  }
+  .menu__t {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .menu__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .menu__foot :global(.menu__bow) {
+    width: 72px;
+    color: var(--white);
+  }
+
+  @media (max-width: 900px) {
+    .nav__links,
+    .nav__phase {
+      display: none;
+    }
+    .nav__toggle {
+      display: grid;
+    }
+  }
+  @media (max-width: 420px) {
+    .nav__cta :global(.btn) {
+      display: none;
+    }
+    .nav.is-open .nav__cta :global(.btn) {
+      display: none;
+    }
+  }
+</style>

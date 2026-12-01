@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rudy.chat/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://rudy.chat/download/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/beta/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/premium/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/developers/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/about/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/news/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/faq/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/privacy/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/terms/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rudy.chat/support/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+</urlset>

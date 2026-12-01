@@ -1,0 +1,14 @@
+---
+import Page from "../layouts/Page.astro";
+import Bow from "../components/mascot/Bow.astro";
+import Button from "../components/ui/Button.astro";
+import { routes } from "../config/routes";
+import { href } from "../config/url";
+---
+<Page route="terms" label="اطلاعات" lead="متن رسمی شرایط استفاده از رودی پس از تأیید نهایی در این صفحه منتشر می‌شود.">
+  <Bow slot="art" lines={false} />
+  <p class="notice" data-reveal>
+    <span>تا زمان انتشار متن رسمی، برای پرسش درباره شرایط استفاده از طریق کانال‌های پشتیبانی با رودی در ارتباط باشید.</span>
+  </p>
+  <div class="btn-row" style="margin-top:28px"><Button href={href(routes.support.path)} variant="line" arrow>پشتیبانی</Button></div>
+</Page>

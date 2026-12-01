@@ -1,0 +1,152 @@
+---
+import Logo from "./Logo.astro";
+import Bow from "../mascot/Bow.astro";
+import { routes, footerNav } from "../../config/routes";
+import { href } from "../../config/url";
+import { site, phaseLabel } from "../../config/site";
+const year = new Date().getFullYear();
+const faYear = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric" }).format(new Date());
+---
+<footer class="footer theme-black" data-nav-theme="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo />
+        <p class="small">پیام‌رسان رودی — {phaseLabel[site.release.phase]}</p>
+        <ul class="footer__channels">
+          <li><span>رودی</span><a href={site.links.supportRudy} target="_blank" rel="noopener" class="ltr">{site.handles.rudy}</a></li>
+          <li><span>تلگرام</span><a href={site.links.supportTelegram} target="_blank" rel="noopener" class="ltr">{site.handles.telegram}</a></li>
+        </ul>
+      </div>
+      {footerNav.map((col) => (
+        <nav class="footer__col" aria-label={col.title}>
+          <h2>{col.title}</h2>
+          <ul>
+            {col.items.map((it) =>
+              "route" in it ? (
+                <li><a href={href(routes[it.route].path)}>{routes[it.route].title}</a></li>
+              ) : site.links[it.link] ? (
+                <li><a href={site.links[it.link]!} target="_blank" rel="noopener">{it.label}</a></li>
+              ) : (
+                <li><span class="pending">{it.label} <small>به‌زودی</small></span></li>
+              )
+            )}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="footer__mark" aria-hidden="true">
+      <span class="footer__word">رودی</span>
+      <Bow class="footer__bow" />
+    </div>
+    <div class="footer__bottom small">
+      <span>© {faYear} {site.brand.name}</span>
+      <span class="ltr">{site.brand.domain}</span>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer {
+    padding-block: clamp(64px, 9vw, 120px) 28px;
+    overflow: clip;
+  }
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 40px;
+  }
+  .footer__brand {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .footer__channels {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    font-size: var(--fs-sm);
+  }
+  .footer__channels li {
+    display: flex;
+    gap: 12px;
+  }
+  .footer__channels span {
+    color: #737373;
+    min-width: 48px;
+  }
+  .footer__channels a {
+    text-decoration: none;
+    border-bottom: 1px solid #404040;
+  }
+  .footer__col h2 {
+    font-size: var(--fs-xs);
+    color: #737373;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .footer__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .footer__col a,
+  .footer__col .pending {
+    display: inline-block;
+    padding: 4px 0;
+    text-decoration: none;
+    font-size: var(--fs-md);
+    background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat;
+    transition: background-size 0.45s var(--ease-out);
+  }
+  .footer__col a:hover {
+    background-size: 100% 1px;
+  }
+  .footer__col .pending {
+    color: #737373;
+  }
+  .footer__col .pending small {
+    font-size: 0.7em;
+    border: 1px solid #333;
+    padding: 1px 7px;
+    border-radius: 99px;
+    margin-inline-start: 4px;
+  }
+  .footer__mark {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: clamp(48px, 8vw, 110px);
+    border-bottom: 1px solid #262626;
+    padding-bottom: 12px;
+  }
+  .footer__word {
+    font-size: clamp(5rem, 22vw, 21rem);
+    font-weight: 900;
+    line-height: 0.82;
+    color: var(--white);
+  }
+  .footer__mark :global(.footer__bow) {
+    width: clamp(90px, 16vw, 230px);
+    color: var(--white);
+    margin-bottom: 1.5vw;
+  }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 18px;
+    color: #737373;
+  }
+  @media (max-width: 900px) {
+    .footer__top {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,138 @@
+---
+import Eyebrow from "../../components/typography/Eyebrow.astro";
+import Servers from "../../components/mascot/Servers.astro";
+import Button from "../../components/ui/Button.astro";
+import { home } from "../../content/home";
+import { routes } from "../../config/routes";
+import { href } from "../../config/url";
+const t = home.about;
+const faNum = (n: number) => n.toLocaleString("fa-IR", { minimumIntegerDigits: 2 });
+---
+<section class="about scene" id="about" data-nav-theme="light" aria-labelledby="about-title">
+  <div class="wrap about__grid">
+    <div class="about__art">
+      <Servers class="about__servers" data-alive label="رودی در کنار سرورها" />
+    </div>
+    <div class="about__copy">
+      <Eyebrow index={t.index} label={t.label} />
+      <h2 class="h2" id="about-title" data-reveal="lines"><span class="line-mask"><span>{t.title}</span></span></h2>
+      <div class="about__body" data-reveal="stagger">
+        {t.body.map((p) => <p class="lead">{p}</p>)}
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <span class="about__rule" data-reveal="rule"></span>
+    <ul class="about__trust" data-reveal="stagger">
+      {t.trust.map((x, i) => (
+        <li>
+          <span class="n">{faNum(i + 1)}</span>
+          <h3>{x.title}</h3>
+          <p>{x.body}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="btn-row about__links">
+      <Button href={href(routes.about.path)} variant="line" size="sm">درباره رودی</Button>
+      <Button href={href(routes.privacy.path)} variant="line" size="sm">حریم خصوصی</Button>
+    </div>
+  </div>
+</section>
+<style>
+  .about {
+    background: var(--white);
+    padding-block: clamp(120px, 16vw, 240px);
+  }
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 8vw, 160px);
+    align-items: center;
+  }
+  .about__copy {
+    display: grid;
+    gap: 26px;
+    order: -1;
+  }
+  .about__body {
+    display: grid;
+    gap: 14px;
+  }
+  .about__art :global(.about__servers) {
+    width: min(100%, 380px);
+    margin-inline: auto;
+    color: var(--black);
+  }
+  .about__rule {
+    display: block;
+    height: 1px;
+    background: var(--line);
+    margin-top: clamp(80px, 10vw, 150px);
+  }
+  .about__trust {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .about__trust li {
+    padding: 28px 0 28px 28px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .about__trust li + li {
+    border-inline-start: 1px solid var(--line);
+    padding-inline-start: 28px;
+  }
+  .about__trust .n {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .about__trust h3 {
+    font-size: var(--fs-lg);
+    font-weight: 750;
+  }
+  .about__trust p {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .about__links {
+    margin-top: 12px;
+  }
+  @media (max-width: 1023px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+    }
+    .about__copy {
+      order: 0;
+    }
+    .about__art :global(.about__servers) {
+      width: 220px;
+    }
+    .about__trust {
+      grid-template-columns: 1fr 1fr;
+    }
+    .about__trust li:nth-child(3) {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+    .about__trust li:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (max-width: 560px) {
+    .about__trust {
+      grid-template-columns: 1fr;
+    }
+    .about__trust li,
+    .about__trust li + li {
+      border-inline-start: 0;
+      padding-inline: 0;
+      border-top: 1px solid var(--line);
+    }
+    .about__trust li:first-child { border-top: 0; }
+  }
+</style>

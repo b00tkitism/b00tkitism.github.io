@@ -1,0 +1,140 @@
+---
+import Eyebrow from "../../components/typography/Eyebrow.astro";
+import Button from "../../components/ui/Button.astro";
+import Phone from "../../components/product/Phone.astro";
+import Bow from "../../components/mascot/Bow.astro";
+import Rudy from "../../components/mascot/Rudy.astro";
+import { home } from "../../content/home";
+import { site } from "../../config/site";
+import { routes } from "../../config/routes";
+import { href } from "../../config/url";
+import chatsDark from "../../assets/screens/chats-dark.jpg";
+import inboxDark from "../../assets/screens/inbox-dark.jpg";
+const t = home.download;
+const betaHref = site.links.betaRegistrationBot ?? href(routes.beta.path);
+---
+<section class="dl scene theme-black" id="download" data-nav-theme="dark" aria-labelledby="dl-title">
+  <div class="dl__bow" aria-hidden="true"><Bow data-flick /></div>
+  <div class="dl__phones" aria-hidden="true">
+    <Phone class="dl__p dl__p-l" src={chatsDark} alt="" sizes="300px" />
+    <Phone class="dl__p dl__p-r" src={inboxDark} alt="" sizes="300px" />
+  </div>
+  <div class="dl__inner wrap">
+    <Eyebrow index={t.index} label={t.label} class="dl__eyebrow" />
+    <h2 class="display dl__title" id="dl-title">
+      {t.title.split(" ").map((w) => <span class="line-mask dl-w"><span>{w}</span></span>)}
+    </h2>
+    <p class="lead dl__lead">{t.body}</p>
+    <div class="btn-row dl__cta">
+      <Button href={site.links.androidDownload}>{t.direct}</Button>
+      <Button href={site.links.webApp} variant="line">{t.web}</Button>
+    </div>
+    <div class="dl__beta">
+      <p>{t.betaNote}</p>
+      <Button href={betaHref} variant="line" size="sm" arrow>{t.betaCta}</Button>
+    </div>
+  </div>
+  <div class="dl__rudy" aria-hidden="true"><Rudy data-alive /></div>
+</section>
+<style>
+  .dl {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: clamp(120px, 14vw, 200px) clamp(140px, 16vw, 220px);
+    overflow: clip;
+  }
+  .dl__bow {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: min(92vw, 1100px);
+    color: #1a1a1a;
+    pointer-events: none;
+  }
+  .dl__bow :global(.bow-line) {
+    fill: #262626;
+  }
+  .dl__phones :global(.dl__p) {
+    position: absolute;
+    top: 50%;
+    --pw: clamp(180px, 17vw, 280px);
+    margin-top: calc(var(--pw) * -1.0726);
+  }
+  .dl__phones :global(.dl__p-l) {
+    left: 4%;
+    transform: rotate(-8deg);
+  }
+  .dl__phones :global(.dl__p-r) {
+    right: 4%;
+    transform: rotate(8deg);
+  }
+  .dl__inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .dl__title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.22em;
+  }
+  .dl__lead {
+    color: #a3a3a3;
+  }
+  .dl__cta {
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .dl__cta :global(.btn) {
+    min-height: 60px;
+    padding-inline: 34px;
+    font-size: var(--fs-lg);
+  }
+  .dl__beta {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #262626;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    max-width: 30em;
+    color: #a3a3a3;
+    font-size: var(--fs-sm);
+  }
+  .dl__rudy {
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    width: clamp(150px, 14vw, 220px);
+    translate: -50% 0;
+    height: clamp(80px, 7vw, 116px);
+    overflow: hidden;
+    z-index: 2;
+  }
+  .dl__rudy :global(svg) {
+    width: 100%;
+    color: var(--white);
+  }
+  @media (max-width: 1023px) {
+    .dl__phones :global(.dl__p) {
+      --pw: 34vw;
+      top: auto;
+      bottom: -12vw;
+      margin-top: 0;
+    }
+    .dl__phones :global(.dl__p-l) { left: -8vw; }
+    .dl__phones :global(.dl__p-r) { right: -8vw; }
+    .dl__rudy { display: none; }
+    .dl__bow { width: 150vw; opacity: 0.6; }
+    .dl {
+      padding-bottom: 60vw;
+    }
+  }
+</style>

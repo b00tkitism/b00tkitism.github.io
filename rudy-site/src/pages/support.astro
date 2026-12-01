@@ -1,0 +1,67 @@
+---
+import Page from "../layouts/Page.astro";
+import Headset from "../components/mascot/Headset.astro";
+import { site } from "../config/site";
+import { routes } from "../config/routes";
+import { href } from "../config/url";
+const channels = [
+  { name: "رودی", handle: site.handles.rudy, link: site.links.supportRudy, desc: "حساب رسمی رودی در پیام‌رسان رودی" },
+  { name: "تلگرام", handle: site.handles.telegram, link: site.links.supportTelegram, desc: "کانال ارتباطی رسمی رودی در تلگرام" },
+];
+---
+<Page route="support" label="ارتباط" lead="برای ارتباط با رودی فقط از کانال‌های رسمی زیر استفاده کنید.">
+  <Headset slot="art" />
+  <ul class="channels" data-reveal="stagger">
+    {channels.map((c) => (
+      <li>
+        <a href={c.link} target="_blank" rel="noopener">
+          <span class="ch__name">{c.name}</span>
+          <span class="ch__handle ltr">{c.handle}</span>
+          <span class="ch__desc small">{c.desc}</span>
+          <svg class="ch__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="small" style="margin-top:32px">پیش از ارتباط، <a href={href(routes.faq.path)}>سؤالات متداول</a> را ببینید.</p>
+</Page>
+<style>
+  .channels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--black);
+  }
+  .channels a {
+    display: grid;
+    grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr) minmax(0, 1fr) 40px;
+    align-items: baseline;
+    gap: 20px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding 0.5s var(--ease-out);
+  }
+  .channels a:hover {
+    padding-inline-start: 16px;
+  }
+  .ch__name {
+    font-weight: 800;
+    font-size: var(--fs-xl);
+  }
+  .ch__handle {
+    font-size: var(--fs-xl);
+    font-weight: 500;
+  }
+  .ch__arrow {
+    width: 28px;
+    justify-self: end;
+  }
+  @media (max-width: 760px) {
+    .channels a {
+      grid-template-columns: 1fr 32px;
+      gap: 4px 12px;
+    }
+    .ch__arrow { grid-row: 1 / span 3; grid-column: 2; align-self: center; }
+  }
+</style>

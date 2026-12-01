@@ -1,0 +1,31 @@
+---
+/**
+ * دکمه/لینک. اگر href برابر null باشد، دکمه به‌صورت «به‌زودی» و بدون لینک
+ * نمایش داده می‌شود تا هیچ لینک ساختگی یا دکمه بدون عملکردی ساخته نشود.
+ */
+interface Props {
+  href: string | null;
+  variant?: "solid" | "line";
+  size?: "md" | "sm";
+  arrow?: boolean;
+  class?: string;
+  pendingLabel?: string;
+  [key: string]: unknown;
+}
+const { href, variant = "solid", size = "md", arrow = false, class: cls = "", pendingLabel = "به‌زودی", ...rest } = Astro.props;
+const external = href ? /^https?:\/\//.test(href) : false;
+const classes = ["btn", variant === "line" && "btn--line", size === "sm" && "btn--sm", cls];
+---
+{href ? (
+  <a href={href} class:list={classes} {...(external ? { target: "_blank", rel: "noopener" } : {})} {...rest}>
+    <span><slot /></span>
+    {arrow && (
+      <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    )}
+  </a>
+) : (
+  <span class:list={[...classes, "is-pending"]} aria-disabled="true" {...rest}>
+    <span><slot /></span>
+    <span class="soon">{pendingLabel}</span>
+  </span>
+)}

@@ -1,0 +1,265 @@
+---
+import Phone from "../../components/product/Phone.astro";
+import Screen from "../../components/product/Screen.astro";
+import Button from "../../components/ui/Button.astro";
+import Bow from "../../components/mascot/Bow.astro";
+import Rudy from "../../components/mascot/Rudy.astro";
+import { home } from "../../content/home";
+import { site, phaseLabel } from "../../config/site";
+import { routes } from "../../config/routes";
+import { href } from "../../config/url";
+
+import chatsLight from "../../assets/screens/chats-light.jpg";
+import chatDark from "../../assets/screens/chat-dark.jpg";
+import profileLight from "../../assets/screens/profile-light.jpg";
+import voice from "../../assets/ui/voice-light.png";
+import gifts from "../../assets/ui/gifts-light.png";
+import inline from "../../assets/ui/inline-light.png";
+import username from "../../assets/ui/username-light.png";
+import reply from "../../assets/ui/reply-light.png";
+import rowMahdi from "../../assets/ui/row-mahdi.png";
+
+const t = home.hero;
+const words = t.lead.split(" ");
+const frags = [
+  { src: voice, alt: "پیام صوتی", cls: "f-voice" },
+  { src: gifts, alt: "هدایای پروفایل", cls: "f-gifts" },
+  { src: inline, alt: "دکمه‌های ربات", cls: "f-inline" },
+  { src: username, alt: "نام کاربری", cls: "f-user" },
+  { src: reply, alt: "پاسخ به پیام", cls: "f-reply" },
+  { src: rowMahdi, alt: "گفت‌وگو در فهرست", cls: "f-row" },
+];
+---
+<section class="hero scene" id="top" data-nav-theme="light" aria-labelledby="hero-title">
+  <div class="hero__pin">
+    <div class="hero__bgbow" aria-hidden="true"><Bow lines={false} /></div>
+    <div class="hero__grid wrap">
+      <div class="hero__copy">
+        <p class="pill hero__pill"><span class="dot" aria-hidden="true"></span>{phaseLabel[site.release.phase]}</p>
+        <h1 class="hero__title display" id="hero-title">
+          <span class="line-mask"><span class="hero__word">{t.title}</span></span>
+        </h1>
+        <p class="hero__lead">
+          {words.map((w) => <span class="line-mask hero__lw"><span>{w}</span></span>)}
+        </p>
+        <div class="btn-row hero__cta">
+          <Button href={href(routes.download.path)} arrow>{t.primary}</Button>
+          <Button href={site.links.webApp} variant="line">{t.secondary}</Button>
+        </div>
+      </div>
+
+      <div class="hero__stage" aria-hidden="true">
+        <div class="hero__phones">
+          <Phone class="hp hp-l" src={chatDark} alt="" sizes="(max-width: 760px) 40vw, 300px" />
+          <Phone class="hp hp-r" src={profileLight} alt="" sizes="(max-width: 760px) 40vw, 300px" />
+          <Phone class="hp hp-main" src={chatsLight} alt="" eager sizes="(max-width: 760px) 50vw, 340px" />
+          {frags.map((f) => (
+            <div class:list={["frag", f.cls]}>
+              <Screen src={f.src} alt="" sizes="320px" widths={[Math.min(640, f.src.width)]} />
+            </div>
+          ))}
+        </div>
+        <Rudy class="hero__rudy" data-alive />
+      </div>
+    </div>
+    <div class="hero__curtain" aria-hidden="true"></div>
+    <div class="hero__cue small" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--white);
+  }
+  .hero__pin {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-h);
+    overflow: clip;
+  }
+  .hero__bgbow {
+    position: absolute;
+    width: min(78vw, 1250px);
+    inset-inline-end: -14vw;
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
+    height: fit-content;
+    color: var(--paper);
+    pointer-events: none;
+  }
+  .hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 80px);
+    width: 100%;
+  }
+  .hero__copy {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    justify-items: start;
+    gap: 26px;
+  }
+  .hero__title {
+    font-size: clamp(6rem, 3rem + 13vw, 17rem);
+    line-height: 0.95;
+    margin-block: 6px -10px;
+  }
+  .hero__word {
+    padding-bottom: 0.12em;
+  }
+  .hero__lead {
+    font-size: clamp(1.35rem, 1rem + 1.2vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.55;
+    max-width: 15em;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.28em;
+  }
+  .hero__lw {
+    display: inline-block;
+  }
+  .hero__stage {
+    position: relative;
+    height: min(78svh, 760px);
+    min-height: 520px;
+  }
+  .hero__phones {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .hero__phones :global(.hp) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    --pw: clamp(210px, 19vw, 320px);
+    margin-left: calc(var(--pw) / -2);
+    margin-top: calc(var(--pw) * -1.0726);
+  }
+  .hero__phones :global(.hp-main) {
+    --pw: clamp(230px, 21vw, 350px);
+    z-index: 3;
+  }
+  .hero__phones :global(.hp-l) {
+    transform: translate(-62%, 6%) rotate(-9deg);
+    z-index: 1;
+  }
+  .hero__phones :global(.hp-r) {
+    transform: translate(60%, -4%) rotate(7deg);
+    z-index: 2;
+  }
+  .frag {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 4;
+    width: clamp(150px, 15vw, 260px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 24px 40px -24px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .frag :global(img) {
+    width: 100%;
+  }
+  .f-gifts { width: clamp(190px, 19vw, 330px); }
+  .f-row { width: clamp(200px, 19vw, 330px); border-radius: 12px; }
+
+  .hero__stage :global(.hero__rudy) {
+    position: absolute;
+    z-index: 5;
+    width: clamp(120px, 12vw, 210px);
+    inset-inline-end: 2%;
+    bottom: 2%;
+    color: var(--black);
+    background: var(--white);
+    border-radius: 50%;
+    padding: 6%;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .hero__curtain {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: var(--night);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .hero__cue {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    width: 1px;
+    height: 46px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .hero__cue span {
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+    animation: cue 2.2s var(--ease-out) infinite;
+  }
+  @keyframes cue {
+    0% { transform: translateY(-100%); }
+    60%, 100% { transform: translateY(100%); }
+  }
+
+  @media (max-width: 1023px) {
+    .hero__pin {
+      align-items: flex-start;
+      padding-top: calc(var(--nav-h) + 12px);
+    }
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .hero__copy {
+      gap: 16px;
+    }
+    .hero__title {
+      font-size: clamp(5rem, 26vw, 9rem);
+    }
+    .hero__lead {
+      font-size: clamp(1.2rem, 4.8vw, 1.6rem);
+    }
+    .hero__stage {
+      height: 54svh;
+      min-height: 360px;
+    }
+    .hero__phones :global(.hp) {
+      --pw: min(40vw, 27svh);
+    }
+    .hero__phones :global(.hp-main) {
+      --pw: min(46vw, 31svh);
+    }
+    .frag {
+      width: 44vw;
+    }
+    .f-gifts, .f-row { width: 54vw; }
+    .hero__stage :global(.hero__rudy) {
+      width: 84px;
+      inset-inline-end: 0;
+      bottom: 0;
+    }
+    .hero__bgbow {
+      width: 130vw;
+      inset-inline-end: -40vw;
+      top: 36%;
+    }
+    .hero__cue { display: none; }
+  }
+  @media (max-width: 1023px) and (max-height: 700px) {
+    .hero__title { font-size: 4.6rem; }
+    .hero__stage { height: 46svh; min-height: 300px; }
+  }
+</style>

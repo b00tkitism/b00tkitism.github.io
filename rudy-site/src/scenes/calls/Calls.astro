@@ -1,0 +1,227 @@
+---
+import Screen from "../../components/product/Screen.astro";
+import Eyebrow from "../../components/typography/Eyebrow.astro";
+import Rudy from "../../components/mascot/Rudy.astro";
+import Robot from "../../components/mascot/Robot.astro";
+import { home } from "../../content/home";
+import header from "../../assets/ui/header-light.png";
+const t = home.calls;
+const N = 96;
+const bars = Array.from({ length: N }, (_, i) => {
+  const x = i / (N - 1);
+  const env = Math.sin(Math.PI * x) ** 0.6;
+  return 0.12 + 0.88 * env * (0.45 + 0.55 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37)));
+});
+---
+<section class="calls scene theme-dark" id="calls" data-nav-theme="dark" aria-labelledby="calls-title">
+  <div class="calls__pin">
+    <div class="calls__copy wrap">
+      <Eyebrow index={t.index} label={t.label} />
+      <h2 class="h2 calls__title" id="calls-title">
+        {t.title.split(" ").map((w) => <span class="line-mask calls-w"><span>{w}</span></span>)}
+      </h2>
+      <p class="lead calls__lead">{t.body}</p>
+    </div>
+
+    <div class="calls__stage" aria-hidden="true">
+      <div class="calls__header">
+        <Screen src={header} alt="" sizes="520px" widths={[header.width]} />
+        <span class="calls__ring"></span>
+      </div>
+
+      <svg class="calls__wave" viewBox={`0 0 ${N * 20} 400`} preserveAspectRatio="none">
+        <g class="calls__bars">
+          {bars.map((h, i) => (
+            <rect x={i * 20 + 5} y={200 - h * 180} width="10" height={h * 360} rx="5" data-h={h.toFixed(3)} />
+          ))}
+        </g>
+      </svg>
+
+      <div class="calls__frame">
+        <div class="calls__face"><Rudy data-alive class="calls__rudy" /></div>
+        <div class="calls__pip"><Robot uid="callrb" class="calls__robot" /></div>
+      </div>
+
+      <div class="calls__meta">
+        <span class="calls__label">
+          <span class="cl-voice">{t.voice}</span>
+          <span class="cl-video">{t.video}</span>
+        </span>
+        <span class="calls__timer ltr">00:00</span>
+      </div>
+    </div>
+    <p class="calls__note small wrap">{t.note}</p>
+  </div>
+</section>
+
+<style>
+  .calls__pin {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding-block: calc(var(--nav-h) + clamp(16px, 4vh, 48px)) 24px;
+    overflow: clip;
+  }
+  .calls__copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    row-gap: 16px;
+    align-items: end;
+    position: relative;
+    z-index: 3;
+  }
+  .calls__copy :global(.eyebrow) {
+    grid-column: 1 / -1;
+  }
+  .calls__title {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+  }
+  .calls__stage {
+    position: relative;
+    min-height: 420px;
+  }
+  .calls__header {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: min(520px, 80vw);
+    border-radius: 22px;
+    overflow: hidden;
+    z-index: 3;
+  }
+  .calls__header :global(img) {
+    width: 100%;
+  }
+  .calls__ring {
+    position: absolute;
+    left: 82.5%;
+    top: 54%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border-radius: 50%;
+    border: 2px solid var(--black);
+    opacity: 0;
+  }
+  .calls__wave {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    inset-block: 0;
+    margin-block: auto;
+    height: min(34vh, 300px);
+    color: var(--white);
+    fill: currentColor;
+    opacity: 0;
+  }
+  .calls__bars rect {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .calls__frame {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 220px;
+    height: 220px;
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--white);
+    overflow: hidden;
+    z-index: 4;
+    transform: scale(0);
+    box-shadow: 0 0 0 10px var(--night), 0 0 0 11px #333;
+  }
+  .calls__face {
+    position: relative;
+    width: 158px;
+    margin-top: 8%;
+    transform-origin: 50% 45%;
+    color: var(--black);
+  }
+  .calls__face :global(svg) {
+    width: 100%;
+  }
+  .calls__pip {
+    position: absolute;
+    inset-inline-start: 18px;
+    bottom: 18px;
+    width: 26%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    background: var(--surface-dark);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+  }
+  .calls__pip :global(svg) {
+    width: 52%;
+  }
+  .calls__meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 5;
+    opacity: 0;
+  }
+  .calls__label {
+    display: grid;
+    font-weight: 700;
+  }
+  .calls__label > span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+  .cl-video {
+    opacity: 0;
+  }
+  .calls__timer {
+    font-variant-numeric: tabular-nums;
+    color: #a3a3a3;
+    font-size: var(--fs-sm);
+  }
+  .calls__note {
+    font-size: var(--fs-xs);
+    text-align: center;
+  }
+  @media (max-width: 1023px) {
+    .calls__copy {
+      grid-template-columns: 1fr;
+    }
+    .calls__frame {
+      width: 160px;
+      height: 160px;
+    }
+    .calls__face {
+      width: 115px;
+    }
+  }
+  :global(html:not(.motion)) .calls__pin {
+    min-height: auto;
+  }
+  :global(html:not(.motion)) .calls__header {
+    display: none;
+  }
+  :global(html:not(.motion)) .calls__wave {
+    opacity: 0.5;
+  }
+  :global(html:not(.motion)) .calls__frame {
+    transform: none;
+  }
+  :global(html:not(.motion)) .calls__meta {
+    opacity: 1;
+  }
+</style>

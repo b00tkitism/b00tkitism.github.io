@@ -1,0 +1,52 @@
+---
+import Page from "../layouts/Page.astro";
+import Bow from "../components/mascot/Bow.astro";
+import { news } from "../content/news";
+---
+<Page route="news" label="اطلاعیه‌ها" lead="اطلاعیه‌ها، انتشار نسخه‌ها و به‌روزرسانی‌های رودی.">
+  <Bow slot="art" data-flick />
+  <ol class="news" data-reveal="stagger">
+    {news.map((n) => (
+      <li id={n.slug}>
+        <div class="news__meta small"><span class="news__tag">{n.tag}</span>{n.date && <time>{n.date}</time>}</div>
+        <article>
+          <h2>{n.title}</h2>
+          {n.body.map((p) => <p>{p}</p>)}
+        </article>
+      </li>
+    ))}
+  </ol>
+</Page>
+<style>
+  .news {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--black);
+  }
+  .news li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.35fr) minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .news__tag {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px;
+    margin-inline-end: 10px;
+  }
+  .news h2 {
+    font-size: var(--fs-xl);
+    margin-bottom: 12px;
+  }
+  .news p {
+    color: #404040;
+    max-width: 42em;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 760px) {
+    .news li { grid-template-columns: 1fr; }
+  }
+</style>

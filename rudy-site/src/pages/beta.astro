@@ -1,0 +1,50 @@
+---
+import Page from "../layouts/Page.astro";
+import Button from "../components/ui/Button.astro";
+import Rudy from "../components/mascot/Rudy.astro";
+import { betaBenefits, betaSteps } from "../content/beta";
+import { faq } from "../content/faq";
+import { site } from "../config/site";
+const betaQs = faq.find((g) => g.title === "بتای عمومی")?.items ?? [];
+---
+<Page route="beta" label="بتای عمومی" lead="رودی در مرحله بتای عمومی قرار دارد. کاربران می‌توانند با ارسال درخواست عضویت، پیش از انتشار رسمی به رودی دسترسی پیدا کنند.">
+  <Rudy slot="art" data-alive />
+  <div slot="head" class="btn-row">
+    <Button href={site.links.betaRegistrationBot} arrow pendingLabel="آدرس ربات به‌زودی">درخواست عضویت در بتا</Button>
+  </div>
+
+  <section class="section-grid">
+    <h2>مزایای عضویت</h2>
+    <ol class="list-rows" data-reveal="stagger">
+      {betaBenefits.map((b) => (
+        <li><span class="n">{b.n}</span><h3>{b.title}</h3><p>{b.body}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section-grid">
+    <h2>مراحل درخواست</h2>
+    <div>
+      <ol class="steps" data-reveal="stagger">
+        {betaSteps.map((s) => (<li><h3>{s.title}</h3><p>{s.body}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-grid">
+    <h2>شرایط تأیید</h2>
+    <div class="prose" data-reveal>
+      <p>ثبت‌نام در مرحله بتای عمومی نیازمند تأیید درخواست است. درخواست‌ها توسط تیم رودی بررسی می‌شوند و نتیجه از طریق همان ربات ثبت‌نام اطلاع داده می‌شود.</p>
+      <p>درخواست عضویت از طریق ربات ثبت‌نام رودی در تلگرام ارسال می‌شود. نام‌های کاربری نمایش‌داده‌شده در این سایت نمونه هستند و آزاد بودن نام مشخصی تضمین نمی‌شود.</p>
+    </div>
+  </section>
+
+  <section class="section-grid">
+    <h2>سؤالات مرتبط</h2>
+    <div class="faq-mini" data-reveal="stagger">
+      {betaQs.map((q) => (
+        <details><summary>{q.q}</summary><p>{q.a}</p></details>
+      ))}
+    </div>
+  </section>
+</Page>

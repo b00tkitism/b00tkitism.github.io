@@ -1,3 +1,6 @@
 title: b00tkitism's Blog
 description: reverse engineering, low-level, systems stuff
 theme: minima
+# Rudy website: source lives in rudy-site/, built output is committed to rudy/
+exclude:
+  - rudy-site

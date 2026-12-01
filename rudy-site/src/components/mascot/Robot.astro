@@ -1,0 +1,35 @@
+---
+/** شخصیت ربات رودی — آنتن، چشم‌ها و خطوط پاپیون جداگانه متحرک می‌شوند */
+import { robotArt } from "./art-data";
+interface Props { class?: string; label?: string; uid?: string; [k: string]: unknown }
+const { class: cls = "", label, uid = "rb", ...rest } = Astro.props;
+const p = robotArt.parts;
+---
+<svg
+  class:list={["art robot", cls]}
+  viewBox={`0 0 ${robotArt.w} ${robotArt.h}`}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  focusable="false"
+  {...rest}
+>
+  <defs>
+    <clipPath id={`${uid}-ant`}><rect x="150" y="0" width="182" height="314" /></clipPath>
+    <mask id={`${uid}-head`} maskUnits="userSpaceOnUse" x="0" y="0" width={robotArt.w} height={robotArt.h}>
+      <rect width={robotArt.w} height={robotArt.h} fill="#fff" />
+      <rect x="150" y="0" width="182" height="314" fill="#000" />
+    </mask>
+  </defs>
+  <g class="rb-tilt part">
+    <g class="rb-antenna part" style="transform-origin: 240px 320px; transform-box: view-box;">
+      <path fill-rule="evenodd" d={p.body[0]} clip-path={`url(#${uid}-ant)`} />
+    </g>
+    <path class="rb-head" fill-rule="evenodd" d={p.body[0]} mask={`url(#${uid}-head)`} />
+    <path class="part rb-eye rb-eye-l" fill-rule="evenodd" d={p.eyeL[0]} />
+    <path class="part rb-eye rb-eye-r" fill-rule="evenodd" d={p.eyeR[0]} />
+  </g>
+  <g class="rb-lines">
+    {p.lines.map((d, i) => <path class={`part rb-line rb-line-${i}`} fill-rule="evenodd" d={d} />)}
+  </g>
+</svg>

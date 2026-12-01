@@ -1,0 +1,71 @@
+---
+import Page from "../layouts/Page.astro";
+import Button from "../components/ui/Button.astro";
+import Phone from "../components/product/Phone.astro";
+import { site } from "../config/site";
+import { routes } from "../config/routes";
+import { href } from "../config/url";
+import chatsLight from "../assets/screens/chats-light.jpg";
+const betaHref = site.links.betaRegistrationBot ?? href(routes.beta.path);
+const platforms = [
+  { name: "اندروید", desc: "دانلود مستقیم فایل نصبی", link: site.links.androidDownload, available: site.availability.android, label: "دانلود مستقیم" },
+  { name: "نسخه وب", desc: "استفاده از رودی در مرورگر، بدون نصب", link: site.links.webApp, available: site.availability.web, label: "ورود به نسخه وب" },
+  { name: "iOS", desc: "وضعیت انتشار هنوز قطعی نیست", link: site.availability.ios ? site.links.iosDownload : null, available: site.availability.ios, label: "دریافت" },
+];
+---
+<Page route="download" label="دریافت" lead="رودی را دریافت کنید یا مستقیماً از طریق مرورگر وارد شوید.">
+  <Phone slot="art" src={chatsLight} alt="" sizes="300px" class="dl-page-phone" />
+  <ul class="platforms" data-reveal="stagger">
+    {platforms.map((p) => (
+      <li class:list={["platform", !p.available && "is-off"]}>
+        <div>
+          <h2>{p.name}</h2>
+          <p>{p.desc}</p>
+        </div>
+        <Button href={p.available ? p.link : null} variant={p.name === "اندروید" ? "solid" : "line"} pendingLabel={p.available ? "به‌زودی" : "اعلام می‌شود"}>{p.label}</Button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="notice dl-notice" data-reveal>
+    <div>
+      <strong>ایجاد حساب در بتای عمومی</strong><br />
+      برای ایجاد حساب کاربری در مرحله بتای عمومی، ابتدا درخواست عضویت ارسال کنید. فعال‌سازی حساب پس از بررسی و تأیید درخواست انجام می‌شود.
+      <div class="btn-row" style="margin-top:14px"><Button href={betaHref} size="sm" arrow>درخواست عضویت</Button></div>
+    </div>
+  </div>
+</Page>
+<style>
+  .platforms {
+    list-style: none;
+    margin: 0 0 48px;
+    padding: 0;
+    border-top: 1px solid var(--black);
+  }
+  .platform {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .platform h2 {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+  }
+  .platform p {
+    color: var(--muted);
+  }
+  .platform.is-off h2 {
+    color: var(--mid);
+  }
+  :global(.dl-page-phone) {
+    --pw: 220px;
+    rotate: -6deg;
+  }
+  @media (max-width: 760px) {
+    :global(.dl-page-phone) { --pw: 130px; }
+  }
+</style>

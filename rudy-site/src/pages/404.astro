@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Rudy from "../components/mascot/Rudy.astro";
+import Button from "../components/ui/Button.astro";
+import { href } from "../config/url";
+---
+<Base title="صفحه پیدا نشد" description="صفحه موردنظر پیدا نشد." path="/404/" noindex>
+  <section class="nf wrap">
+    <Rudy data-alive class="nf__rudy" />
+    <h1 class="h2">صفحه پیدا نشد</h1>
+    <p class="lead">آدرس واردشده وجود ندارد یا منتقل شده است.</p>
+    <Button href={href("/")} arrow>صفحه اصلی</Button>
+  </section>
+</Base>
+<style>
+  .nf {
+    min-height: 90svh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 20px;
+    padding-top: var(--nav-h);
+  }
+  .nf :global(.nf__rudy) {
+    width: 200px;
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import Page from "../layouts/Page.astro";
+import Bow from "../components/mascot/Bow.astro";
+import { faq } from "../content/faq";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.flatMap((g) => g.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } }))),
+};
+---
+<Page route="faq" label="راهنما" lead="پاسخ سؤالات رایج درباره دسترسی، دانلود، بتای عمومی، پرمیوم و اطلاعات کاربران.">
+  <Bow slot="art" data-flick />
+  {faq.map((g) => (
+    <section class="section-grid">
+      <h2>{g.title}</h2>
+      <div class="faq-mini" data-reveal="stagger">
+        {g.items.map((q) => (<details><summary>{q.q}</summary><p>{q.a}</p></details>))}
+      </div>
+    </section>
+  ))}
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Page>

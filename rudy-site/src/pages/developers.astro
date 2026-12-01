@@ -1,0 +1,36 @@
+---
+import Page from "../layouts/Page.astro";
+import Robot from "../components/mascot/Robot.astro";
+import Button from "../components/ui/Button.astro";
+import { platformFeatures, featuredBots } from "../content/bots";
+import { site } from "../config/site";
+const bots = featuredBots.filter((b) => b.verified);
+---
+<Page route="developers" label="پلتفرم ربات‌ها" lead="رودی بستری برای توسعه ربات‌ها، خدمات تعاملی و ابزارهای کاربردی درون پیام‌رسان فراهم می‌کند.">
+  <Robot slot="art" uid="devrb" data-alive />
+  <div slot="head" class="btn-row">
+    <Button href={site.links.developerDocs} arrow pendingLabel="به‌زودی">مستندات توسعه‌دهندگان</Button>
+  </div>
+  <section class="section-grid">
+    <h2>امکانات پلتفرم</h2>
+    <ol class="list-rows" data-reveal="stagger">
+      {platformFeatures.map((f, i) => (
+        <li><span class="n">{(i + 1).toLocaleString("fa-IR")}</span><h3>{f.title}</h3><p>{f.body}</p></li>
+      ))}
+    </ol>
+  </section>
+  <section class="section-grid">
+    <h2>ربات‌های معرفی‌شده</h2>
+    <ul class="list-rows" data-reveal="stagger">
+      {bots.map((b) => (
+        <li><span class="n">—</span><h3>{b.name} <span class="ltr small">{b.handle}</span></h3><p>{b.description}</p></li>
+      ))}
+    </ul>
+  </section>
+  <section class="section-grid">
+    <h2>API و مستندات</h2>
+    <div class="prose" data-reveal>
+      <p>مستندات رسمی و آدرس‌های API پس از انتشار در این صفحه قرار می‌گیرند.</p>
+    </div>
+  </section>
+</Page>

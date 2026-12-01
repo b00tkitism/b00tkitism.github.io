@@ -1,0 +1,27 @@
+---
+/** پاپیون اصلی رودی — ترسیم برداری از فایل اصلی (فرم دقیقاً حفظ شده است) */
+import { bowArt } from "./art-data";
+interface Props { class?: string; lines?: boolean; label?: string; id?: string; [k: string]: unknown }
+const { class: cls = "", lines = true, label, id, ...rest } = Astro.props;
+const vbX = lines ? 0 : 0;
+const vbW = lines ? bowArt.w : 770;
+const vbY = lines ? 0 : 120;
+const vbH = lines ? bowArt.h : bowArt.h - 120;
+---
+<svg
+  id={id}
+  class:list={["art bow", cls]}
+  viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  focusable="false"
+  {...rest}
+>
+  <path class="part bow-body" fill-rule="evenodd" d={bowArt.parts.body[0]} />
+  {lines && (
+    <g class="bow-lines">
+      {bowArt.parts.lines.map((d, i) => <path class={`part bow-line bow-line-${i}`} fill-rule="evenodd" d={d} />)}
+    </g>
+  )}
+</svg>

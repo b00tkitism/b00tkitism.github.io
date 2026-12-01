@@ -1,0 +1,17 @@
+---
+import Page from "../layouts/Page.astro";
+import Bow from "../components/mascot/Bow.astro";
+import { privacySections, privacyApproved } from "../content/security";
+---
+<Page route="privacy" label="اطلاعات" lead="سیاست جمع‌آوری، پردازش، نگهداری و حذف داده‌ها در رودی.">
+  <Bow slot="art" lines={false} />
+  {!privacyApproved && (
+    <p class="notice" style="margin-bottom:48px"><span><strong>پیش‌نویس.</strong> این متن خلاصه‌ای از سیاست‌های فعلی رودی است. متن نهایی و رسمی پس از تأیید منتشر می‌شود.</span></p>
+  )}
+  {privacySections.map((s) => (
+    <section class="section-grid">
+      <h2>{s.title}</h2>
+      <div class="prose" data-reveal>{s.body.map((p) => <p>{p}</p>)}</div>
+    </section>
+  ))}
+</Page>

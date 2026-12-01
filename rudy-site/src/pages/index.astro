@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../scenes/hero/Hero.astro";
+import Access from "../scenes/accessibility/Access.astro";
+import Experience from "../scenes/experience/Experience.astro";
+import Calls from "../scenes/calls/Calls.astro";
+import Beta from "../scenes/beta/Beta.astro";
+import Bots from "../scenes/bots/Bots.astro";
+import About from "../scenes/about/About.astro";
+import Download from "../scenes/download/Download.astro";
+import { routes } from "../config/routes";
+const r = routes.home;
+---
+<Base title={r.title} description={r.description} path={r.path}>
+  <Hero />
+  <Access />
+  <Experience />
+  <Calls />
+  <Beta />
+  <Bots />
+  <About />
+  <Download />
+  <script>
+    import "../scripts/home";
+  </script>
+</Base>

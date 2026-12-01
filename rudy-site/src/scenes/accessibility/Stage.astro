@@ -1,0 +1,90 @@
+---
+import { bowArt } from "../../components/mascot/art-data";
+import { routePath, nodes, device, labelPos, type StageGeo } from "./geometry";
+interface Props { geo: StageGeo; id: string; class?: string; routes: string[]; packets: string[] }
+const { geo, id, class: cls, routes, packets } = Astro.props;
+const KX = 395, KY = 428, KR = 122;
+const s = geo.bowScale;
+const bowT = `translate(${geo.cx - KX * s} ${geo.cy - KY * s}) scale(${s})`;
+const devs = [device(geo, 1), device(geo, -1)];
+const wing = geo.horizontal ? { x: 250, y: 150 } : { x: 170, y: 250 };
+---
+<svg
+  class:list={["acc-stage", cls]}
+  viewBox={`0 0 ${geo.vw} ${geo.vh}`}
+  data-wing-x={wing.x}
+  data-wing-y={wing.y}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <mask id={`${id}-wl`} maskUnits="userSpaceOnUse" x="-50" y="-50" width="900" height="800">
+      <rect x="-50" y="-50" width={KX + 50} height="800" fill="#fff" />
+      <circle cx={KX} cy={KY} r={KR} fill="#000" />
+    </mask>
+    <mask id={`${id}-wr`} maskUnits="userSpaceOnUse" x="-50" y="-50" width="900" height="800">
+      <rect x={KX} y="-50" width="500" height="800" fill="#fff" />
+      <circle cx={KX} cy={KY} r={KR} fill="#000" />
+    </mask>
+    <clipPath id={`${id}-k`}><circle cx={KX} cy={KY} r={KR} /></clipPath>
+  </defs>
+
+  <!-- grid rules -->
+  <g class="acc-grid">
+    {geo.horizontal
+      ? [150, 450, 800, 1150, 1450].map((x) => <line x1={x} x2={x} y1="0" y2={geo.vh} />)
+      : [150, 450, 750].map((x) => <line x1={x} x2={x} y1="0" y2={geo.vh} />)}
+  </g>
+
+  <!-- routes -->
+  <g class="acc-routes" fill="none">
+    <path class="acc-route acc-route--up" d={routePath(geo, -1)} />
+    <path class="acc-route acc-route--mid" d={routePath(geo, 0)} />
+    <path class="acc-route acc-route--down" d={routePath(geo, 1)} />
+  </g>
+  <g class="acc-nodes">
+    {nodes(geo).map(([x, y]) => <circle cx={x} cy={y} r="6" />)}
+  </g>
+  <g class="acc-labels">
+    <text class="acc-label acc-label--up" x={labelPos(geo, -1)[0]} y={labelPos(geo, -1)[1]} text-anchor="middle">{routes[0]}</text>
+    <text class="acc-label acc-label--down" x={labelPos(geo, 1)[0]} y={labelPos(geo, 1)[1]} text-anchor="middle">{routes[1]}</text>
+  </g>
+
+  <!-- devices -->
+  {devs.map((d, i) => (
+    <g class={`acc-dev acc-dev-${i}`}>
+      <rect x={d.x - 75} y={d.y - 145} width="150" height="290" rx="30" class="acc-dev__body" />
+      <rect x={d.x - 62} y={d.y - 132} width="124" height="264" rx="22" class="acc-dev__screen" />
+      {[0, 1, 2, 3, 4].map((r) => (
+        <g class="acc-dev__row">
+          <circle cx={d.x + 38} cy={d.y - 95 + r * 46} r="12" />
+          <rect x={d.x - 46} y={d.y - 103 + r * 46} width="60" height="7" rx="3.5" />
+          <rect x={d.x - 30} y={d.y - 90 + r * 46} width="44" height="6" rx="3" opacity="0.5" />
+        </g>
+      ))}
+    </g>
+  ))}
+
+  <!-- packets -->
+  <g class="acc-packets">
+    {packets.map((p, i) => (
+      <g class={`acc-packet acc-packet-${i}`}>
+        <rect x="-48" y="-20" width="96" height="40" rx="20" />
+        <text x="0" y="7" text-anchor="middle">{p}</text>
+      </g>
+    ))}
+  </g>
+
+  <!-- the bow -->
+  <g class="acc-bow" transform={bowT}>
+    <g class="acc-bow__inner">
+      <path class="acc-bow__full" fill-rule="evenodd" d={bowArt.parts.body[0]} />
+      <g class="acc-wing acc-wing-l"><path fill-rule="evenodd" d={bowArt.parts.body[0]} mask={`url(#${id}-wl)`} /></g>
+      <g class="acc-wing acc-wing-r"><path fill-rule="evenodd" d={bowArt.parts.body[0]} mask={`url(#${id}-wr)`} /></g>
+      <g class="acc-knot"><path fill-rule="evenodd" d={bowArt.parts.body[0]} clip-path={`url(#${id}-k)`} /></g>
+      <g class="acc-bow__lines">
+        {bowArt.parts.lines.map((d) => <path class="acc-bow__line" fill-rule="evenodd" d={d} />)}
+      </g>
+    </g>
+  </g>
+</svg>

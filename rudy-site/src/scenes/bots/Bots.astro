@@ -1,0 +1,235 @@
+---
+import Eyebrow from "../../components/typography/Eyebrow.astro";
+import Button from "../../components/ui/Button.astro";
+import Screen from "../../components/product/Screen.astro";
+import Robot from "../../components/mascot/Robot.astro";
+import Rudy from "../../components/mascot/Rudy.astro";
+import { home } from "../../content/home";
+import { featuredBots, platformFeatures } from "../../content/bots";
+import { site } from "../../config/site";
+import { routes } from "../../config/routes";
+import { href } from "../../config/url";
+import botmsg from "../../assets/ui/botmsg-light.png";
+import inline from "../../assets/ui/inline-light.png";
+const t = home.bots;
+const docs = site.links.developerDocs ?? href(routes.developers.path);
+const bots = featuredBots.filter((b) => b.verified);
+---
+<section class="bots scene theme-brand" id="bots" data-nav-theme="brand" aria-labelledby="bots-title">
+  <div class="bots__grid wrap">
+    <div class="bots__copy">
+      <Eyebrow index={t.index} label={t.label} />
+      <h2 class="h2 bots__title" id="bots-title">
+        {t.title.split(" ").map((w) => <span class="line-mask bots-w"><span>{w}</span></span>)}
+      </h2>
+      <p class="lead">{t.body}</p>
+      <ul class="bots__features" data-reveal="stagger">
+        {platformFeatures.map((f) => (
+          <li><h3>{f.title}</h3><p>{f.body}</p></li>
+        ))}
+      </ul>
+      <Button href={docs} arrow>{t.cta}</Button>
+    </div>
+
+    <div class="bots__stage">
+      <div class="bots__robotwrap">
+        <Robot uid="botsrb" class="bots__robot" data-alive label="شخصیت ربات رودی" />
+      </div>
+      <div class="bb bb-start ltr" aria-hidden="true">/start <svg viewBox="0 0 22 12"><path d="M1 6.5l3.5 3.5L12 2.5M9 10l7.5-7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+      <figure class="bb bb-msg">
+        <Screen src={botmsg} alt="پاسخ ربات Inbox: لینک اختصاصی برای دریافت پیام ناشناس" sizes="420px" widths={[botmsg.width]} />
+      </figure>
+      <div class="bb bb-inline">
+        <Screen src={inline} alt="دکمه‌های تعاملی ربات: اشتراک‌گذاری لینک و تنظیمات" sizes="420px" widths={[inline.width]} />
+      </div>
+      <div class="bots__peek" aria-hidden="true"><Rudy data-alive class="bots__rudy" /></div>
+      <p class="bots__cap small">{t.exampleCaption}</p>
+    </div>
+  </div>
+
+  {bots.length > 0 && (
+    <div class="wrap bots__featured">
+      <h3 class="small">ربات‌های معرفی‌شده</h3>
+      <ul data-reveal="stagger">
+        {bots.map((b) => (
+          <li>
+            <span class="bf__name">{b.name}</span>
+            <span class="bf__handle ltr">{b.handle}</span>
+            <span class="bf__desc">{b.description}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+
+<style>
+  .bots {
+    padding-block: clamp(96px, 12vw, 180px) clamp(64px, 8vw, 120px);
+  }
+  .bots__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 110px);
+    align-items: center;
+  }
+  .bots__copy {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+  }
+  .bots__title {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+  }
+  .bots__features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+    width: 100%;
+    border-top: 1px solid var(--rule);
+  }
+  .bots__features li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .bots__features h3 {
+    font-size: var(--fs-md);
+    font-weight: 750;
+  }
+  .bots__features p {
+    font-size: var(--fs-sm);
+    color: var(--fg-2);
+    line-height: 1.7;
+  }
+  .bots__stage {
+    position: relative;
+    height: clamp(520px, 52vw, 720px);
+  }
+  .bots__robotwrap {
+    position: absolute;
+    inset: 0 0 8%;
+    margin: auto;
+    height: fit-content;
+    width: 50%;
+    z-index: 2;
+  }
+  .bots__robotwrap :global(.bots__robot) {
+    width: 100%;
+    color: var(--black);
+    cursor: pointer;
+  }
+  .bb {
+    position: absolute;
+    margin: 0;
+    z-index: 3;
+  }
+  .bb :global(img) {
+    width: 100%;
+    border-radius: 18px;
+  }
+  .bb-start {
+    top: 6%;
+    left: 6%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 18px 18px 6px 18px;
+    background: var(--black);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .bb-start svg {
+    width: 20px;
+  }
+  .bb-msg {
+    top: 2%;
+    right: -2%;
+    width: 56%;
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 50px -30px rgba(0, 0, 0, 0.35);
+  }
+  .bb-inline {
+    bottom: 12%;
+    left: 0;
+    width: 56%;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 50px -30px rgba(0, 0, 0, 0.35);
+  }
+  .bots__peek {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    width: 24%;
+    overflow: hidden;
+    height: 30%;
+    z-index: 1;
+  }
+  .bots__peek :global(.bots__rudy) {
+    width: 100%;
+    color: var(--black);
+    transform: translateY(40%);
+  }
+  .bots__cap {
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: var(--fs-xs);
+  }
+  .bots__featured {
+    margin-top: clamp(48px, 7vw, 96px);
+  }
+  .bots__featured h3 {
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .bots__featured ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .bots__featured li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 2fr);
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .bf__name {
+    font-weight: 750;
+  }
+  .bf__handle {
+    color: var(--fg-2);
+  }
+  .bf__desc {
+    color: var(--fg-2);
+    font-size: var(--fs-sm);
+  }
+  @media (max-width: 1023px) {
+    .bots__grid {
+      grid-template-columns: 1fr;
+    }
+    .bots__stage {
+      height: min(120vw, 560px);
+    }
+    .bots__features {
+      grid-template-columns: 1fr;
+    }
+    .bots__featured li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .bb-msg { width: 64%; }
+    .bb-inline { width: 64%; bottom: 14%; }
+  }
+</style>

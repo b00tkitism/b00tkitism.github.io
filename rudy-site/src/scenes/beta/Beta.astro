@@ -1,0 +1,391 @@
+---
+import Eyebrow from "../../components/typography/Eyebrow.astro";
+import Button from "../../components/ui/Button.astro";
+import Rudy from "../../components/mascot/Rudy.astro";
+import Bow from "../../components/mascot/Bow.astro";
+import { home } from "../../content/home";
+import { betaBenefits } from "../../content/beta";
+import { site } from "../../config/site";
+import { routes } from "../../config/routes";
+import { href } from "../../config/url";
+const t = home.beta;
+const ctaHref = site.links.betaRegistrationBot ?? href(routes.beta.path);
+---
+<section class="beta scene" id="beta" data-nav-theme="light" aria-labelledby="beta-title">
+  <div class="beta__pin">
+    <div class="beta__names" aria-hidden="true">
+      {t.sampleUsernames.map((row, r) => (
+        <div class={`bn-row bn-row-${r}`}>
+          {[...row, ...row].map((u, i) => (
+            u === t.selected && i < row.length
+              ? <span class="bn bn--pick">{u}<i class="bn__box"></i></span>
+              : <span class="bn">{u}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <div class="beta__grid wrap">
+      <div class="beta__copy">
+        <Eyebrow index={t.index} label={t.label} />
+        <h2 class="h2 beta__title" id="beta-title">
+          {t.title.split(" ").map((w) => <span class="line-mask beta-w"><span>{w}</span></span>)}
+        </h2>
+        <p class="beta__lead">{t.body}</p>
+        <ol class="beta__list">
+          {betaBenefits.map((b, i) => (
+            <li class="bl" data-i={i}>
+              <span class="bl__n">{b.n}</span>
+              <div>
+                <h3 class="bl__t">{b.title}</h3>
+                <p class="bl__b">{b.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="beta__cta">
+          <Button href={ctaHref} arrow>{t.cta}</Button>
+          <p class="small">{t.ctaNote}</p>
+        </div>
+      </div>
+
+      <div class="beta__stage">
+        <div class="bcard" aria-label="نمونه مفهومی پروفایل کاربر بتا" role="img">
+          <div class="bcard__bg"></div>
+          <div class="bcard__avatar"><Rudy /></div>
+          <div class="bcard__name">{t.selectedName}</div>
+          <div class="bcard__user ltr"><span class="bcard__slot">{t.selected}</span></div>
+          <div class="bcard__badges">
+            <span class="badge badge--prem">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.4 5.1 5.6.7-4.1 3.8 1 5.5L10 14.2l-4.9 2.7 1-5.5L2 7.6l5.6-.7z" fill="currentColor" /></svg>
+              پرمیوم
+            </span>
+            <span class="badge badge--early"><Bow class="badge__bow" />کاربر اولیه</span>
+          </div>
+          <div class="bcard__time">
+            <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+              <line class="bt-line" x1="296" y1="12" x2="4" y2="12" />
+              <circle class="bt-dot bt-dot-0" cx="290" cy="12" r="5" />
+              <circle class="bt-dot bt-dot-1" cx="110" cy="12" r="5" />
+              <circle class="bt-dot bt-dot-2" cx="10" cy="12" r="5" />
+            </svg>
+            <div class="bcard__timelabels">
+              <span>بتای عمومی</span><span>انتشار رسمی</span><span>+ یک ماه</span>
+            </div>
+            <span class="bcard__timecap">پرمیوم رایگان</span>
+          </div>
+          <div class="bcard__fb">
+            <span class="bcard__fbicon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+            </span>
+            ارسال بازخورد به تیم رودی
+          </div>
+        </div>
+        <Rudy class="beta__rudy" data-alive />
+        <div class="beta__fly ltr" aria-hidden="true">{t.selected}</div>
+      </div>
+    </div>
+    <p class="beta__sample small wrap">{t.sampleNote}</p>
+  </div>
+</section>
+
+<style>
+  .beta {
+    background: var(--white);
+  }
+  .beta__pin {
+    position: relative;
+    min-height: 100svh;
+    padding-block: calc(var(--nav-h) + 24px) 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    overflow: clip;
+  }
+  .beta__names {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    gap: 0.1em;
+    direction: ltr;
+    font-size: clamp(3rem, 1.5rem + 5vw, 7.5rem);
+    font-weight: 850;
+    line-height: 1.1;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bn-row {
+    position: relative;
+    display: flex;
+    gap: 0.45em;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .bn-row-1 {
+    translate: -18% 0;
+  }
+  :global(html.motion) .bn-row-1 {
+    translate: none;
+  }
+  .bn {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #dcdcdc;
+    position: relative;
+  }
+  .bn--pick {
+    -webkit-text-stroke-color: #b9b9b9;
+  }
+  .bn__box {
+    content: "";
+    position: absolute;
+    inset: 0.08em -0.18em 0.02em;
+    border: 2px solid var(--black);
+    border-radius: 0.24em;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .beta__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 96px);
+    align-items: center;
+  }
+  .beta__copy {
+    display: grid;
+    gap: 16px;
+    background: var(--white);
+    padding-block: 8px;
+    box-shadow: 0 0 0 24px var(--white);
+  }
+  .beta__title {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+    font-size: clamp(2.2rem, 1.3rem + 3vw, 4.2rem);
+  }
+  .beta__lead {
+    color: var(--muted);
+    max-width: 34em;
+  }
+  .beta__list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .bl {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .bl__n {
+    font-weight: 800;
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+  }
+  .bl__t {
+    font-size: var(--fs-md);
+    font-weight: 750;
+    line-height: 1.6;
+  }
+  .bl__b {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .beta__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 6px;
+  }
+  .beta__cta .small {
+    max-width: 22em;
+    font-size: var(--fs-xs);
+  }
+
+  .beta__stage {
+    position: relative;
+    height: min(74svh, 640px);
+    display: grid;
+    place-items: center;
+  }
+  .bcard {
+    position: relative;
+    width: min(400px, 100%);
+    padding: 34px 28px 26px;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    text-align: center;
+    isolation: isolate;
+  }
+  .bcard__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 32px;
+    background: var(--black);
+  }
+  .bcard {
+    color: var(--white);
+  }
+  .bcard__avatar {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    display: grid;
+    place-items: center;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+  .bcard__avatar :global(svg) {
+    width: 100%;
+  }
+  .bcard__name {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .bcard__user {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: #a3a3a3;
+    min-height: 1.6em;
+  }
+  .bcard__badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--black);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+  .badge svg {
+    width: 16px;
+  }
+  .badge :global(.badge__bow) {
+    width: 22px;
+  }
+  .bcard__time {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px 16px 12px;
+    border-radius: 18px;
+    background: var(--surface-dark);
+    display: grid;
+    gap: 4px;
+  }
+  .bcard__time svg {
+    width: 100%;
+    height: 24px;
+  }
+  .bt-line {
+    stroke: var(--white);
+    stroke-width: 2;
+  }
+  .bt-dot {
+    fill: var(--white);
+  }
+  .bcard__timelabels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #a3a3a3;
+  }
+  .bcard__timecap {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+  .bcard__fb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: var(--fs-xs);
+    color: #d4d4d4;
+  }
+  .bcard__fbicon svg {
+    width: 18px;
+  }
+  .beta__stage :global(.beta__rudy) {
+    position: absolute;
+    width: clamp(110px, 10vw, 170px);
+    inset-inline-start: -4%;
+    bottom: 3%;
+    color: var(--black);
+    background: var(--white);
+    border-radius: 50%;
+    padding: 5%;
+    box-shadow: 0 0 0 1px var(--line);
+    z-index: 3;
+  }
+  .beta__fly {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 850;
+    white-space: nowrap;
+    visibility: hidden;
+    z-index: 6;
+    line-height: 1.1;
+    transform-origin: 0 0;
+  }
+  .beta__sample {
+    position: relative;
+    z-index: 2;
+    margin-top: 14px;
+    font-size: var(--fs-xs);
+  }
+
+  @media (max-width: 1023px) {
+    .beta__pin {
+      min-height: auto;
+      padding-block: 80px 48px;
+    }
+    .beta__names {
+      position: relative;
+      top: auto;
+      translate: none;
+      font-size: clamp(2.4rem, 12vw, 4rem);
+      margin-bottom: 24px;
+    }
+    .beta__grid {
+      grid-template-columns: 1fr;
+    }
+    .beta__copy {
+      box-shadow: none;
+      order: 1;
+    }
+    .beta__stage {
+      order: 2;
+      height: auto;
+      padding-block: 24px 56px;
+    }
+    .beta__stage :global(.beta__rudy) {
+      width: 96px;
+      inset-inline-start: 0;
+      bottom: 0;
+    }
+  }
+</style>

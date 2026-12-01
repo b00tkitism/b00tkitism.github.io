@@ -1,0 +1,24 @@
+---
+import Page from "../layouts/Page.astro";
+import Bow from "../components/mascot/Bow.astro";
+import Button from "../components/ui/Button.astro";
+import { routes } from "../config/routes";
+import { href } from "../config/url";
+---
+<Page route="premium" label="اشتراک" lead="رودی پرمیوم، اشتراک ویژه رودی است. فهرست کامل قابلیت‌ها و قیمت اشتراک پیش از انتشار رسمی اعلام می‌شود.">
+  <Bow slot="art" data-flick />
+  <section class="section-grid">
+    <h2>پرمیوم برای کاربران بتا</h2>
+    <ol class="list-rows" data-reveal="stagger">
+      <li><span class="n">۱</span><h3>رایگان در دوره بتا</h3><p>اشتراک پرمیوم در تمام دوره بتای عمومی برای کاربران بتا رایگان است.</p></li>
+      <li><span class="n">۲</span><h3>یک ماه پس از انتشار رسمی</h3><p>اشتراک پرمیوم رایگان تا یک ماه پس از انتشار رسمی رودی ادامه دارد.</p></li>
+    </ol>
+  </section>
+  <section class="section-grid">
+    <h2>قابلیت‌ها و قیمت</h2>
+    <div class="prose" data-reveal>
+      <p>فهرست دقیق قابلیت‌های اشتراک پرمیوم و قیمت آن هنوز نهایی نشده و پس از تأیید در همین صفحه و در اخبار و اطلاعیه‌ها منتشر می‌شود.</p>
+      <div class="btn-row"><Button href={href(routes.beta.path)} arrow>عضویت در بتای عمومی</Button></div>
+    </div>
+  </section>
+</Page>
