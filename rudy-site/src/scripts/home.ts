@@ -520,20 +520,12 @@ function betaCardBuild(tl: gsap.core.Timeline, at: number, unit: number) {
   tl.fromTo(".bcard__bg", { clipPath: "circle(0% at 50% 38%)" }, { clipPath: "circle(150% at 50% 38%)", duration: unit, ease: "power3.inOut" }, at)
     .from(".bcard__avatar", { scale: 0, rotation: -30, duration: unit * 0.8, ease: "back.out(2)" }, at + unit * 0.4)
     .from(".bcard__name", { y: 20, autoAlpha: 0, duration: unit * 0.6 }, at + unit * 0.6);
-  on(0, at);
-  tl.from(".badge--prem", { scale: 0, autoAlpha: 0, duration: unit * 0.6, ease: "back.out(2.5)" }, at + unit * 1.4);
-  on(1, at + unit * 1.4);
-  tl.from(".bcard__time", { y: 24, autoAlpha: 0, duration: unit * 0.6 }, at + unit * 2.4)
-    .from(".bt-line", { drawSVG: "0%", duration: unit * 1 }, at + unit * 2.7)
-    .from(".bt-dot", { scale: 0, transformOrigin: "50% 50%", stagger: unit * 0.3, duration: unit * 0.4, ease: "back.out(3)" }, at + unit * 2.7)
-    .from(".bcard__timecap", { autoAlpha: 0, duration: unit * 0.4 }, at + unit * 3.2);
-  on(2, at + unit * 2.4);
-  tl.from(".badge--early", { scale: 0, autoAlpha: 0, duration: unit * 0.6, ease: "back.out(2.5)" }, at + unit * 3.8)
-    .from(".badge--early .bow-line", { scale: 0, transformOrigin: "0% 100%", stagger: unit * 0.1, duration: unit * 0.3 }, at + unit * 4.1)
-    .to(".beta__rudy", { rotation: 8, duration: unit * 0.3, yoyo: true, repeat: 1, transformOrigin: "50% 90%" }, at + unit * 3.8);
-  on(3, at + unit * 3.8);
-  tl.from(".bcard__fb", { y: 20, autoAlpha: 0, duration: unit * 0.6 }, at + unit * 4.8);
-  on(4, at + unit * 4.8);
+  tl.from(".badge--early", { scale: 0, autoAlpha: 0, duration: unit * 0.6, ease: "back.out(2.5)" }, at + unit * 1.4)
+    .from(".badge--early .bow-line", { scale: 0, transformOrigin: "0% 100%", stagger: unit * 0.1, duration: unit * 0.3 }, at + unit * 1.7)
+    .to(".beta__rudy", { rotation: 8, duration: unit * 0.3, yoyo: true, repeat: 1, transformOrigin: "50% 90%" }, at + unit * 1.4);
+  on(0, at + unit * 1.4);
+  tl.from(".bcard__fb", { y: 20, autoAlpha: 0, duration: unit * 0.6 }, at + unit * 2.6);
+  on(1, at + unit * 2.6);
 }
 
 function betaDesktop() {
@@ -562,7 +554,7 @@ function betaDesktop() {
 
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: ".beta", start: "top top", end: "+=260%", pin: ".beta__pin", anticipatePin: 1, scrub: 1, invalidateOnRefresh: true },
+    scrollTrigger: { trigger: ".beta", start: "top top", end: "+=190%", pin: ".beta__pin", anticipatePin: 1, scrub: 1, invalidateOnRefresh: true },
   });
   tl.fromTo(".bn-row-0", { x: 0 }, { x: () => -vw() * 0.35, duration: 1 }, 0)
     .fromTo(".bn-row-2", { x: () => -vw() * 0.4 }, { x: 0, duration: 1 }, 0)
