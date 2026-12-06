@@ -253,7 +253,6 @@ svg{display:block;overflow:visible}
       <div class="c-sub"><span class="m"><span>با تمرکز بر کیفیت صدا، تصویر و پایداری ارتباط.</span></span></div>
     </div>
     <div class="abs center c-timer ltr" id="ctimer">00:00</div>
-    <div class="abs center c-note">نمایش مفهومی</div>
   </section>
 
   <section class="scene wh" id="s-secure">
@@ -305,7 +304,6 @@ svg{display:block;overflow:visible}
       <svg class="abs" style="left:80px;top:250px;width:980px;height:760px" viewBox="0 0 980 760" id="comm"></svg>
       <div class="abs f-label"><span class="m"><b>جامعه‌ها</b></span><span class="m"><i>فضاهای گروهی با کانال‌های متنی و صوتی، نقش‌ها و اعضا.</i></span></div>
     </div>
-    <div class="abs center f-note">قابلیت‌های آینده؛ طراحی و جزئیات نهایی متفاوت خواهد بود.</div>
   </section>
 
   <section class="scene bk" id="s-beta">
@@ -531,6 +529,7 @@ tl.to("#s-open .o-word, #s-open .o-sub, #s-open .o-bow", { opacity: 0, duration:
 
 /* 02 RUDY — the camera dives through the knot of her bow */
 B = 4.7;
+const dive = { z: 0 };
 enter("#s-rudy", ...circle(66, 47), 0, 1.1);
 hide("#s-open", 1.1);
 tl.from("#s-rudy .r-char", { yPercent: 40, rotation: -6, opacity: 0, transformOrigin: "50% 100%", duration: 1.4 }, at(0.5));
@@ -549,7 +548,8 @@ blink("#s-rudy .r-eye", 4.3);
 tl.to("#s-rudy .r-eye", { x: 6, y: -30, duration: 0.4, ease: "power3.out" }, at(5.1))
   .to("#s-rudy .r-brow", { y: -34, duration: 0.3, ease: "back.out(3)" }, at(5.15))
   .to("#s-rudy .r-words, #s-rudy .r-cap", { opacity: 0, x: 60, duration: 0.45, ease: "power2.in" }, at(5.3))
-  .to("#s-rudy .r-char", { scale: 40, transformOrigin: "535px 127px", duration: 1.4, ease: "power4.in" }, at(5.5));
+  // exponential zoom: equal ratio per frame reads as a steady flight into the knot
+  .fromTo(dive, { z: 0 }, { z: 1, duration: 1.6, ease: "power1.in", onUpdate: () => gsap.set("#s-rudy .r-char", { scale: 40 ** dive.z, transformOrigin: "535px 127px" }) }, at(5.4));
 
 /* 03 ACCESS — a long detour snaps into a short, direct line */
 B = 11.5;
@@ -798,7 +798,7 @@ reveal("#s-future .f-title .m>span", 0.6);
     tl.fromTo(d, { attr: { cx: d.getAttribute("cx"), cy: d.getAttribute("cy") }, opacity: 1 }, { attr: { cx: d.dataset.x, cy: d.dataset.y }, duration: 0.9, ease: "power1.inOut" }, at(x)).to(d, { opacity: 0, duration: 0.15 }, at(x + 0.9));
   });
   tl.to("#comm .hub-ring", { scale: 1.12, transformOrigin: "50% 50%", duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(8.4))
-    .to("#s-future .f-head, #fB, #s-future .f-note", { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, at(11.6));
+    .to("#s-future .f-head, #fB", { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, at(11.6));
 }
 
 /* 12 BETA */

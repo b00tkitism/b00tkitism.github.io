@@ -509,7 +509,7 @@ function calls(desktop: boolean) {
   ScrollTrigger.create({ trigger: ".calls", start: "top top", end: "bottom bottom", onUpdate: measure });
 
   wordsIn(".cs-voice", ".calls", "top 60%");
-  gsap.from(".calls__lead, .calls__note", { y: 24, autoAlpha: 0, stagger: 0.08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".calls", start: "top 55%", toggleActions: "play none none reverse" } });
+  gsap.from(".calls__lead", { y: 24, autoAlpha: 0, stagger: 0.08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".calls", start: "top 55%", toggleActions: "play none none reverse" } });
 }
 
 /* =================================================================
