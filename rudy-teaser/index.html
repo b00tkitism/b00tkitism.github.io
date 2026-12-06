@@ -9,10 +9,10 @@
    COLOUR pure black and pure white, greys only for depth; screenshots keep their own colours
    TYPE Vazirmatn 900 for kinetic words, Vazirmatn 400–600 for lines
    LAYOUT letterboxed 16:9 stage centred in any window; controls auto-hide for recording */
-:root{color-scheme:dark;--k:#000;--w:#fff;--g1:#141414;--g2:#242424;--g3:#737373;--g4:#d4d4d4;--g5:#ececec}
+:root{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;overflow:hidden}
-body{font-family:"Vazirmatn",Tahoma,sans-serif;color:#fff;cursor:default}
+body{font-family:"Vazirmatn",Tahoma,sans-serif;color:#fff}
 body.nocursor{cursor:none}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:#000;direction:rtl}
 .scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}
@@ -24,11 +24,12 @@ body.nocursor{cursor:none}
 svg{display:block;overflow:visible}
 .art{fill:currentColor}
 .part{transform-box:fill-box;transform-origin:center}
-.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.center{left:0;right:0;text-align:center}
 
-/* phone */
+/* phone with a real screenshot */
 .ph{position:relative;width:var(--pw,320px);padding:calc(var(--pw,320px)*.028);background:#000;border-radius:calc(var(--pw,320px)*.13);box-shadow:0 0 0 1.5px #303030,0 40px 80px -40px rgba(0,0,0,.45)}
-.scr{position:relative;aspect-ratio:716/1502;border-radius:calc(var(--pw,320px)*.105);overflow:hidden;background:#e5e5e5;isolation:isolate}
+.scr{position:relative;aspect-ratio:716/1502;border-radius:calc(var(--pw,320px)*.105);overflow:hidden;background:#e5e5e5;isolation:isolate;transform:translateZ(0)}
 .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scr .dk{position:absolute;inset:0;z-index:4;clip-path:circle(0% at 86% 4%)}
 .sb{position:absolute;inset:0 0 auto;z-index:5;height:3.73%;display:flex;align-items:center;justify-content:space-between;padding-inline:8% 7%;direction:ltr;font:500 calc(var(--pw,320px)*.028)/1 "Vazirmatn",sans-serif;color:#111}
@@ -36,68 +37,74 @@ svg{display:block;overflow:visible}
 .sb svg{height:.72em;width:auto;fill:currentColor}
 .sb span{display:flex;gap:.35em;align-items:center}
 
+/* shared headings */
+.hd{right:110px;top:96px;width:1000px}
+.hd .t{font-size:112px;font-weight:900;line-height:1.12}
+.hd .s{margin-top:22px;font-size:38px;font-weight:500;line-height:1.55;color:#a3a3a3}
+.wh .hd .s{color:#5c5c5c}
+.tag{display:inline-block;font-size:30px;font-weight:700;border:2.5px solid currentColor;border-radius:999px;padding:6px 24px}
+
 /* 01 open */
 #s-open .o-bow{left:700px;top:290px;width:520px;color:#fff}
 #s-open .o-word{left:330px;top:300px;width:900px;font-size:300px;font-weight:900;line-height:1.05;text-align:right}
 #s-open .o-sub{left:330px;top:690px;width:900px;font-size:46px;font-weight:500;color:#a3a3a3;text-align:right}
 
 /* 02 rudy */
-#s-rudy .r-char{left:150px;top:150px;width:700px;color:#000}
-#s-rudy .r-words{left:980px;top:330px;width:800px;height:420px}
-#s-rudy .r-words .m{position:absolute;inset:0 0 auto;height:230px}
+#s-rudy .r-char{left:150px;top:150px;width:700px;color:#000;will-change:transform}
+#s-rudy .r-words{left:980px;top:330px;width:820px;height:240px}
+#s-rudy .r-words .m{position:absolute;inset:0 0 auto;height:240px}
 #s-rudy .r-words span{font-size:180px;font-weight:900;line-height:1.15;white-space:nowrap}
-#s-rudy .r-cap{left:980px;top:760px;width:800px;font-size:40px;color:#737373;font-weight:500}
-#s-rudy .r-fly{left:0;top:0;width:200px;color:#000}
+#s-rudy .r-cap{left:980px;top:620px;width:820px;font-size:40px;color:#737373;font-weight:500;line-height:1.6}
 
 /* 03 access */
-#s-access .a-head{right:110px;top:90px;width:1100px}
-#s-access .a-title{font-size:100px;font-weight:900;line-height:1.1}
-#s-access .a-sub{margin-top:22px;font-size:38px;color:#a3a3a3;font-weight:500}
-#s-access .a-dia{left:0;top:0;width:1920px;height:1080px}
-.route{fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linecap:round}
-.route.mid{stroke:#3a3a3a;stroke-dasharray:3 14}
-.node{fill:#000;stroke:#8a8a8a;stroke-width:3}
-.rlabel{fill:#a3a3a3;font:600 30px "Vazirmatn",sans-serif}
-.pk rect{fill:#fff}
-.pk text{fill:#000;font:800 24px "Vazirmatn",sans-serif}
-.dev-b{fill:#000;stroke:#4a4a4a;stroke-width:3}
-.dev-s{fill:#1c1c1c}
-.dev-r{fill:#5c5c5c}
+#s-access .a-svg{left:0;top:0;width:1920px;height:1080px}
+#s-access .a-path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#s-access .a-ghost{fill:none;stroke:#2a2a2a;stroke-width:3;stroke-dasharray:4 14}
+#s-access .a-phone{left:170px;top:330px}
+#s-access .a-srv{left:1240px;top:520px;width:440px;color:#fff}
+#s-access .a-lbl{font-size:30px;font-weight:700;color:#a3a3a3}
+#s-access .a-l1{left:640px;top:548px;width:420px;text-align:center}
+#s-access .a-l2{left:1240px;top:930px;width:440px;text-align:center}
+.bub rect{fill:#fff}
+.bub text{fill:#000;font:800 24px "Vazirmatn",sans-serif}
+.pulse{fill:none;stroke:#fff;stroke-width:3}
 
 /* 04 product */
-#s-product .p-bg{left:0;right:0;top:230px;height:400px;text-align:center;font-size:330px;font-weight:900;color:#f0f0f0;line-height:1;white-space:nowrap}
+#s-product .p-bg{left:0;right:0;top:220px;height:400px;text-align:center;font-size:330px;font-weight:900;color:#f0f0f0;line-height:1;white-space:nowrap}
 #s-product .p-bg .m{position:absolute;inset:0 0 auto;height:400px}
-#s-product .p-track{left:0;top:150px;height:760px;display:flex;align-items:center;gap:120px;padding-inline:795px;direction:ltr;perspective:1800px}
-#s-product .p-item{flex:none;transform-style:preserve-3d}
-#s-product .p-cap{left:0;right:0;bottom:70px;text-align:center}
+#s-product .p-track{left:0;top:120px;height:760px;display:flex;align-items:center;gap:120px;padding-inline:790px;direction:ltr;perspective:1800px}
+#s-product .p-item{flex:none}
+#s-product .p-cap{left:0;right:0;bottom:60px;height:150px;text-align:center}
 #s-product .p-cap .m{position:absolute;left:0;right:0;bottom:0}
 #s-product .p-cap b{display:block;font-size:56px;font-weight:900;line-height:1.3}
 #s-product .p-cap i{display:block;font-style:normal;font-size:30px;color:#737373;font-weight:500}
 #s-product .chips{left:160px;right:160px;top:300px;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 20px}
-.chip{font-size:44px;font-weight:700;padding:14px 34px;border-radius:999px;border:3px solid #000;white-space:nowrap}
-.chip.f{background:#000;color:#fff}
-#s-product .p-chiptitle{left:0;right:0;top:150px;text-align:center;font-size:64px;font-weight:900}
+.chip{font-size:44px;font-weight:700;padding:14px 34px;border-radius:999px;border:3px solid currentColor;white-space:nowrap}
+.chip.f{background:#000;color:#fff;border-color:#000}
+#s-product .p-chiptitle{top:150px;font-size:64px;font-weight:900}
 
 /* 05 theme */
 #s-theme .t-row{left:0;right:0;top:300px;display:flex;justify-content:center;gap:56px;direction:ltr}
-#s-theme .t-word{left:0;right:0;top:80px;height:200px;text-align:center;font-size:150px;font-weight:900;line-height:1.2}
+#s-theme .t-word{top:80px;height:200px;font-size:150px;font-weight:900;line-height:1.2}
 #s-theme .t-word .m{position:absolute;inset:0}
 
 /* 06 calls */
-#s-calls .c-wave{left:0;top:340px;width:1920px;height:400px}
-#s-calls .c-wave{-webkit-mask-image:linear-gradient(to right,#000 0%,#000 46%,transparent 58%);mask-image:linear-gradient(to right,#000 0%,#000 46%,transparent 58%)}
+#s-calls .c-head{top:80px}
+#s-calls .c-title{position:relative;height:160px;font-size:120px;font-weight:900;line-height:1.2}
+#s-calls .c-title .m{position:absolute;inset:0 0 auto;height:160px}
+#s-calls .c-sub{font-size:34px;color:#a3a3a3;font-weight:500}
+#s-calls .tile{left:420px;top:460px;width:280px;height:280px;border-radius:140px;background:#fff;color:#000;display:grid;place-items:center;overflow:hidden}
+#s-calls .tile.b{left:1220px}
+#s-calls .tile .face{width:200px}
+#s-calls .tile.b .face{width:150px}
+#s-calls .tile .live{position:absolute;top:22px;right:22px;display:flex;align-items:center;gap:8px;font-size:24px;font-weight:700;background:#000;color:#fff;border-radius:999px;padding:4px 14px;opacity:0}
+#s-calls .tile .live i{width:10px;height:10px;border-radius:50%;background:#fff}
+#s-calls .ring{width:280px;height:280px;border-radius:50%;border:2px solid rgba(255,255,255,.6);top:460px;left:420px}
+#s-calls .ring.b{left:1220px}
+#s-calls .c-wave{left:700px;top:500px;width:520px;height:200px;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent)}
 #s-calls .c-wave path{fill:none;stroke:#fff;stroke-width:3}
-#s-calls .c-frame{left:560px;top:390px;width:300px;height:300px;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center}
-#s-calls .c-face{width:220px;color:#000}
-#s-calls .ring{left:560px;top:390px;width:300px;height:300px;border-radius:50%;border:2px solid rgba(255,255,255,.55)}
-#s-calls .c-pip{left:24px;bottom:24px;width:230px;height:170px;border-radius:24px;background:#242424;display:grid;place-items:center;color:#fff}
-#s-calls .c-pip svg{width:130px}
-#s-calls .c-head{right:110px;top:120px;width:800px;height:400px}
-#s-calls .c-title{position:relative;height:300px;font-size:116px;font-weight:900;line-height:1.1}
-#s-calls .c-title .m{position:absolute;inset:0 0 auto;height:150px}
-#s-calls .c-sub{font-size:36px;color:#a3a3a3;font-weight:500}
-#s-calls .c-timer{left:560px;top:720px;width:300px;text-align:center;font-size:34px;color:#a3a3a3}
-#s-calls .c-note{left:0;right:0;bottom:44px;text-align:center;font-size:22px;color:#6b6b6b}
+#s-calls .c-timer{top:880px;font-size:34px;color:#a3a3a3}
+#s-calls .c-note{bottom:40px;font-size:22px;color:#6b6b6b}
 
 /* 07 secure */
 #s-secure .s-head{right:110px;top:290px;width:900px}
@@ -112,17 +119,39 @@ svg{display:block;overflow:visible}
 #s-prem .pr-bow{left:885px;top:470px;width:150px;color:#fff}
 #s-prem .pr-a{left:1080px;top:380px;width:700px;font-size:150px;font-weight:900;line-height:1.1;text-align:right}
 #s-prem .pr-b{left:140px;top:380px;width:700px;font-size:150px;font-weight:900;line-height:1.1;text-align:left}
-#s-prem .pr-a small,#s-prem .pr-b small{display:block;font-size:38px;font-weight:500;color:#8a8a8a;margin-top:10px}
+#s-prem small{display:block;font-size:38px;font-weight:500;color:#8a8a8a;margin-top:10px}
 
-/* 09 future */
+/* 09 payments */
+#s-pay .py-svg{left:0;top:0;width:1920px;height:1080px}
+#s-pay .py-arc{fill:none;stroke:#d4d4d4;stroke-width:4;stroke-linecap:round}
+#s-pay .py-av{width:220px;height:220px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center}
+#s-pay .py-av.a{left:150px;top:560px}
+#s-pay .py-av.b{left:950px;top:560px}
+#s-pay .py-av .face{width:150px}
+#s-pay .py-av.b .face{width:120px}
+#s-pay .py-amt{left:360px;top:372px;width:600px;text-align:center;direction:rtl}
+#s-pay .py-amt b{display:block;font-size:110px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+#s-pay .py-amt i{display:block;font-style:normal;font-size:34px;color:#737373;font-weight:600}
+#s-pay .py-ok{left:1000px;top:820px;font-size:30px;font-weight:800;background:#000;color:#fff;border-radius:999px;padding:8px 26px;white-space:nowrap}
+#s-pay .py-chips{right:110px;top:560px;width:640px;display:flex;flex-wrap:wrap;gap:16px}
+#s-pay .py-chips .chip{font-size:36px;padding:10px 28px}
+
+/* 10 blockchain */
+#s-chain .ch-svg{left:0;top:0;width:1920px;height:1080px}
+.cube .tp{fill:#fff}
+.cube .lf{fill:#9a9a9a}
+.cube .rt{fill:#4d4d4d}
+.ch-link{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round}
+.ch-hash{fill:#8a8a8a;font:600 26px "Courier New",monospace}
+
+/* 11 future */
 #s-future .f-head{right:110px;top:80px;width:1000px}
-#s-future .f-tag{display:inline-block;font-size:30px;font-weight:700;border:2.5px solid #000;border-radius:999px;padding:6px 24px}
 #s-future .f-title{margin-top:18px;font-size:130px;font-weight:900;line-height:1.1}
 #s-future .f-part{left:0;top:0;width:1920px;height:1080px}
 #s-future .f-label{right:110px;top:470px;width:820px}
 #s-future .f-label b{display:block;font-size:76px;font-weight:900;line-height:1.2}
 #s-future .f-label i{display:block;font-style:normal;margin-top:14px;font-size:36px;color:#5c5c5c;font-weight:500;line-height:1.6}
-#s-future .f-note{left:0;right:0;bottom:40px;text-align:center;font-size:22px;color:#8a8a8a}
+#s-future .f-note{bottom:40px;font-size:22px;color:#8a8a8a}
 .av{fill:#e5e5e5}
 .av-p{fill:#000}
 .av-ring{fill:none;stroke:#000;stroke-width:4}
@@ -131,34 +160,33 @@ svg{display:block;overflow:visible}
 .cn-node text{fill:#000;font:700 30px "Vazirmatn",sans-serif}
 .cn-dot{fill:#000}
 
-/* 10 beta */
-#s-beta .b-rows{left:0;right:0;top:110px;direction:ltr;font-size:150px;font-weight:900;line-height:1.15;white-space:nowrap}
+/* 12 beta */
+#s-beta .b-rows{left:0;right:0;top:40px;direction:ltr;font-size:118px;font-weight:900;line-height:1.18;white-space:nowrap}
 #s-beta .b-row{display:flex;gap:.45em}
 #s-beta .b-row span{color:transparent;-webkit-text-stroke:2px #3a3a3a}
-#s-beta .b-row span.pick{color:#fff;-webkit-text-stroke:2px #fff}
-#s-beta .b-card{left:160px;top:250px;width:520px;padding:50px 40px 40px;border-radius:44px;background:#fff;color:#000;text-align:center}
-#s-beta .b-av{width:150px;height:150px;margin:0 auto 18px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;padding:22px}
-#s-beta .b-name{font-size:58px;font-weight:900}
-#s-beta .b-user{font-size:40px;color:#737373;font-weight:600}
-#s-beta .b-badges{margin-top:26px;display:flex;gap:12px;justify-content:center}
-#s-beta .b-badges span{display:inline-flex;align-items:center;gap:10px;font-size:28px;font-weight:700;padding:8px 20px;border-radius:999px;background:#000;color:#fff}
+#s-beta .b-row span.pick{-webkit-text-stroke-color:#fff}
+#s-beta .b-card{left:170px;top:500px;width:520px;padding:46px 40px 40px;border-radius:44px;background:#fff;color:#000;text-align:center}
+#s-beta .b-av{width:140px;height:140px;margin:0 auto 16px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;padding:20px}
+#s-beta .b-name{font-size:56px;font-weight:900}
+#s-beta .b-user{font-size:38px;color:#737373;font-weight:600}
+#s-beta .b-badges{margin-top:24px;display:flex;justify-content:center}
+#s-beta .b-badges span{display:inline-flex;align-items:center;gap:10px;font-size:28px;font-weight:700;padding:8px 22px;border-radius:999px;background:#000;color:#fff}
 #s-beta .b-badges svg{width:34px}
-#s-beta .b-head{right:110px;top:300px;width:900px}
-#s-beta .b-title{font-size:120px;font-weight:900;line-height:1.1}
-#s-beta .b-list{margin-top:30px;list-style:none}
-#s-beta .b-list li{font-size:42px;font-weight:600;padding:12px 0;border-bottom:2px solid #262626}
+#s-beta .b-head{right:110px;top:500px;width:900px}
+#s-beta .b-title{font-size:116px;font-weight:900;line-height:1.1}
+#s-beta .b-list{margin-top:24px;list-style:none}
+#s-beta .b-list li{font-size:40px;font-weight:600;padding:12px 0;border-bottom:2px solid #262626}
 #s-beta .b-list li b{display:inline-block;width:70px;color:#737373}
 
-/* 11 end */
+/* 13 end */
 #s-end .e-lock{left:0;right:0;top:330px;display:flex;align-items:center;justify-content:center;gap:50px}
 #s-end .e-bow{width:300px;color:#000}
 #s-end .e-word{font-size:300px;font-weight:900;line-height:1.05}
-#s-end .e-sub{left:0;right:0;top:720px;text-align:center;font-size:46px;font-weight:600}
-#s-end .e-url{left:0;right:0;top:800px;text-align:center;font-size:40px;color:#737373;font-weight:500}
+#s-end .e-sub{top:720px;font-size:46px;font-weight:600}
+#s-end .e-url{top:800px;font-size:40px;color:#737373;font-weight:500}
 #s-end .e-rudy{left:1520px;top:820px;width:300px;color:#000}
 
-/* transitions + chrome */
-#cover{position:absolute;inset:0;background:#000;z-index:50;visibility:hidden}
+/* chrome */
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:100;color:#8a8a8a;font-size:18px;text-align:center}
 #load svg{width:90px;margin:0 auto 18px;color:#fff}
 #ui{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:rgba(20,20,20,.92);border:1px solid #333;color:#fff;font-size:14px;direction:rtl;transition:opacity .4s}
@@ -174,14 +202,12 @@ svg{display:block;overflow:visible}
 <div id="load"><div><svg viewBox="0 0 808 710" class="art" id="loadbow"></svg>در حال آماده‌سازی تیزر رودی</div></div>
 
 <div id="stage">
-  <!-- 01 -->
   <section class="scene bk" id="s-open">
     <div class="abs o-bow" data-art="bow"></div>
     <div class="abs o-word"><span class="m"><span>رودی</span></span></div>
     <div class="abs o-sub"><span class="m"><span>پیام‌رسان · بتای عمومی</span></span></div>
   </section>
 
-  <!-- 02 -->
   <section class="scene wh" id="s-rudy">
     <div class="abs r-char" data-art="rudy"></div>
     <div class="abs r-words">
@@ -190,50 +216,46 @@ svg{display:block;overflow:visible}
       <span class="m"><span>در دسترس</span></span>
     </div>
     <div class="abs r-cap"><span class="m"><span>پیام‌رسانی سریع و روان، با دسترسی مستقیم در ایران.</span></span></div>
-    <div class="abs r-fly" data-art="rudybow"></div>
   </section>
 
-  <!-- 03 -->
   <section class="scene bk" id="s-access">
-    <svg class="abs a-dia" viewBox="0 0 1920 1080" id="dia"></svg>
-    <div class="abs a-head">
-      <div class="a-title"><span class="m"><span>دسترسی مستقیم</span></span><span class="m"><span>در ایران</span></span></div>
-      <div class="a-sub"><span class="m"><span>اتصال به رودی به هیچ ابزار یا تنظیمات اضافه‌ای نیاز ندارد.</span></span></div>
+    <svg class="abs a-svg" viewBox="0 0 1920 1080" id="acc"></svg>
+    <div class="abs a-phone" id="aphone"></div>
+    <div class="abs a-srv" data-art="servers"></div>
+    <div class="abs a-lbl a-l1"><span class="m"><span>داخل ایران</span></span></div>
+    <div class="abs a-lbl a-l2"><span class="m"><span>سرورهای داخلی رودی</span></span></div>
+    <div class="abs hd">
+      <div class="t"><span class="m"><span>دسترسی مستقیم</span></span><span class="m"><span>در ایران</span></span></div>
+      <div class="s"><span class="m"><span>اتصال به رودی از طریق سرورهای داخلی انجام می‌شود</span></span><span class="m"><span>و به هیچ چیز دیگری نیاز ندارد.</span></span></div>
     </div>
   </section>
 
-  <!-- 04 -->
   <section class="scene wh" id="s-product">
     <div class="abs p-bg" id="pbg"></div>
     <div class="abs p-track" id="ptrack"></div>
-    <div class="abs p-cap" id="pcap" style="height:150px"></div>
-    <div class="abs p-chiptitle"><span class="m"><span>همه چیز در یک پیام‌رسان</span></span></div>
+    <div class="abs p-cap" id="pcap"></div>
+    <div class="abs center p-chiptitle"><span class="m"><span>همه چیز در یک پیام‌رسان</span></span></div>
     <div class="abs chips" id="chips"></div>
   </section>
 
-  <!-- 05 -->
   <section class="scene wh" id="s-theme">
-    <div class="abs t-word"><span class="m tw-l"><span>روشن</span></span><span class="m tw-d"><span>و تیره</span></span></div>
+    <div class="abs center t-word"><span class="m tw-l"><span>روشن</span></span><span class="m tw-d"><span>و تیره</span></span></div>
     <div class="abs t-row" id="trow"></div>
   </section>
 
-  <!-- 06 -->
   <section class="scene bk" id="s-calls">
-    <svg class="abs c-wave" viewBox="0 0 1920 400" preserveAspectRatio="none"><path id="w1"/><path id="w2" opacity=".35"/><path id="w3" opacity=".15"/></svg>
-    <div class="abs ring"></div><div class="abs ring"></div><div class="abs ring"></div>
-    <div class="abs c-frame" id="cframe">
-      <div class="c-face" data-art="rudy-plain"></div>
-      <div class="abs c-pip" data-art="robot"></div>
-    </div>
-    <div class="abs c-timer ltr" id="ctimer">00:00</div>
-    <div class="abs c-head">
+    <svg class="abs c-wave" viewBox="0 0 520 200" preserveAspectRatio="none"><path id="w1"/><path id="w2" opacity=".4"/><path id="w3" opacity=".18"/></svg>
+    <div class="abs ring a"></div><div class="abs ring a"></div><div class="abs ring b"></div><div class="abs ring b"></div>
+    <div class="abs tile a"><div class="face" data-art="rudy-plain"></div><span class="live"><i></i>زنده</span></div>
+    <div class="abs tile b"><div class="face" data-art="robot"></div><span class="live"><i></i>زنده</span></div>
+    <div class="abs center c-head">
       <div class="c-title"><span class="m cv"><span>تماس صوتی</span></span><span class="m cvid"><span>تماس تصویری</span></span></div>
       <div class="c-sub"><span class="m"><span>با تمرکز بر کیفیت صدا، تصویر و پایداری ارتباط.</span></span></div>
     </div>
-    <div class="abs c-note">تصویر مفهومی؛ رابط تماس در برنامه متفاوت است.</div>
+    <div class="abs center c-timer ltr" id="ctimer">00:00</div>
+    <div class="abs center c-note">نمایش مفهومی</div>
   </section>
 
-  <!-- 07 -->
   <section class="scene wh" id="s-secure">
     <svg class="abs s-lock" viewBox="0 0 200 230" id="lock"></svg>
     <div class="abs s-bub" id="cipher">x</div>
@@ -243,7 +265,6 @@ svg{display:block;overflow:visible}
     </div>
   </section>
 
-  <!-- 08 -->
   <section class="scene bk" id="s-prem">
     <svg class="abs pr-stars" viewBox="0 0 1920 1080" id="stars"></svg>
     <div class="abs pr-bow" data-art="bow"></div>
@@ -251,10 +272,29 @@ svg{display:block;overflow:visible}
     <div class="abs pr-b"><span class="m"><span>استارز</span></span><small>برای هدیه‌ها و بیشتر</small></div>
   </section>
 
-  <!-- 09 -->
+  <section class="scene wh" id="s-pay">
+    <svg class="abs py-svg" viewBox="0 0 1920 1080" id="pay"></svg>
+    <div class="abs py-av a"><div class="face" data-art="rudy-plain"></div></div>
+    <div class="abs py-av b"><div class="face" data-art="robot"></div></div>
+    <div class="abs py-amt"><b id="amt">۰</b><i>تومان</i></div>
+    <div class="abs py-ok" id="pyok">پرداخت شد</div>
+    <div class="abs hd" style="width:760px">
+      <div class="t"><span class="m"><span>پرداخت</span></span><span class="m"><span>درون رودی</span></span></div>
+    </div>
+    <div class="abs py-chips"><span class="chip f">انتقال وجه</span><span class="chip">پرداخت به ربات‌ها</span><span class="chip">خرید درون گفت‌وگو</span><span class="chip f">کیف پول</span></div>
+  </section>
+
+  <section class="scene bk" id="s-chain">
+    <svg class="abs ch-svg" viewBox="0 0 1920 1080" id="chain"></svg>
+    <div class="abs hd" style="width:900px">
+      <div class="t"><span class="m"><span>یکپارچه با</span></span><span class="m"><span>بلاک‌چین</span></span></div>
+      <div class="s"><span class="m"><span>دارایی‌ها و تراکنش‌های دیجیتال، شفاف و ماندگار.</span></span></div>
+    </div>
+  </section>
+
   <section class="scene wh" id="s-future">
     <div class="abs f-head">
-      <span class="f-tag">به‌زودی</span>
+      <span class="tag">به‌زودی</span>
       <div class="f-title"><span class="m"><span>آینده رودی</span></span></div>
     </div>
     <div class="abs f-part" id="fA">
@@ -265,17 +305,16 @@ svg{display:block;overflow:visible}
       <svg class="abs" style="left:80px;top:250px;width:980px;height:760px" viewBox="0 0 980 760" id="comm"></svg>
       <div class="abs f-label"><span class="m"><b>جامعه‌ها</b></span><span class="m"><i>فضاهای گروهی با کانال‌های متنی و صوتی، نقش‌ها و اعضا.</i></span></div>
     </div>
-    <div class="abs f-note">قابلیت‌های آینده؛ طراحی و جزئیات نهایی متفاوت خواهد بود.</div>
+    <div class="abs center f-note">قابلیت‌های آینده؛ طراحی و جزئیات نهایی متفاوت خواهد بود.</div>
   </section>
 
-  <!-- 10 -->
   <section class="scene bk" id="s-beta">
     <div class="abs b-rows" id="brows"></div>
     <div class="abs b-card" id="bcard">
       <div class="b-av" data-art="rudy-plain" style="color:#fff"></div>
-      <div class="b-name">آوا</div>
-      <div class="b-user ltr">@ava</div>
-      <div class="b-badges"><span class="bb1" data-art="bow-badge">کاربر اولیه</span></div>
+      <div class="b-name">نیکا</div>
+      <div class="b-user ltr">@nika</div>
+      <div class="b-badges"><span data-art="bow-badge">کاربر اولیه</span></div>
     </div>
     <div class="abs b-head">
       <div class="b-title"><span class="m"><span>بتای عمومی</span></span></div>
@@ -287,15 +326,12 @@ svg{display:block;overflow:visible}
     </div>
   </section>
 
-  <!-- 11 -->
   <section class="scene wh" id="s-end">
     <div class="abs e-lock"><div class="e-bow" data-art="bow"></div><div class="e-word"><span class="m"><span>رودی</span></span></div></div>
-    <div class="abs e-sub"><span class="m"><span>بتای عمومی رودی آغاز شد</span></span></div>
-    <div class="abs e-url ltr" style="direction:ltr">rudy.chat</div>
-    <div class="abs e-rudy" data-art="rudy-filled"></div>
+    <div class="abs center e-sub"><span class="m"><span>بتای عمومی رودی آغاز شد</span></span></div>
+    <div class="abs center e-url ltr">rudy.chat</div>
+    <div class="abs e-rudy" data-art="rudy"></div>
   </section>
-
-  <div id="cover"></div>
 </div>
 
 <div id="ui">
@@ -307,45 +343,33 @@ svg{display:block;overflow:visible}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
 <script src="art.js"></script>
 <script>
 {
-gsap.registerPlugin(MotionPathPlugin);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const stage = $("#stage");
-
-/* ---------- fit the 1920×1080 stage to the window ---------- */
-const fit = () => {
-  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
-  stage.style.transform = `translate(-50%,-50%) scale(${k})`;
-};
+const fit = () => { stage.style.transform = `translate(-50%,-50%) scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; };
 fit();
 addEventListener("resize", fit);
+const fa = (n) => n.toLocaleString("fa-IR");
 
-/* ---------- artwork builders (from Rudy's original vector art) ---------- */
+/* ---------- Rudy's original vector artwork ---------- */
 let uidN = 0;
 const P = (d, cls = "", extra = "") => `<path fill-rule="evenodd" class="${cls}" d="${d}" ${extra}/>`;
 const bowSVG = (lines = true) => {
   const b = ART.bowArt;
-  return `<svg class="art bow" viewBox="0 0 ${b.w} ${b.h}">${P(b.parts.body[0], "part bw-body")}${lines ? b.parts.lines.map((d, i) => P(d, `part bw-line bw-line-${i}`)).join("") : ""}</svg>`;
+  return `<svg class="art bow" viewBox="0 0 ${b.w} ${b.h}">${P(b.parts.body[0], "part bw-body")}${lines ? b.parts.lines.map((d) => P(d, "part bw-line")).join("") : ""}</svg>`;
 };
-const rudySVG = ({ filled = false, paper = "#fff", bow = true } = {}) => {
-  const r = ART.rudyArt, b = ART.rudyBowArt, id = "rm" + uidN++;
+const bowInline = (x, y, s, fill) => `<g transform="translate(${x - 395 * s} ${y - 428 * s}) scale(${s})" fill="${fill}">${P(ART.bowArt.parts.body[0])}${ART.bowArt.parts.lines.map((d) => P(d)).join("")}</g>`;
+const rudySVG = ({ filled = false } = {}) => {
+  const r = ART.rudyArt, b = ART.rudyBowArt;
   return `<svg class="art rudy" viewBox="0 0 ${r.w} ${r.h}">
-    <defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${r.w}" height="${r.h}"><rect width="${r.w}" height="${r.h}" fill="#fff"/><path d="${b.cut}" fill="#000"/></mask></defs>
-    ${filled ? `<path d="${b.fill}" fill="${paper}"/>` : ""}
-    <path d="${b.patch}" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-    ${P(r.parts.body[0], "part r-body", `mask="url(#${id})"`)}${P(r.parts.hair[0], "part r-hair")}
-    <g>${P(r.parts.browL[0], "part r-brow")}${P(r.parts.browR[0], "part r-brow r-brow-r")}</g>
-    <g>${P(r.parts.eyeL[0], "part r-eye")}${P(r.parts.eyeR[0], "part r-eye")}</g>${P(r.parts.nose[0], "part r-nose")}
-    ${bow ? `<g class="r-bow"><path d="${b.sil}" fill="${paper}"/>${P(b.bow)}</g>` : ""}
+    ${filled ? `<path d="${b.fill}" fill="#fff"/><path d="${b.sil}" fill="#fff"/>` : ""}
+    ${P(r.parts.body[0], "part")}${P(r.parts.hair[0], "part")}
+    ${P(r.parts.browL[0], "part r-brow")}${P(r.parts.browR[0], "part r-brow")}
+    ${P(r.parts.eyeL[0], "part r-eye")}${P(r.parts.eyeR[0], "part r-eye")}${P(r.parts.nose[0], "part")}
   </svg>`;
-};
-const rudyBowSVG = () => {
-  const b = ART.rudyBowArt;
-  return `<svg class="art" viewBox="${b.box.join(" ")}"><path d="${b.sil}" fill="#fff"/>${P(b.bow)}</svg>`;
 };
 const robotSVG = () => {
   const r = ART.robotArt, id = "rb" + uidN++;
@@ -353,24 +377,21 @@ const robotSVG = () => {
     <g class="rb-ant">${P(r.parts.body[0], "", `clip-path="url(#${id}a)"`)}</g>${P(r.parts.body[0], "", `mask="url(#${id}m)"`)}
     ${P(r.parts.eyeL[0], "part rb-eye")}${P(r.parts.eyeR[0], "part rb-eye")}${r.parts.lines.map((d) => P(d, "part rb-line")).join("")}</svg>`;
 };
+const serversSVG = () => {
+  const s = ART.serversArt, p = s.parts;
+  return `<svg class="art" viewBox="0 0 ${s.w} ${s.h}">${P(p.body[0])}${P(p.hair[0])}${p.brows.map((d) => P(d)).join("")}${p.eyes.map((d) => P(d, "part s-eye")).join("")}${P(p.nose[0])}${p.slots.map((d) => P(d, "part s-slot")).join("")}${p.leds.map((d) => P(d, "part s-led")).join("")}${p.lines.map((d) => P(d, "part s-line")).join("")}</svg>`;
+};
 $$("[data-art]").forEach((el) => {
   const k = el.dataset.art;
-  const html = {
-    bow: () => bowSVG(true),
-    "bow-badge": () => bowSVG(false) + el.innerHTML,
-    rudy: () => rudySVG({ filled: true }),
-    "rudy-filled": () => rudySVG({ filled: true }),
-    "rudy-plain": () => rudySVG({ filled: false, paper: "transparent" }),
-    rudybow: rudyBowSVG,
-    robot: robotSVG,
-  }[k];
+  const html = { bow: () => bowSVG(true), "bow-badge": () => bowSVG(false) + el.innerHTML, rudy: () => rudySVG({ filled: true }), "rudy-plain": () => rudySVG(), robot: robotSVG, servers: serversSVG }[k];
   if (html) el.innerHTML = html();
 });
 $("#loadbow").innerHTML = bowSVG(true).replace(/^<svg[^>]*>|<\/svg>$/g, "");
 
 /* ---------- phones with real screenshots ---------- */
 const SB = (light) => `<i class="sb${light ? " l" : ""}"><b>12:30</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".75" y=".75" width="21.5" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="15" height="6" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></i>`;
-const phone = (name, pw, dark = true) => `<div class="ph" style="--pw:${pw}px"><div class="scr"><img src="img/${name}-light.webp" alt="">${SB(name === "botprofile")}${dark ? `<div class="dk"><img src="img/${name}-dark.webp" alt="">${SB(true)}</div>` : ""}</div></div>`;
+const phone = (name, pw, { dark = true, startDark = false } = {}) =>
+  `<div class="ph" style="--pw:${pw}px"><div class="scr"><img src="img/${name}-${startDark ? "dark" : "light"}.webp" alt="">${SB(startDark)}${dark ? `<div class="dk"><img src="img/${name}-dark.webp" alt="">${SB(true)}</div>` : ""}</div></div>`;
 
 const SCREENS = [
   { k: "chats", big: "گفت‌وگو", t: "گفت‌وگوهای شخصی، گروه‌ها و کانال‌ها", s: "همه گفت‌وگوها در یک فهرست مرتب." },
@@ -379,363 +400,447 @@ const SCREENS = [
   { k: "botprofile", big: "پروفایل", t: "پروفایل ربات", s: "معرفی ربات و افزودن آن به گروه‌ها و کانال‌ها." },
   { k: "profile", big: "هدایا", t: "نام کاربری، کانال شخصی و هدایا", s: "پروفایلی که متعلق به خود شماست." },
 ];
-$("#ptrack").innerHTML = SCREENS.map((s) => `<div class="p-item">${phone(s.k, 330, false)}</div>`).join("");
+$("#ptrack").innerHTML = SCREENS.map((s) => `<div class="p-item">${phone(s.k, 340, { dark: false })}</div>`).join("");
 $("#pbg").innerHTML = SCREENS.map((s) => `<span class="m"><span>${s.big}</span></span>`).join("");
 $("#pcap").innerHTML = SCREENS.map((s) => `<span class="m"><span><b>${s.t}</b><i>${s.s}</i></span></span>`).join("");
 const FEATURES = ["پیام‌های شخصی", "گروه‌ها", "کانال‌ها", "پیام صوتی", "رسانه", "پاسخ به پیام", "واکنش", "استیکر", "تماس صوتی", "تماس تصویری", "ربات‌ها", "دکمه‌های تعاملی", "نام کاربری", "هدایا", "گفت‌وگوی محرمانه", "تم روشن و تیره", "پرمیوم", "استارز"];
 $("#chips").innerHTML = FEATURES.map((f, i) => `<span class="chip${i % 3 === 1 ? " f" : ""}">${f}</span>`).join("");
-$("#trow").innerHTML = ["chats", "chat", "inbox", "botprofile", "profile"].map((k) => phone(k, 270, true)).join("");
+$("#trow").innerHTML = SCREENS.map((s) => phone(s.k, 270)).join("");
+$("#aphone").innerHTML = phone("chat", 250, { dark: false, startDark: true });
 
-/* ---------- access diagram ---------- */
+/* ---------- 03 access: a long detour that snaps into a short direct line ---------- */
+const ACC = { A: [432, 585], B: [1262, 690], N: 160 };
 {
-  const cx = 960, cy = 720, L = 440, L2 = 290, L3 = 100, vE = 34, vM = 150;
-  const pt = (a, b) => `${cx + a} ${cy + b}`;
-  const route = (s) => {
-    if (!s) return `M${pt(L, 0)} L${pt(-L, 0)}`;
-    const e = vE * s, m = vM * s, k = (L2 - L3) * 0.55;
-    return `M${pt(L, e)} L${pt(L2, e)} C${pt(L2 - k, e)} ${pt(L3 + k, m)} ${pt(L3, m)} L${pt(-L3, m)} C${pt(-L3 - k, m)} ${pt(-L2 + k, e)} ${pt(-L2, e)} L${pt(-L, e)}`;
-  };
-  const dev = (x) => `<g class="dev"><rect class="dev-b" x="${x - 80}" y="${cy - 155}" width="160" height="310" rx="32"/><rect class="dev-s" x="${x - 66}" y="${cy - 141}" width="132" height="282" rx="24"/>${[0, 1, 2, 3, 4].map((r) => `<g class="dev-r"><circle cx="${x + 40}" cy="${cy - 100 + r * 50}" r="13"/><rect x="${x - 50}" y="${cy - 108 + r * 50}" width="64" height="8" rx="4"/><rect x="${x - 34}" y="${cy - 94 + r * 50}" width="48" height="7" rx="3.5" opacity=".5"/></g>`).join("")}</g>`;
-  const s = 0.42, b = ART.bowArt;
-  const nodes = [-1, 1].flatMap((sg) => [[L2, vE * sg], [-L2, vE * sg], [L3, vM * sg], [-L3, vM * sg]]);
-  $("#dia").innerHTML = `
-    ${dev(cx + L + 80)}${dev(cx - L - 80)}
-    <path class="route up" d="${route(-1)}" pathLength="1"/><path class="route mid" d="${route(0)}"/><path class="route down" d="${route(1)}" pathLength="1"/>
-    ${nodes.map(([a, bb]) => `<circle class="node" cx="${cx + a}" cy="${cy + bb}" r="7"/>`).join("")}
-    <text class="rlabel" x="${cx}" y="${cy - vM - 26}" text-anchor="middle">اینترنت</text>
-    <text class="rlabel" x="${cx}" y="${cy + vM + 50}" text-anchor="middle">داخل ایران</text>
-    ${["سلام", "رسیدی؟", "آره، رسید", "۰۰:۰۶", "عکس"].map((p) => `<g class="pk"><rect x="-58" y="-24" width="116" height="48" rx="24"/><text x="0" y="8" text-anchor="middle">${p}</text></g>`).join("")}
-    <g transform="translate(${cx - 395 * s} ${cy - 428 * s}) scale(${s})" fill="#fff"><g class="dbow">${P(b.parts.body[0])}${b.parts.lines.map((d) => P(d, "dline")).join("")}</g></g>`;
+  const bubbles = ["سلام", "رسیدی؟", "آره، رسید", "عکس", "پیام صوتی", "باشه"].map((t) => `<g class="bub"><rect x="-74" y="-26" width="148" height="52" rx="26"/><text x="0" y="9" text-anchor="middle">${t}</text></g>`).join("");
+  $("#acc").innerHTML = `<path class="a-ghost" id="aghost"/><path class="a-path" id="apath"/><circle id="adot" r="11" fill="#fff"/><circle class="pulse" id="apulse" cx="${ACC.B[0] + 210}" cy="${ACC.B[1] + 20}" r="160" opacity="0"/>${bubbles}`;
 }
+const accPoint = (t, k) => {
+  const [ax, ay] = ACC.A, [bx, by] = ACC.B;
+  const env = Math.sin(Math.PI * t) ** 0.8;
+  const x = ax + (bx - ax) * t + k * env * (360 * Math.sin(2 * Math.PI * 2.2 * t) + 120 * Math.sin(2 * Math.PI * 5.1 * t));
+  const y = ay + (by - ay) * t + k * env * (-300 * Math.sin(2 * Math.PI * 1.4 * t + 0.6) + 90 * Math.cos(2 * Math.PI * 4.3 * t));
+  return [x, y];
+};
+const accState = { p: 0, k: 1, dot: 0 };
+const accDraw = () => {
+  let d = "";
+  const n = Math.max(1, Math.round(ACC.N * accState.p));
+  for (let i = 0; i <= n; i++) { const [x, y] = accPoint(i / ACC.N, accState.k); d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; }
+  $("#apath").setAttribute("d", d);
+  const [dx, dy] = accPoint(accState.dot, accState.k);
+  $("#adot").setAttribute("cx", dx); $("#adot").setAttribute("cy", dy);
+};
+$("#aghost").setAttribute("d", Array.from({ length: ACC.N + 1 }, (_, i) => { const [x, y] = accPoint(i / ACC.N, 1); return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`; }).join(""));
 
-/* ---------- lock ---------- */
-$("#lock").innerHTML = `<path class="shackle" d="M48 110V72a52 52 0 0 1 104 0v38" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/><rect x="18" y="104" width="164" height="120" rx="26" fill="currentColor"/><g transform="translate(64 128) scale(.09)" fill="#fff">${P(ART.bowArt.parts.body[0])}${ART.bowArt.parts.lines.map((d) => P(d)).join("")}</g>`;
+/* ---------- 07 lock ---------- */
+$("#lock").innerHTML = `<path class="shackle" d="M48 110V72a52 52 0 0 1 104 0v38" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/><rect x="18" y="104" width="164" height="120" rx="26" fill="currentColor"/>${bowInline(100, 166, 0.09, "#fff")}`;
 
-/* ---------- stars ---------- */
+/* ---------- 08 stars ---------- */
+const starPath = (x, y, r) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.42 : r; d += `${i ? "L" : "M"}${(x + rr * Math.cos(a)).toFixed(1)} ${(y + rr * Math.sin(a)).toFixed(1)}`; } return d + "Z"; };
 {
-  const star = (x, y, r) => {
-    let d = "";
-    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.42 : r; d += `${i ? "L" : "M"}${(x + rr * Math.cos(a)).toFixed(1)} ${(y + rr * Math.sin(a)).toFixed(1)}`; }
-    return d + "Z";
-  };
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   let out = "";
-  for (let i = 0; i < 26; i++) {
-    const a = (i / 26) * Math.PI * 2, R = 300 + rnd() * 380;
-    out += `<path class="st" d="${star(960 + Math.cos(a) * R * 1.5, 540 + Math.sin(a) * R * 0.75, 8 + rnd() * 22)}"/>`;
-  }
+  for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2, R = 300 + rnd() * 380; out += `<path class="st" d="${starPath(960 + Math.cos(a) * R * 1.5, 540 + Math.sin(a) * R * 0.75, 8 + rnd() * 22)}"/>`; }
   $("#stars").innerHTML = `<g id="starg">${out}</g>`;
 }
 
-/* ---------- future: audio rooms + communities ---------- */
+/* ---------- 09 payments: coins travel an arc between two people ---------- */
+const PAY = { A: [260, 670], B: [1060, 670] };
+{
+  const [ax, ay] = PAY.A, [bx, by] = PAY.B;
+  const arc = `M${ax} ${ay - 130} C${ax + 150} ${ay - 520} ${bx - 150} ${by - 520} ${bx} ${by - 130}`;
+  const coin = (cls) => `<g class="${cls}"><circle r="62" fill="#fff" stroke="#000" stroke-width="8"/><circle r="46" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="3 7"/>${bowInline(0, 0, 0.075, "#000")}</g>`;
+  let trail = "";
+  for (let i = 0; i < 7; i++) trail += `<circle class="py-tr" r="${12 - i}" fill="#000" opacity="0"/>`;
+  $("#pay").innerHTML = `<path class="py-arc" id="parc" d="${arc}" pathLength="1"/>${trail}${coin("py-coin")}<g id="pcheck" transform="translate(${bx + 120} ${by - 110})"><circle r="44" fill="#000"/><path d="M-20 2l13 13 27-27" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></g>`;
+}
+const payPoint = (t) => {
+  const [ax, ay] = PAY.A, [bx, by] = PAY.B;
+  const p0 = [ax, ay - 130], p1 = [ax + 150, ay - 520], p2 = [bx - 150, by - 520], p3 = [bx, by - 130];
+  const u = 1 - t;
+  return [0, 1].map((k) => u ** 3 * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t ** 3 * p3[k]);
+};
+
+/* ---------- 10 blockchain: isometric blocks linked into a chain ---------- */
+{
+  const cube = (x, y, s) => {
+    const h = s * 0.58;
+    const T = `${x},${y - h} ${x + s},${y - h / 2} ${x},${y} ${x - s},${y - h / 2}`;
+    const L = `${x - s},${y - h / 2} ${x},${y} ${x},${y + s} ${x - s},${y + s - h / 2}`;
+    const R = `${x + s},${y - h / 2} ${x},${y} ${x},${y + s} ${x + s},${y + s - h / 2}`;
+    return `<g class="cube"><polygon class="lf" points="${L}"/><polygon class="rt" points="${R}"/><polygon class="tp" points="${T}"/><g class="cb-mark">${bowInline(x, y - h / 2 + 2, 0.06, "#000")}</g></g>`;
+  };
+  const xs = [190, 430, 670, 910, 1150], y = 700, s = 92;
+  let links = "", cubes = "", hashes = "";
+  xs.forEach((x, i) => {
+    if (i) links += `<path class="ch-link" d="M${xs[i - 1] + s} ${y + 20} L${x - s} ${y + 20}" pathLength="1"/>`;
+    cubes += cube(x, y, s);
+    hashes += `<text class="ch-hash" x="${x}" y="${y + s + 70}" text-anchor="middle">0x0000</text>`;
+  });
+  $("#chain").innerHTML = `${links}<circle id="chpulse" r="10" fill="#fff" opacity="0" cx="${xs[0]}" cy="${y + 20}"/>${cubes}${hashes}`;
+}
+
+/* ---------- 11 future: audio rooms + communities ---------- */
 {
   const person = (x, y, r, cls = "") => `<g class="pp ${cls}" transform="translate(${x} ${y})"><circle class="av-ring" r="${r + 10}" opacity="0"/><circle class="av" r="${r}"/><circle class="av-p" cy="${-r * 0.22}" r="${r * 0.3}"/><path class="av-p" d="M${-r * 0.62} ${r * 0.62}a${r * 0.62} ${r * 0.5} 0 0 1 ${r * 1.24} 0z"/></g>`;
   const sp = [[450, 150, 78], [250, 190, 62], [650, 190, 62], [120, 300, 52], [780, 300, 52]];
   let aud = "";
   for (let r = 0; r < 3; r++) for (let c = 0; c < 12; c++) aud += `<circle class="au" cx="${90 + c * 65 + (r % 2) * 30}" cy="${430 + r * 60}" r="20" fill="#d4d4d4"/>`;
-  $("#rooms").innerHTML = `<rect x="10" y="20" width="880" height="390" rx="60" fill="#f2f2f2"/>${sp.map(([x, y, r], i) => person(x, y, r, `spk spk-${i}`)).join("")}<g id="aud">${aud}</g>
-    <g transform="translate(450 606)"><rect x="-150" y="-36" width="300" height="72" rx="36" fill="#000"/><text y="11" text-anchor="middle" fill="#fff" font-family="Vazirmatn" font-weight="700" font-size="30">زنده · ۲۴۸ شنونده</text></g>`;
+  $("#rooms").innerHTML = `<rect x="10" y="20" width="880" height="390" rx="60" fill="#f2f2f2"/>${sp.map(([x, y, r], i) => person(x, y, r, `spk spk-${i}`)).join("")}<g id="aud">${aud}</g><g transform="translate(450 606)"><rect x="-150" y="-36" width="300" height="72" rx="36" fill="#000"/><text y="11" text-anchor="middle" fill="#fff" font-family="Vazirmatn" font-weight="700" font-size="30">زنده · ۲۴۸ شنونده</text></g>`;
   const hx = 490, hy = 380;
-  const items = [["# اطلاعیه‌ها", -1], ["# گفت‌وگوی عمومی", -1], ["# توسعه‌دهندگان", -1], ["اتاق صوتی", 1], ["# رسانه", -1], ["# پیشنهادها", -1]];
+  const items = [["# اطلاعیه‌ها", 0], ["# گفت‌وگوی عمومی", 0], ["# توسعه‌دهندگان", 0], ["اتاق صوتی", 1], ["# رسانه", 0], ["# پیشنهادها", 0]];
   let lines = "", nodes = "", dots = "";
   items.forEach(([t, voice], i) => {
-    const a = -Math.PI / 2 + (i / items.length) * Math.PI * 2, x = hx + Math.cos(a) * 360, y = hy + Math.sin(a) * 280;
-    const w = t.length * 17 + 70;
+    const a = -Math.PI / 2 + (i / items.length) * Math.PI * 2, x = hx + Math.cos(a) * 360, y = hy + Math.sin(a) * 280, w = t.length * 17 + 70;
     lines += `<path class="cn-line" pathLength="1" d="M${hx} ${hy}L${x.toFixed(1)} ${y.toFixed(1)}"/>`;
-    nodes += `<g class="cn-node" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${-w / 2}" y="-34" width="${w}" height="68" rx="34"/>${voice > 0 ? `<path d="M${-w / 2 + 26} -9h8l12-10v38l-12-10h-8z" fill="#000"/>` : ""}<text x="${voice > 0 ? 14 : 0}" y="10" text-anchor="middle">${t}</text></g>`;
+    nodes += `<g class="cn-node" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${-w / 2}" y="-34" width="${w}" height="68" rx="34"/>${voice ? `<path d="M${-w / 2 + 26} -9h8l12-10v38l-12-10h-8z" fill="#000"/>` : ""}<text x="${voice ? 14 : 0}" y="10" text-anchor="middle">${t}</text></g>`;
     for (let k = 0; k < 2; k++) dots += `<circle class="cn-dot" r="7" data-x="${x}" data-y="${y}" cx="${hx}" cy="${hy}" opacity="0"/>`;
   });
-  $("#comm").innerHTML = `${lines}${dots}<circle cx="${hx}" cy="${hy}" r="104" fill="#000"/><circle class="hub-ring" cx="${hx}" cy="${hy}" r="130" fill="none" stroke="#000" stroke-width="3"/><g transform="translate(${hx - 395 * 0.17} ${hy - 428 * 0.17 + 8}) scale(.17)" fill="#fff">${P(ART.bowArt.parts.body[0])}${ART.bowArt.parts.lines.map((d) => P(d)).join("")}</g>${nodes}`;
+  $("#comm").innerHTML = `${lines}${dots}<circle cx="${hx}" cy="${hy}" r="104" fill="#000"/><circle class="hub-ring" cx="${hx}" cy="${hy}" r="130" fill="none" stroke="#000" stroke-width="3"/>${bowInline(hx, hy + 10, 0.17, "#fff")}${nodes}`;
 }
 
-/* ---------- beta usernames ---------- */
+/* ---------- 12 beta usernames ---------- */
 {
-  const rows = [["@nima", "@sara", "@kian", "@tara", "@arya", "@mina", "@rad"], ["@dara", "@neo", "@ava", "@roya", "@sam", "@yas", "@kaveh"], ["@pari", "@aram", "@nika", "@omid", "@sina", "@mehr", "@aria"]];
-  $("#brows").innerHTML = rows.map((r, i) => `<div class="b-row br-${i}">${[...r, ...r].map((u, j) => `<span class="${u === "@ava" && j < r.length ? "pick" : ""}">${u}</span>`).join("")}</div>`).join("");
+  const rows = [["@sara", "@kian", "@tara", "@arya", "@mina", "@rad", "@omid"], ["@dara", "@neo", "@nika", "@roya", "@sam", "@yas", "@kaveh"], ["@pari", "@aram", "@sina", "@mehr", "@aria", "@hana", "@nima"]];
+  $("#brows").innerHTML = rows.map((r, i) => `<div class="b-row br-${i}">${[...r, ...r].map((u, j) => `<span class="${u === "@nika" && j < r.length ? "pick" : ""}">${u}</span>`).join("")}</div>`).join("");
 }
 
 /* =================================================================
-   THE FILM — one master timeline, every motion lives inside it
+   THE FILM — each scene is built on scene-local time, placed on the master
 ================================================================= */
 const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
-const show = (s, t) => tl.set(s, { visibility: "visible" }, t);
-const hide = (s, t) => tl.set(s, { visibility: "hidden" }, t);
-const reveal = (sel, t, st = 0.08, dur = 1.1) => tl.fromTo(sel, { yPercent: 115 }, { yPercent: 0, duration: dur, stagger: st }, t);
-const conceal = (sel, t, st = 0.05) => tl.to(sel, { yPercent: -115, duration: 0.5, ease: "power3.in", stagger: st }, t);
-const blink = (sel, t) => tl.to(sel, { scaleY: 0.08, duration: 0.07, ease: "power2.in", transformOrigin: "50% 60%" }, t).to(sel, { scaleY: 1, duration: 0.14, ease: "power2.out" }, t + 0.07);
+let B = 0;
+const at = (x) => B + x;
+const show = (s, x) => tl.set(s, { visibility: "visible" }, at(x));
+const hide = (s, x) => tl.set(s, { visibility: "hidden" }, at(x));
+const reveal = (sel, x, st = 0.08, dur = 1.1) => tl.fromTo(sel, { yPercent: 115 }, { yPercent: 0, duration: dur, stagger: st }, at(x));
+const blink = (sel, x) => tl.to(sel, { scaleY: 0.08, duration: 0.07, ease: "power2.in", transformOrigin: "50% 60%" }, at(x)).to(sel, { scaleY: 1, duration: 0.14, ease: "power2.out" }, at(x + 0.07));
+const enter = (sel, from, to, x = 0, dur = 1) => { show(sel, x); tl.fromTo(sel, { clipPath: from }, { clipPath: to, duration: dur, ease: "power3.inOut" }, at(x)); };
+const circle = (px, py) => [`circle(0% at ${px}% ${py}%)`, `circle(150% at ${px}% ${py}%)`];
 
-/* 01 OPEN 0–5 */
+/* 01 OPEN */
+B = 0;
 show("#s-open", 0);
-tl.from("#s-open .bw-line", { scale: 0, opacity: 0, transformOrigin: "0% 100%", stagger: 0.12, duration: 0.6, ease: "back.out(3)" }, 0.3)
-  .from("#s-open .bw-body", { scale: 0.15, rotation: -120, opacity: 0, transformOrigin: "50% 60%", duration: 1.4, ease: "elastic.out(1, 0.6)" }, 0.55)
-  .to("#s-open .bw-line", { opacity: 0.2, duration: 0.06, yoyo: true, repeat: 3, ease: "none" }, 1.6)
-  .to("#s-open .o-bow", { x: 470, scale: 0.6, duration: 1.2, ease: "expo.inOut" }, 2.0);
+tl.from("#s-open .bw-line", { scale: 0, opacity: 0, transformOrigin: "0% 100%", stagger: 0.12, duration: 0.6, ease: "back.out(3)" }, at(0.3))
+  .from("#s-open .bw-body", { scale: 0.15, rotation: -120, opacity: 0, transformOrigin: "50% 60%", duration: 1.4, ease: "elastic.out(1, 0.6)" }, at(0.55))
+  .to("#s-open .bw-line", { opacity: 0.2, duration: 0.06, yoyo: true, repeat: 3, ease: "none" }, at(1.6))
+  .to("#s-open .o-bow", { x: 470, scale: 0.6, duration: 1.2, ease: "expo.inOut" }, at(2.0));
 reveal("#s-open .o-word .m>span", 2.5, 0, 1.3);
 reveal("#s-open .o-sub .m>span", 2.9);
-tl.to("#s-open .o-word, #s-open .o-sub, #s-open .o-bow", { opacity: 0, duration: 0.4, ease: "power2.in" }, 4.6);
+tl.to("#s-open .o-word, #s-open .o-sub, #s-open .o-bow", { opacity: 0, duration: 0.4, ease: "power2.in" }, at(4.6));
 
-/* 02 RUDY 5–12 */
-show("#s-rudy", 4.7);
-tl.fromTo("#s-rudy", { clipPath: "circle(0% at 66% 47%)" }, { clipPath: "circle(150% at 66% 47%)", duration: 1.1, ease: "power3.inOut" }, 4.7);
-hide("#s-open", 5.8);
-tl.from("#s-rudy .r-char", { yPercent: 40, rotation: -6, opacity: 0, transformOrigin: "50% 100%", duration: 1.4 }, 5.2);
-blink("#s-rudy .r-eye", 6.6);
-tl.to("#s-rudy .r-eye", { x: 26, duration: 0.5, ease: "power3.out" }, 6.9);
-const rw = $$("#s-rudy .r-words .m>span");
-gsap.set(rw, { yPercent: 115 });
-[0, 1, 2].forEach((i) => {
-  tl.to(rw[i], { yPercent: 0, duration: 0.8 }, 6.8 + i * 1.05);
-  if (i < 2) tl.to(rw[i], { yPercent: -115, duration: 0.45, ease: "power3.in" }, 7.55 + i * 1.05);
-});
-reveal("#s-rudy .r-cap .m>span", 9.0);
-blink("#s-rudy .r-eye", 8.9);
-// her bow lifts off and becomes the brand
-tl.to("#s-rudy .r-eye", { x: 10, y: -40, duration: 0.4, ease: "power3.out" }, 9.9)
-  .to("#s-rudy .r-brow", { y: -40, duration: 0.3, ease: "back.out(3)" }, 10.0)
-  .set("#s-rudy .r-bow", { opacity: 0 }, 10.2)
-  .fromTo("#s-rudy .r-fly", { x: () => 150 + 674 * (700 / 1162), y: () => 150 + 0, width: () => 422 * (700 / 1162), opacity: 1, rotation: 0 }, { x: 860, y: 340, width: 220, rotation: -360, duration: 1.1, ease: "power3.inOut" }, 10.2)
-  .to("#s-rudy .r-char, #s-rudy .r-words, #s-rudy .r-cap", { opacity: 0, y: 40, duration: 0.5, ease: "power2.in" }, 10.8);
-gsap.set("#s-rudy .r-fly", { opacity: 0 });
-
-/* 03 ACCESS 11.4–19.6 */
-show("#s-access", 11.3);
-tl.fromTo("#s-access", { clipPath: "circle(0% at 50% 40%)" }, { clipPath: "circle(150% at 50% 40%)", duration: 1, ease: "power3.inOut" }, 11.3);
-hide("#s-rudy", 12.4);
-reveal("#s-access .a-title .m>span", 11.9);
-reveal("#s-access .a-sub .m>span", 12.4);
-tl.from("#dia .dbow", { scale: 0.1, rotation: -90, opacity: 0, transformOrigin: "50% 60%", duration: 1.2, ease: "back.out(1.4)" }, 12.0)
-  .from("#dia .dev", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%", stagger: 0.15, duration: 0.8 }, 12.5)
-  .fromTo("#dia .route.up, #dia .route.down", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut", stagger: 0.15 }, 12.7)
-  .from("#dia .route.mid", { opacity: 0, duration: 0.6 }, 13.2)
-  .from("#dia .node", { scale: 0, transformOrigin: "50% 50%", stagger: 0.04, duration: 0.5, ease: "back.out(3)" }, 13.4)
-  .from("#dia .rlabel", { opacity: 0, y: 12, duration: 0.6, stagger: 0.1 }, 13.6);
+/* 02 RUDY — the camera dives through the knot of her bow */
+B = 4.7;
+enter("#s-rudy", ...circle(66, 47), 0, 1.1);
+hide("#s-open", 1.1);
+tl.from("#s-rudy .r-char", { yPercent: 40, rotation: -6, opacity: 0, transformOrigin: "50% 100%", duration: 1.4 }, at(0.5));
+blink("#s-rudy .r-eye", 1.9);
+tl.to("#s-rudy .r-eye", { x: 26, duration: 0.5, ease: "power3.out" }, at(2.1));
 {
-  const up = $("#dia .route.up"), down = $("#dia .route.down"), mid = $("#dia .route.mid");
-  const trips = [[up, 0, 1], [down, 1, 0], [mid, 0, 1], [up, 1, 0], [down, 0, 1]];
-  $$("#dia .pk").forEach((p, i) => {
-    const [path, a, b] = trips[i];
-    const t = 14.0 + i * 0.75;
-    gsap.set(p, { opacity: 0 });
-    tl.set(p, { opacity: 1 }, t)
-      .fromTo(p, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], start: a, end: a } }, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], start: a, end: b }, duration: 1.8, ease: "power1.inOut", immediateRender: false }, t)
-      .set(p, { opacity: 0 }, t + 1.8);
-    tl.to("#dia .dbow", { scale: 1.08, transformOrigin: "50% 60%", duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out" }, t + 0.9);
+  const rw = $$("#s-rudy .r-words .m>span");
+  gsap.set(rw, { yPercent: 115 });
+  [0, 1, 2].forEach((i) => {
+    tl.to(rw[i], { yPercent: 0, duration: 0.8 }, at(2.1 + i * 1.0));
+    if (i < 2) tl.to(rw[i], { yPercent: -115, duration: 0.45, ease: "power3.in" }, at(2.8 + i * 1.0));
   });
 }
-tl.to("#dia .dline", { opacity: 0.2, duration: 0.07, yoyo: true, repeat: 5, ease: "none" }, 16.2);
-tl.to("#s-access .a-dia, #s-access .a-head", { opacity: 0, scale: 0.96, duration: 0.6, ease: "power2.in" }, 19.0);
+reveal("#s-rudy .r-cap .m>span", 4.2);
+blink("#s-rudy .r-eye", 4.3);
+tl.to("#s-rudy .r-eye", { x: 6, y: -30, duration: 0.4, ease: "power3.out" }, at(5.1))
+  .to("#s-rudy .r-brow", { y: -34, duration: 0.3, ease: "back.out(3)" }, at(5.15))
+  .to("#s-rudy .r-words, #s-rudy .r-cap", { opacity: 0, x: 60, duration: 0.45, ease: "power2.in" }, at(5.3))
+  .to("#s-rudy .r-char", { scale: 40, transformOrigin: "535px 127px", duration: 1.4, ease: "power4.in" }, at(5.5));
 
-/* 04 PRODUCT 19.4–35 */
-show("#s-product", 19.3);
-tl.fromTo("#s-product", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.0, ease: "power4.inOut" }, 19.3);
-hide("#s-access", 20.4);
+/* 03 ACCESS — a long detour snaps into a short, direct line */
+B = 11.5;
+show("#s-access", 0);
+tl.fromTo("#s-access", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, at(0));
+hide("#s-rudy", 0.5);
+reveal("#s-access .hd .t .m>span", 0.3);
+reveal("#s-access .hd .s .m>span", 0.7, 0.1);
+tl.from("#aphone", { y: 260, rotation: -6, opacity: 0, duration: 1.2 }, at(0.5))
+  .from("#s-access .a-srv", { y: 200, opacity: 0, duration: 1.2 }, at(0.8))
+  .from("#s-access .s-slot", { scaleX: 0, transformOrigin: "0% 50%", stagger: 0.08, duration: 0.7 }, at(1.2))
+  .fromTo("#aghost", { opacity: 0 }, { opacity: 1, duration: 0.6 }, at(1.2))
+  .fromTo("#adot", { attr: { r: 0 } }, { attr: { r: 11 }, duration: 0.4, ease: "back.out(3)" }, at(1.4))
+  .fromTo(accState, { p: 0, k: 1, dot: 0 }, { p: 1, dot: 0.55, duration: 2.0, ease: "power1.inOut", onUpdate: accDraw }, at(1.4))
+  .to(accState, { k: 0, dot: 1, duration: 1.0, ease: "elastic.out(1, 0.55)", onUpdate: accDraw }, at(3.6))
+  .to("#aghost", { opacity: 0, duration: 0.4 }, at(3.6))
+  .to("#adot", { attr: { r: 0 }, duration: 0.3 }, at(4.5))
+  .fromTo("#apulse", { attr: { r: 60 }, opacity: 1 }, { attr: { r: 260 }, opacity: 0, duration: 0.9, ease: "power2.out", immediateRender: false }, at(4.5));
+reveal("#s-access .a-l1 .m>span", 4.3);
+reveal("#s-access .a-l2 .m>span", 4.5);
 {
-  const items = $$("#ptrack .p-item");
-  const bg = $$("#pbg .m>span"), cap = $$("#pcap .m>span");
+  const bubs = $$("#acc .bub"), [ax, ay] = ACC.A, [bx, by] = ACC.B, leds = $$("#s-access .s-led");
+  gsap.set(bubs, { x: ax, y: ay, opacity: 0, scale: 0.6 });
+  bubs.forEach((b, i) => {
+    const t = 5.0 + i * 0.55, fwd = i % 2 === 0;
+    const [x0, y0, x1, y1] = fwd ? [ax + 40, ay - 50, bx - 40, by - 50] : [bx - 40, by - 50, ax + 40, ay - 50];
+    tl.fromTo(b, { x: x0, y: y0, opacity: 1, scale: 0.6 }, { x: x1, y: y1, scale: 1, duration: 0.5, ease: "power2.inOut", immediateRender: false }, at(t))
+      .to(b, { opacity: 0, scale: 0.6, duration: 0.15 }, at(t + 0.5));
+    if (fwd) tl.to(leds, { opacity: 0.15, duration: 0.05, yoyo: true, repeat: 1, stagger: 0.03, ease: "none" }, at(t + 0.5))
+      .fromTo("#apulse", { attr: { r: 60 }, opacity: 0.8 }, { attr: { r: 200 }, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, at(t + 0.5));
+  });
+}
+blink("#s-access .s-eye", 6.2);
+blink("#s-access .s-eye", 8.0);
+tl.to("#s-access .s-line", { opacity: 0.2, duration: 0.06, yoyo: true, repeat: 5, ease: "none" }, at(6.6));
+tl.to("#s-access > *", { opacity: 0, y: -30, duration: 0.5, ease: "power2.in" }, at(8.9));
+
+/* 04 PRODUCT — real screens */
+B = 20.6;
+enter("#s-product", "inset(100% 0 0 0)", "inset(0% 0 0 0)", 0, 1);
+hide("#s-access", 1.1);
+{
+  const items = $$("#ptrack .p-item"), bg = $$("#pbg .m>span"), cap = $$("#pcap .m>span"), step = 460;
   gsap.set([bg, cap], { yPercent: 115 });
-  const step = 450;
-  const focus = (i, t) => {
-    tl.to("#ptrack", { x: -i * step, duration: 1.2, ease: "expo.inOut" }, t);
+  gsap.set(items, { rotationY: (j) => (j === 0 ? 0 : -32), scale: (j) => (j ? 0.8 : 1), opacity: (j) => (j === 0 ? 1 : j < 3 ? 0.55 : 0) });
+  const focus = (i, x) => {
+    tl.to("#ptrack", { x: -i * step, duration: 1.2, ease: "expo.inOut" }, at(x));
     items.forEach((it, j) => {
       const d = j - i;
-      tl.to(it, { rotationY: gsap.utils.clamp(-40, 40, d * -32), scale: d === 0 ? 1 : 0.8, opacity: Math.abs(d) > 2 ? 0 : d === 0 ? 1 : 0.55, z: d === 0 ? 0 : -150, duration: 1.2, ease: "expo.inOut" }, t);
+      tl.to(it, { rotationY: gsap.utils.clamp(-40, 40, d * -32), scale: d === 0 ? 1 : 0.8, opacity: Math.abs(d) > 2 ? 0 : d === 0 ? 1 : 0.55, z: d === 0 ? 0 : -150, duration: 1.2, ease: "expo.inOut" }, at(x));
     });
-    if (i > 0) {
-      tl.to(bg[i - 1], { yPercent: -115, duration: 0.6, ease: "power3.in" }, t).to(cap[i - 1], { yPercent: -115, duration: 0.5, ease: "power3.in" }, t);
-    }
-    tl.to(bg[i], { yPercent: 0, duration: 1.1 }, t + 0.45).to(cap[i], { yPercent: 0, duration: 1 }, t + 0.6);
+    if (i > 0) tl.to(bg[i - 1], { yPercent: -115, duration: 0.6, ease: "power3.in" }, at(x)).to(cap[i - 1], { yPercent: -115, duration: 0.5, ease: "power3.in" }, at(x));
+    tl.to(bg[i], { yPercent: 0, duration: 1.1 }, at(x + 0.45)).to(cap[i], { yPercent: 0, duration: 1 }, at(x + 0.6));
   };
-  gsap.set(items, { rotationY: (j) => (j === 0 ? 0 : -32), scale: (j) => (j ? 0.8 : 1), opacity: (j) => (j === 0 ? 1 : j < 3 ? 0.55 : 0) });
-  tl.from("#ptrack", { y: 300, opacity: 0, duration: 1.4 }, 19.8);
-  focus(0, 19.9);
-  [1, 2, 3, 4].forEach((i) => focus(i, 19.9 + i * 2.45));
-  // everything collapses into the feature map
-  tl.to(items, { scale: 0.3, opacity: 0, y: 100, duration: 0.8, ease: "power3.in", stagger: 0.04 }, 30.9)
-    .to(bg[4], { yPercent: -115, duration: 0.5, ease: "power3.in" }, 30.9)
-    .to(cap[4], { yPercent: -115, duration: 0.5, ease: "power3.in" }, 30.9);
-  reveal("#s-product .p-chiptitle .m>span", 31.5);
-  tl.from("#chips .chip", { opacity: 0, scale: 0.4, y: () => gsap.utils.random(-300, 300), x: () => gsap.utils.random(-500, 500), rotation: () => gsap.utils.random(-25, 25), duration: 1.1, stagger: { each: 0.06, from: "random" }, ease: "back.out(1.4)" }, 31.6)
-    .to("#chips .chip", { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, stagger: { each: 0.03, from: "center" }, ease: "power2.inOut" }, 33.4)
-    .to("#chips .chip", { x: 0, y: -40, scale: 0.2, opacity: 0, duration: 0.6, ease: "power3.in", stagger: { each: 0.015, from: "edges" } }, 34.4)
-    .to("#s-product .p-chiptitle", { opacity: 0, duration: 0.4 }, 34.5);
+  tl.from("#ptrack", { y: 300, opacity: 0, duration: 1.4 }, at(0.5));
+  [0, 1, 2, 3, 4].forEach((i) => focus(i, 0.6 + i * 2.45));
+  tl.to(items, { scale: 0.3, opacity: 0, y: 100, duration: 0.8, ease: "power3.in", stagger: 0.04 }, at(11.6))
+    .to([bg[4], cap[4]], { yPercent: -115, duration: 0.5, ease: "power3.in" }, at(11.6));
+  reveal("#s-product .p-chiptitle .m>span", 12.2);
+  tl.from("#chips .chip", { opacity: 0, scale: 0.4, y: () => gsap.utils.random(-300, 300), x: () => gsap.utils.random(-500, 500), rotation: () => gsap.utils.random(-25, 25), duration: 1.1, stagger: { each: 0.06, from: "random" }, ease: "back.out(1.4)" }, at(12.3))
+    .to("#chips .chip", { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, stagger: { each: 0.03, from: "center" }, ease: "power2.inOut" }, at(14.1))
+    .to("#chips .chip", { y: -40, scale: 0.2, opacity: 0, duration: 0.6, ease: "power3.in", stagger: { each: 0.015, from: "edges" } }, at(15.1))
+    .to("#s-product .p-chiptitle", { opacity: 0, duration: 0.4 }, at(15.2));
 }
 
-/* 05 THEME 35–40.5 */
-show("#s-theme", 35.0);
-hide("#s-product", 35.1);
+/* 05 THEME */
+B = 36.3;
+show("#s-theme", 0);
+hide("#s-product", 0.1);
 {
   const ph = $$("#trow .ph");
-  tl.from(ph, { y: 700, rotation: (i) => (i - 2) * 6, duration: 1.3, stagger: 0.08 }, 35.0);
-  reveal("#s-theme .tw-l>span", 35.4);
+  tl.from(ph, { y: 700, rotation: (i) => (i - 2) * 6, duration: 1.3, stagger: 0.08 }, at(0));
+  reveal("#s-theme .tw-l>span", 0.4);
   gsap.set("#s-theme .tw-d>span", { yPercent: 115 });
-  tl.to($$("#trow .dk"), { clipPath: "circle(160% at 86% 4%)", duration: 1.2, ease: "power3.inOut", stagger: 0.14 }, 36.9)
-    .to("#s-theme", { backgroundColor: "#000", color: "#fff", duration: 1.1, ease: "power2.inOut" }, 37.1)
-    .to("#s-theme .tw-l>span", { yPercent: -115, duration: 0.5, ease: "power3.in" }, 37.2)
-    .to("#s-theme .tw-d>span", { yPercent: 0, duration: 1 }, 37.6)
-    .to(ph, { y: -40, duration: 1.2, ease: "sine.inOut", stagger: 0.05, yoyo: true, repeat: 1 }, 37.8)
-    .to(ph, { y: -900, duration: 1, ease: "power3.in", stagger: 0.05 }, 40.0)
-    .to("#s-theme .t-word", { opacity: 0, duration: 0.4 }, 40.1);
+  tl.to($$("#trow .dk"), { clipPath: "circle(160% at 86% 4%)", duration: 1.2, ease: "power3.inOut", stagger: 0.14 }, at(1.9))
+    .to("#s-theme", { backgroundColor: "#000", color: "#fff", duration: 1.1, ease: "power2.inOut" }, at(2.1))
+    .to("#s-theme .tw-l>span", { yPercent: -115, duration: 0.5, ease: "power3.in" }, at(2.2))
+    .to("#s-theme .tw-d>span", { yPercent: 0, duration: 1 }, at(2.6))
+    .to(ph, { y: -40, duration: 1.2, ease: "sine.inOut", stagger: 0.05, yoyo: true, repeat: 1 }, at(2.8))
+    .to(ph, { y: -900, duration: 1, ease: "power3.in", stagger: 0.05 }, at(5.0))
+    .to("#s-theme .t-word", { opacity: 0, duration: 0.4 }, at(5.1));
 }
 
-/* 06 CALLS 40.8–48.5 */
-show("#s-calls", 40.8);
-hide("#s-theme", 41.2);
+/* 06 CALLS — two people, one living line between them */
+B = 41.9;
+show("#s-calls", 0);
+hide("#s-theme", 0.4);
 {
-  const wave = { amp: 0, spread: 0.05, calm: 1 };
+  const wave = { amp: 0, dir: 1, calm: 1 };
   const paths = [$("#w1"), $("#w2"), $("#w3")];
-  const x0 = 710, y0 = 200;
   const draw = (time) => {
-    const sigma = Math.max(40, wave.spread * 1920);
     paths.forEach((p, k) => {
       let d = "";
-      for (let x = 0; x <= 1920; x += 12) {
-        const env = Math.exp(-(((x - x0) / sigma) ** 2));
-        const y = y0 + wave.amp * env * 120 * (1 - k * 0.22) * (Math.sin(x * 0.016 * wave.calm + time * (3.2 + k * 0.7) + k * 1.3) * 0.65 + Math.sin(x * 0.039 - time * 2.1 + k) * 0.35);
+      for (let x = 0; x <= 520; x += 8) {
+        const env = Math.sin((Math.PI * x) / 520) ** 1.2;
+        const y = 100 + wave.amp * env * 70 * (1 - k * 0.22) * (Math.sin(x * 0.045 * wave.calm - wave.dir * time * 7 + k * 1.2) * 0.7 + Math.sin(x * 0.11 + time * 3 + k) * 0.3);
         d += `${x ? "L" : "M"}${x} ${y.toFixed(1)}`;
       }
       p.setAttribute("d", d);
     });
   };
   const clock = { t: 0 };
-  tl.fromTo(clock, { t: 0 }, { t: 8, duration: 8, ease: "none", onUpdate: () => { draw(clock.t); const s = Math.floor(clock.t * 1.6); $("#ctimer").textContent = `00:${String(s).padStart(2, "0")}`; } }, 40.8);
-  tl.fromTo("#cframe", { scale: 0 }, { scale: 1, duration: 1, ease: "back.out(1.6)" }, 41.0)
-    .from("#cframe .c-face", { yPercent: 40, opacity: 0, duration: 0.8 }, 41.3)
-    .to(wave, { amp: 1, spread: 0.32, duration: 2, ease: "power2.out" }, 41.5)
-    .from("#ctimer", { opacity: 0, duration: 0.6 }, 41.6);
-  reveal("#s-calls .cv>span", 41.4);
-  reveal("#s-calls .c-sub .m>span", 41.8);
-  const rings = $$("#s-calls .ring");
-  for (let n = 0; n < 4; n++) rings.forEach((r, i) => tl.fromTo(r, { scale: 1, opacity: 0.9 }, { scale: 1.9, opacity: 0, duration: 1.4, ease: "power2.out" }, 41.6 + n * 0.9 + i * 0.3));
-  blink("#cframe .r-eye", 43.0);
-  // voice → video
+  tl.fromTo(clock, { t: 0 }, { t: 7.6, duration: 7.6, ease: "none", onUpdate: () => { draw(clock.t); const s = 12 + Math.floor(clock.t * 1.3); $("#ctimer").textContent = `00:${String(s).padStart(2, "0")}`; } }, at(0));
+  reveal("#s-calls .cv>span", 0.3);
+  reveal("#s-calls .c-sub .m>span", 0.6);
   gsap.set("#s-calls .cvid>span", { yPercent: 115 });
-  gsap.set("#cframe .c-pip", { scale: 0, opacity: 0 });
-  tl.to("#cframe", { left: 110, top: 280, width: 900, height: 520, borderRadius: 40, backgroundColor: "#e5e5e5", duration: 1.2, ease: "expo.inOut" }, 45.0)
-    .to("#cframe .c-face", { width: 420, duration: 1.2, ease: "expo.inOut" }, 45.0)
-    .to("#ctimer", { opacity: 0, duration: 0.3 }, 45.0)
-    .to(wave, { amp: 0.3, calm: 0.4, duration: 1 }, 45.0)
-    .to("#s-calls .cv>span", { yPercent: -115, duration: 0.5, ease: "power3.in" }, 45.1)
-    .to("#s-calls .cvid>span", { yPercent: 0, duration: 1 }, 45.5)
-    .to("#cframe .c-pip", { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(2)" }, 45.9)
-    .to("#cframe .rb-ant", { rotation: 12, svgOrigin: "240 322", duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 46.4);
-  blink("#cframe .r-eye", 46.8);
-  blink("#cframe .rb-eye", 47.1);
+  tl.from("#s-calls .tile", { scale: 0, duration: 1, stagger: 0.18, ease: "back.out(1.7)" }, at(0.4))
+    .from("#s-calls .tile .face", { yPercent: 30, opacity: 0, duration: 0.8, stagger: 0.18 }, at(0.7))
+    .from("#ctimer", { opacity: 0, duration: 0.6 }, at(1.2))
+    .to(wave, { amp: 1, duration: 1.2, ease: "power2.out" }, at(1.0));
+  [["a", 1.3, 1], ["b", 2.5, -1], ["a", 3.5, 1], ["b", 4.3, -1]].forEach(([w, x, dir]) => {
+    tl.set(wave, { dir }, at(x));
+    $$(`#s-calls .ring.${w}`).forEach((r, i) => tl.fromTo(r, { scale: 1, opacity: 0.9 }, { scale: 1.7, opacity: 0, duration: 1.1, ease: "power2.out" }, at(x + i * 0.3)));
+  });
+  blink("#s-calls .tile.a .r-eye", 2.0);
+  blink("#s-calls .tile.b .rb-eye", 3.0);
+  tl.to("#s-calls .tile.a", { left: 300, top: 340, width: 440, height: 560, borderRadius: 44, backgroundColor: "#e5e5e5", duration: 1.2, ease: "expo.inOut" }, at(4.9))
+    .to("#s-calls .tile.b", { left: 1180, top: 340, width: 440, height: 560, borderRadius: 44, backgroundColor: "#e5e5e5", duration: 1.2, ease: "expo.inOut" }, at(4.9))
+    .to("#s-calls .tile.a .face", { width: 340, duration: 1.2, ease: "expo.inOut" }, at(4.9))
+    .to("#s-calls .tile.b .face", { width: 250, duration: 1.2, ease: "expo.inOut" }, at(4.9))
+    .to("#s-calls .c-wave", { left: 760, width: 400, duration: 1.2, ease: "expo.inOut" }, at(4.9))
+    .to(wave, { amp: 0.35, calm: 0.5, duration: 1 }, at(4.9))
+    .to("#ctimer", { top: 950, duration: 1.2, ease: "expo.inOut" }, at(4.9))
+    .to("#s-calls .cv>span", { yPercent: -115, duration: 0.5, ease: "power3.in" }, at(5.0))
+    .to("#s-calls .cvid>span", { yPercent: 0, duration: 1 }, at(5.4))
+    .fromTo("#s-calls .live", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, stagger: 0.15, ease: "back.out(2.5)" }, at(6.0))
+    .to("#s-calls .live i", { opacity: 0.2, duration: 0.3, yoyo: true, repeat: 3, ease: "none" }, at(6.4))
+    .to("#s-calls .rb-ant", { rotation: 12, svgOrigin: "240 322", duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(6.4));
+  blink("#s-calls .tile.a .r-eye", 6.6);
 }
 
-/* 07 SECURE 48.2–53.6 */
-show("#s-secure", 48.2);
-tl.fromTo("#s-secure", { clipPath: "circle(0% at 36% 50%)" }, { clipPath: "circle(150% at 36% 50%)", duration: 1, ease: "power3.inOut" }, 48.2);
-hide("#s-calls", 49.3);
-reveal("#s-secure .s-t1 .m>span", 48.8);
-reveal("#s-secure .s-t2 .m>span", 49.3);
+/* 07 SECURE */
+B = 49.6;
+enter("#s-secure", ...circle(36, 50), 0, 1);
+hide("#s-calls", 1.1);
+reveal("#s-secure .s-t1 .m>span", 0.6);
+reveal("#s-secure .s-t2 .m>span", 1.1);
 {
-  const sh = $("#lock .shackle");
-  tl.from("#lock", { y: 120, opacity: 0, duration: 1 }, 48.7)
-    .fromTo(sh, { y: -46 }, { y: 0, duration: 0.5, ease: "bounce.out" }, 50.6)
-    .to("#lock", { rotation: -4, transformOrigin: "50% 100%", duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 51.0);
-  const msg = "Salam! Rudy is here.";
-  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+=?";
-  const st = { p: 0 };
-  tl.from("#cipher", { x: -200, opacity: 0, duration: 0.9 }, 49.0)
+  const msg = "Salam! Rudy is here.", glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+=?", st = { p: 0 };
+  tl.from("#lock", { y: 120, opacity: 0, duration: 1 }, at(0.5))
+    .fromTo("#lock .shackle", { y: -46 }, { y: 0, duration: 0.5, ease: "bounce.out" }, at(2.4))
+    .to("#lock", { rotation: -4, transformOrigin: "50% 100%", duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(2.8))
+    .from("#cipher", { x: -200, opacity: 0, duration: 0.9 }, at(0.8))
     .fromTo(st, { p: 0 }, { p: 1, duration: 3.6, ease: "none", onUpdate: () => {
-      const n = msg.length, locked = st.p > 0.42;
-      let s = "";
-      for (let i = 0; i < n; i++) {
-        const k = Math.floor((st.p * 40 + i * 7) % glyphs.length);
-        s += msg[i] === " " ? " " : locked ? glyphs[(k * 13 + i * 5) % glyphs.length] : st.p * 2.4 > i / n ? msg[i] : glyphs[k];
-      }
+      const n = msg.length, locked = st.p > 0.42; let s = "";
+      for (let i = 0; i < n; i++) { const k = Math.floor((st.p * 40 + i * 7) % glyphs.length); s += msg[i] === " " ? " " : locked ? glyphs[(k * 13 + i * 5) % glyphs.length] : st.p * 2.4 > i / n ? msg[i] : glyphs[k]; }
       $("#cipher").textContent = s;
-    } }, 49.3);
+    } }, at(1.1))
+    .to("#s-secure .s-head, #lock, #cipher", { opacity: 0, x: 120, duration: 0.5, ease: "power2.in" }, at(4.9));
 }
-tl.to("#s-secure .s-head, #lock, #cipher", { opacity: 0, x: 120, duration: 0.5, ease: "power2.in" }, 53.1);
 
-/* 08 PREMIUM 53.6–58 */
-show("#s-prem", 53.5);
-tl.fromTo("#s-prem", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.9, ease: "power4.inOut" }, 53.5);
-hide("#s-secure", 54.5);
-tl.from("#s-prem .pr-bow", { scale: 0, rotation: -180, duration: 1.2, ease: "back.out(1.6)" }, 53.9)
-  .from("#stars .st", { scale: 0, opacity: 0, transformOrigin: "50% 50%", stagger: { each: 0.03, from: "random" }, duration: 0.8, ease: "back.out(3)" }, 54.1)
-  .to("#starg", { rotation: 22, svgOrigin: "960 540", duration: 4, ease: "none" }, 54.1)
-  .to("#stars .st", { opacity: 0.25, duration: 0.2, yoyo: true, repeat: 5, stagger: { each: 0.05, from: "random" }, ease: "none" }, 55.2);
-reveal("#s-prem .pr-a .m>span", 54.4);
-reveal("#s-prem .pr-b .m>span", 54.7);
-tl.from("#s-prem small", { opacity: 0, y: 20, stagger: 0.15, duration: 0.8 }, 55.1);
+/* 08 PREMIUM & STARS */
+B = 55.0;
+enter("#s-prem", "inset(0 0 0 100%)", "inset(0 0 0 0%)", 0, 0.9);
+hide("#s-secure", 1.0);
+tl.from("#s-prem .pr-bow", { scale: 0, rotation: -180, duration: 1.2, ease: "back.out(1.6)" }, at(0.4))
+  .from("#stars .st", { scale: 0, opacity: 0, transformOrigin: "50% 50%", stagger: { each: 0.03, from: "random" }, duration: 0.8, ease: "back.out(3)" }, at(0.6))
+  .to("#starg", { rotation: 22, svgOrigin: "960 540", duration: 4.4, ease: "none" }, at(0.6))
+  .to("#stars .st", { opacity: 0.25, duration: 0.2, yoyo: true, repeat: 5, stagger: { each: 0.05, from: "random" }, ease: "none" }, at(1.7));
+reveal("#s-prem .pr-a .m>span", 0.9);
+reveal("#s-prem .pr-b .m>span", 1.2);
+tl.from("#s-prem small", { opacity: 0, y: 20, stagger: 0.15, duration: 0.8 }, at(1.6));
 
-/* 09 FUTURE 57.8–70 */
-show("#s-future", 57.8);
-tl.fromTo("#s-future", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1, ease: "power4.inOut" }, 57.8);
-hide("#s-prem", 58.9);
-tl.from("#s-future .f-tag", { scale: 0, duration: 0.7, ease: "back.out(2.5)" }, 58.3);
-reveal("#s-future .f-title .m>span", 58.4);
+/* 09 PAYMENTS — coins travel between two people */
+B = 59.6;
+enter("#s-pay", "inset(0 0 100% 0)", "inset(0 0 0% 0)", 0, 1);
+hide("#s-prem", 1.1);
+reveal("#s-pay .hd .t .m>span", 0.5);
+tl.from("#s-pay .py-av", { scale: 0, duration: 0.9, stagger: 0.2, ease: "back.out(2)" }, at(0.6))
+  .fromTo("#parc", { strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, ease: "power2.inOut" }, at(1.0))
+  .set("#parc", { strokeDasharray: "0.004 0.012", strokeDashoffset: 0 }, at(2.0))
+  .from("#s-pay .py-amt", { y: 40, opacity: 0, duration: 0.8 }, at(1.1));
 {
-  // A — live audio rooms
-  gsap.set("#fB", { autoAlpha: 0 });
-  tl.from("#rooms > rect", { scaleY: 0, transformOrigin: "50% 0%", duration: 0.9 }, 59.2)
-    .from("#rooms .pp", { scale: 0, transformOrigin: "50% 50%", stagger: 0.08, duration: 0.8, ease: "back.out(2)" }, 59.5)
-    .from("#rooms .au", { opacity: 0, scale: 0, transformOrigin: "50% 50%", stagger: { each: 0.012, from: "random" }, duration: 0.5 }, 60.0)
-    .from("#rooms > g:last-child", { y: 40, opacity: 0, duration: 0.6 }, 60.4);
-  reveal("#fA .f-label .m>*", 59.6, 0.12);
-  const spk = $$("#rooms .spk .av-ring");
-  [0, 2, 1, 0, 4, 3, 0, 2].forEach((s, n) => {
-    const t = 60.4 + n * 0.5;
-    tl.fromTo(spk[s], { opacity: 1, scale: 1, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.35, duration: 0.6, ease: "power2.out" }, t);
+  const coin = $("#pay .py-coin"), trail = $$("#pay .py-tr"), amt = $("#amt"), st = { t: 0, n: 0 };
+  const place = () => {
+    const [x, y] = payPoint(st.t);
+    coin.setAttribute("transform", `translate(${x} ${y}) scale(${(Math.abs(Math.cos(st.t * Math.PI * 5)) * 0.85 + 0.15).toFixed(3)} 1)`);
+    trail.forEach((c, i) => { const [tx, ty] = payPoint(Math.max(0, st.t - (i + 1) * 0.035)); c.setAttribute("cx", tx); c.setAttribute("cy", ty); c.setAttribute("opacity", st.t > 0.02 && st.t < 0.98 ? (0.5 - i * 0.06).toFixed(2) : 0); });
+  };
+  place();
+  gsap.set(coin, { opacity: 0 });
+  tl.set(coin, { opacity: 1 }, at(1.6))
+    .fromTo(st, { t: 0 }, { t: 1, duration: 1.8, ease: "power2.inOut", onUpdate: place }, at(1.6))
+    .fromTo(st, { n: 0 }, { n: 250000, duration: 1.8, ease: "power2.out", onUpdate: () => { amt.textContent = fa(Math.round(st.n / 1000) * 1000); } }, at(1.6))
+    .to(coin, { opacity: 0, duration: 0.2 }, at(3.4))
+    .fromTo("#s-pay .py-av.b", { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, at(3.35))
+    .from("#pcheck", { scale: 0, transformOrigin: "50% 50%", duration: 0.6, ease: "back.out(3)" }, at(3.5))
+    .fromTo("#pcheck path", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, at(3.7))
+    .from("#pyok", { y: 30, opacity: 0, duration: 0.6 }, at(3.8))
+    .from("#s-pay .py-chips .chip", { scale: 0, opacity: 0, stagger: 0.12, duration: 0.7, ease: "back.out(2.2)" }, at(4.2))
+    .to("#s-pay > *", { opacity: 0, y: -30, duration: 0.5, ease: "power2.in" }, at(6.4));
+}
+blink("#s-pay .py-av.a .r-eye", 4.6);
+
+/* 10 BLOCKCHAIN — blocks drop in, seal and link into a chain */
+B = 66.6;
+enter("#s-chain", ...circle(50, 60), 0, 1);
+hide("#s-pay", 1.1);
+reveal("#s-chain .hd .t .m>span", 0.5);
+reveal("#s-chain .hd .s .m>span", 0.9);
+{
+  const cubes = $$("#chain .cube"), links = $$("#chain .ch-link"), hashes = $$("#chain .ch-hash"), hex = "0123456789abcdef";
+  const finals = ["0x9f3a…a1", "0x71c0…77", "0xe24b…3e", "0x0b8d…d4", "0xc6f1…08"];
+  cubes.forEach((c, i) => {
+    const x = 0.9 + i * 0.5, st = { p: 0 };
+    tl.from(c, { y: -700, opacity: 0, duration: 0.9, ease: "bounce.out" }, at(x))
+      .from($(".cb-mark", c), { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(3)" }, at(x + 0.8))
+      .fromTo(st, { p: 0 }, { p: 1, duration: 0.9, ease: "none", onUpdate: () => {
+        let s = "0x";
+        for (let k = 0; k < 6; k++) s += hex[(Math.floor(st.p * 37 + k * 5 + i * 11) * 7) % 16];
+        hashes[i].textContent = st.p >= 1 ? finals[i] : s;
+      } }, at(x + 0.3));
+    if (i) tl.fromTo(links[i - 1], { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, at(x + 0.7));
   });
-  tl.to("#fA", { autoAlpha: 0, x: -200, duration: 0.6, ease: "power3.in" }, 64.2);
-  // B — communities
-  tl.fromTo("#fB", { autoAlpha: 0, x: 200 }, { autoAlpha: 1, x: 0, duration: 0.8 }, 64.6)
-    .from("#comm > circle:not(.cn-dot)", { scale: 0, transformOrigin: "50% 50%", stagger: 0.1, duration: 0.8, ease: "back.out(2)" }, 64.8)
-    .fromTo("#comm .cn-line", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, stagger: 0.08, ease: "power2.out" }, 65.1)
-    .from("#comm .cn-node", { scale: 0, opacity: 0, transformOrigin: "50% 50%", stagger: 0.08, duration: 0.7, ease: "back.out(2.2)" }, 65.4);
-  reveal("#fB .f-label .m>*", 65.0, 0.12);
-  $$("#comm .cn-dot").forEach((d, i) => {
-    const t = 66.2 + (i % 6) * 0.18 + Math.floor(i / 6) * 0.9;
-    tl.fromTo(d, { attr: { cx: d.getAttribute("cx"), cy: d.getAttribute("cy") }, opacity: 1 }, { attr: { cx: d.dataset.x, cy: d.dataset.y }, duration: 0.9, ease: "power1.inOut" }, t).to(d, { opacity: 0, duration: 0.15 }, t + 0.9);
-  });
-  tl.to("#comm .hub-ring", { scale: 1.12, transformOrigin: "50% 50%", duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 66.2);
-  tl.to("#s-future .f-head, #fB, #s-future .f-note", { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, 69.4);
+  tl.set("#chpulse", { opacity: 1 }, at(4.2))
+    .fromTo("#chpulse", { attr: { cx: 190 } }, { attr: { cx: 1150 }, duration: 1.4, ease: "power1.inOut" }, at(4.2))
+    .set("#chpulse", { opacity: 0 }, at(5.6));
+  cubes.forEach((c, i) => tl.to($$(".tp", c), { fill: "#d4d4d4", duration: 0.12, yoyo: true, repeat: 1, ease: "none" }, at(4.2 + i * 0.34)));
+  tl.to("#chain", { y: -20, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, at(4.0))
+    .to("#s-chain > *", { opacity: 0, duration: 0.5, ease: "power2.in" }, at(6.9));
 }
 
-/* 10 BETA 69.8–76 */
-show("#s-beta", 69.8);
-tl.fromTo("#s-beta", { clipPath: "circle(0% at 22% 45%)" }, { clipPath: "circle(150% at 22% 45%)", duration: 1, ease: "power3.inOut" }, 69.8);
-hide("#s-future", 70.9);
-tl.fromTo(".br-0", { x: 0 }, { x: -600, duration: 6, ease: "none" }, 69.8)
-  .fromTo(".br-1", { x: -900 }, { x: -380, duration: 2.2, ease: "power3.out" }, 69.8)
-  .fromTo(".br-2", { x: -500 }, { x: 100, duration: 6, ease: "none" }, 69.8)
-  .from("#s-beta .pick", { color: "transparent", duration: 0.3 }, 71.6)
-  .to("#s-beta .b-row span:not(.pick)", { opacity: 0.35, duration: 0.6 }, 72.2)
-  .from("#bcard", { y: 120, opacity: 0, scale: 0.9, duration: 1 }, 72.3)
-  .from("#bcard .b-av", { scale: 0, rotation: -40, duration: 0.8, ease: "back.out(2)" }, 72.6)
-  .from("#bcard .b-badges span", { scale: 0, stagger: 0.18, duration: 0.6, ease: "back.out(2.5)" }, 73.2);
-reveal("#s-beta .b-title .m>span", 72.4);
-tl.from("#s-beta .b-list li", { x: -60, opacity: 0, stagger: 0.14, duration: 0.8 }, 72.9);
-blink("#bcard .r-eye", 74.4);
-tl.to("#s-beta .b-head, #bcard, #brows", { opacity: 0, duration: 0.5, ease: "power2.in" }, 75.7);
+/* 11 FUTURE */
+B = 74.0;
+enter("#s-future", "inset(0 0 100% 0)", "inset(0 0 0% 0)", 0, 1);
+hide("#s-chain", 1.1);
+tl.from("#s-future .tag", { scale: 0, duration: 0.7, ease: "back.out(2.5)" }, at(0.5));
+reveal("#s-future .f-title .m>span", 0.6);
+{
+  gsap.set("#fB", { autoAlpha: 0 });
+  tl.from("#rooms > rect", { scaleY: 0, transformOrigin: "50% 0%", duration: 0.9 }, at(1.4))
+    .from("#rooms .pp", { scale: 0, transformOrigin: "50% 50%", stagger: 0.08, duration: 0.8, ease: "back.out(2)" }, at(1.7))
+    .from("#rooms .au", { opacity: 0, scale: 0, transformOrigin: "50% 50%", stagger: { each: 0.012, from: "random" }, duration: 0.5 }, at(2.2))
+    .from("#rooms > g:last-child", { y: 40, opacity: 0, duration: 0.6 }, at(2.6));
+  reveal("#fA .f-label .m>*", 1.8, 0.12);
+  const spk = $$("#rooms .spk .av-ring");
+  [0, 2, 1, 0, 4, 3, 0, 2].forEach((s, n) => tl.fromTo(spk[s], { opacity: 1, scale: 1, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.35, duration: 0.6, ease: "power2.out" }, at(2.6 + n * 0.5)));
+  tl.to("#fA", { autoAlpha: 0, x: -200, duration: 0.6, ease: "power3.in" }, at(6.4))
+    .fromTo("#fB", { autoAlpha: 0, x: 200 }, { autoAlpha: 1, x: 0, duration: 0.8 }, at(6.8))
+    .from("#comm > circle:not(.cn-dot)", { scale: 0, transformOrigin: "50% 50%", stagger: 0.1, duration: 0.8, ease: "back.out(2)" }, at(7.0))
+    .fromTo("#comm .cn-line", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, stagger: 0.08, ease: "power2.out" }, at(7.3))
+    .from("#comm .cn-node", { scale: 0, opacity: 0, transformOrigin: "50% 50%", stagger: 0.08, duration: 0.7, ease: "back.out(2.2)" }, at(7.6));
+  reveal("#fB .f-label .m>*", 7.2, 0.12);
+  $$("#comm .cn-dot").forEach((d, i) => {
+    const x = 8.4 + (i % 6) * 0.18 + Math.floor(i / 6) * 0.9;
+    tl.fromTo(d, { attr: { cx: d.getAttribute("cx"), cy: d.getAttribute("cy") }, opacity: 1 }, { attr: { cx: d.dataset.x, cy: d.dataset.y }, duration: 0.9, ease: "power1.inOut" }, at(x)).to(d, { opacity: 0, duration: 0.15 }, at(x + 0.9));
+  });
+  tl.to("#comm .hub-ring", { scale: 1.12, transformOrigin: "50% 50%", duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, at(8.4))
+    .to("#s-future .f-head, #fB, #s-future .f-note", { opacity: 0, y: -40, duration: 0.5, ease: "power2.in" }, at(11.6));
+}
 
-/* 11 END 76–82 */
-show("#s-end", 76.0);
-tl.fromTo("#s-end", { clipPath: "circle(0% at 60% 47%)" }, { clipPath: "circle(150% at 60% 47%)", duration: 1, ease: "power3.inOut" }, 76.0);
-hide("#s-beta", 77.1);
-tl.from("#s-end .bw-line", { scale: 0, opacity: 0, transformOrigin: "0% 100%", stagger: 0.1, duration: 0.6, ease: "back.out(3)" }, 76.8)
-  .from("#s-end .bw-body", { scale: 0.2, rotation: -120, opacity: 0, transformOrigin: "50% 60%", duration: 1.3, ease: "elastic.out(1, 0.6)" }, 76.6);
-reveal("#s-end .e-word .m>span", 76.9, 0, 1.3);
-reveal("#s-end .e-sub .m>span", 77.6);
-tl.from("#s-end .e-url", { opacity: 0, y: 20, duration: 0.8 }, 78.0)
-  .from("#s-end .e-rudy", { yPercent: 70, rotation: 8, duration: 1.2 }, 78.2);
-blink("#s-end .e-rudy .r-eye", 79.6);
-tl.to("#s-end .bw-line", { opacity: 0.2, duration: 0.06, yoyo: true, repeat: 3, ease: "none" }, 80.2);
-tl.to({}, { duration: 1.5 }, 81);
+/* 12 BETA */
+B = 86.0;
+enter("#s-beta", ...circle(22, 70), 0, 1);
+hide("#s-future", 1.1);
+{
+  const pick = $("#s-beta .pick"), row1 = $("#s-beta .br-1");
+  const stopX = () => 960 - (pick.offsetLeft + pick.offsetWidth / 2);
+  tl.fromTo(".br-0", { x: 0 }, { x: -600, duration: 6.2, ease: "none" }, at(0))
+    .fromTo(row1, { x: () => stopX() - 900 }, { x: stopX, duration: 2.2, ease: "power3.out" }, at(0))
+    .fromTo(".br-2", { x: -500 }, { x: 100, duration: 6.2, ease: "none" }, at(0))
+    .to(pick, { color: "#fff", duration: 0.4 }, at(1.8))
+    .to("#s-beta .b-row span:not(.pick)", { opacity: 0.35, duration: 0.6 }, at(2.2))
+    .from("#bcard", { y: 120, opacity: 0, scale: 0.9, duration: 1 }, at(2.4))
+    .from("#bcard .b-av", { scale: 0, rotation: -40, duration: 0.8, ease: "back.out(2)" }, at(2.7))
+    .from("#bcard .b-badges span", { scale: 0, duration: 0.6, ease: "back.out(2.5)" }, at(3.3));
+  reveal("#s-beta .b-title .m>span", 2.5);
+  tl.from("#s-beta .b-list li", { x: -60, opacity: 0, stagger: 0.14, duration: 0.8 }, at(3.0));
+  blink("#bcard .r-eye", 4.4);
+  tl.to("#s-beta .b-head, #bcard, #brows", { opacity: 0, duration: 0.5, ease: "power2.in" }, at(5.7));
+}
 
-window.__seek = (s) => { tl.pause(); tl.time(s); };
+/* 13 END */
+B = 92.0;
+enter("#s-end", ...circle(60, 47), 0, 1);
+hide("#s-beta", 1.1);
+tl.from("#s-end .bw-line", { scale: 0, opacity: 0, transformOrigin: "0% 100%", stagger: 0.1, duration: 0.6, ease: "back.out(3)" }, at(0.8))
+  .from("#s-end .bw-body", { scale: 0.2, rotation: -120, opacity: 0, transformOrigin: "50% 60%", duration: 1.3, ease: "elastic.out(1, 0.6)" }, at(0.6));
+reveal("#s-end .e-word .m>span", 0.9, 0, 1.3);
+reveal("#s-end .e-sub .m>span", 1.6);
+tl.from("#s-end .e-url", { opacity: 0, y: 20, duration: 0.8 }, at(2.0))
+  .from("#s-end .e-rudy", { yPercent: 70, rotation: 8, duration: 1.2 }, at(2.2));
+blink("#s-end .e-rudy .r-eye", 3.6);
+tl.to("#s-end .bw-line", { opacity: 0.2, duration: 0.06, yoyo: true, repeat: 3, ease: "none" }, at(4.2));
+tl.to({}, { duration: 1.6 }, at(5.4));
+
 /* ---------- player chrome ---------- */
+window.__seek = (s) => { tl.pause(); tl.time(s); };
 const ui = $("#ui"), bPlay = $("#bPlay"), scrub = $("#scrub"), tlab = $("#tlabel");
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const sync = () => {
-  scrub.value = String(Math.round(tl.progress() * 1000));
-  tlab.textContent = `${fmt(tl.time())} / ${fmt(tl.duration())}`;
-  bPlay.textContent = tl.paused() || tl.progress() === 1 ? "پخش" : "توقف";
-};
+const sync = () => { scrub.value = String(Math.round(tl.progress() * 1000)); tlab.textContent = `${fmt(tl.time())} / ${fmt(tl.duration())}`; bPlay.textContent = tl.paused() || tl.progress() === 1 ? "پخش" : "توقف"; };
 tl.eventCallback("onUpdate", sync);
 tl.eventCallback("onComplete", sync);
 const toggle = () => { if (tl.progress() === 1) tl.restart(); else tl.paused(!tl.paused()); sync(); };
@@ -752,17 +857,15 @@ const poke = () => {
 addEventListener("pointermove", poke);
 addEventListener("keydown", (e) => {
   if (e.code === "Space") { e.preventDefault(); toggle(); poke(); }
-  if (e.key === "h" || e.key === "H" || e.key === "ه") { forced = !forced; ui.classList.toggle("off", forced); document.body.classList.toggle("nocursor", forced); }
-  if (e.key === "r" || e.key === "R") { tl.restart(); }
+  if (e.key === "h" || e.key === "H" || e.key === "ا") { forced = !forced; ui.classList.toggle("off", forced); document.body.classList.toggle("nocursor", forced); }
+  if (e.key === "r" || e.key === "R") tl.restart();
 });
 if (location.hash === "#clean") { forced = true; ui.classList.add("off"); document.body.classList.add("nocursor"); }
 
-/* ---------- start once fonts and screenshots are in ---------- */
-const imgs = $$("img").map((im) => im.complete ? Promise.resolve() : new Promise((r) => { im.onload = im.onerror = r; }));
+/* ---------- start once fonts and screenshots are decoded ---------- */
+const imgs = $$("img").map((im) => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()));
 Promise.all([document.fonts ? document.fonts.ready : Promise.resolve(), ...imgs]).then(() => {
-  setTimeout(() => {
-    gsap.to("#load", { autoAlpha: 0, duration: 0.6, onComplete: () => { tl.play(0); poke(); } });
-  }, 400);
+  setTimeout(() => gsap.to("#load", { autoAlpha: 0, duration: 0.6, onComplete: () => { tl.play(0); poke(); } }), 400);
 });
 sync();
 }

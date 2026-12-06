@@ -189,7 +189,8 @@ function heroScroll(desktop: boolean) {
         0
       )
       .set(fly, { visibility: "visible" }, 0.002)
-      .set(".hero__rudy .r-bow", { autoAlpha: 0 }, 0.002)
+      .set(".hero__rudy .r-intact", { autoAlpha: 0 }, 0.002)
+      .set(".hero__rudy .r-split", { opacity: 1 }, 0.002)
       .fromTo(logoBow, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, 0.2)
       .set(fly, { visibility: "hidden" }, 0.212);
   }
